@@ -21,15 +21,15 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* ── HERO ── */
-.sim-hero{text-align:center;padding:40px 0 44px;position:relative;overflow:hidden}
+.sim-hero{text-align:center;padding:40px 24px 44px;margin:16px 16px 0;border-radius:24px;background:var(--btn2-bg,#061014);box-shadow:var(--shadow-lg,0 12px 48px rgba(6,16,20,.10));position:relative;overflow:hidden}
 .sim-hero-coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .coin{position:absolute;animation:coin-float var(--cd,8s) ease-in var(--cdl,0s) infinite;font-size:var(--cs,20px)}
 @keyframes coin-float{0%{transform:translateY(100%) rotate(0deg);opacity:0}8%{opacity:1}85%{opacity:.7}100%{transform:translateY(-120%) rotate(360deg);opacity:0}}
-.sim-hero-eyebrow{font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:5px;text-transform:uppercase;margin-bottom:14px}
+.sim-hero-eyebrow{font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:5px;text-transform:uppercase;margin-bottom:14px}
 .sim-hero-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:4px;line-height:.9;
   background:linear-gradient(180deg,#f0edff 0%,var(--gr) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   filter:drop-shadow(0 0 36px rgba(52,211,153,.25));margin-bottom:0}
-.sim-hero-sub{font-family:var(--font-mono);font-size:11px;color:var(--mu);letter-spacing:3px;text-transform:uppercase;margin-top:16px}
+.sim-hero-sub{font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;margin-top:16px}
 
 /* ── BETTING SLIP ── */
 .betting-slip{position:relative;background:var(--s1);border-radius:20px;margin-bottom:28px;overflow:hidden}
