@@ -38,6 +38,9 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .stat-label{font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
 .stat-val{font-family:var(--font-mono);font-size:26px;font-weight:700;letter-spacing:0;color:var(--tx);font-variant-numeric:tabular-nums}
 .stat-val.pos{color:var(--gr)}.stat-val.neg{color:var(--rd)}
+.stat-val.building{font-size:15px;font-weight:500;color:var(--mu)}
+.roi-badge{display:inline-block;font-size:8px;font-family:var(--font-mono);padding:1px 5px;border-radius:3px;margin-left:3px;letter-spacing:.5px;vertical-align:middle}
+.roi-badge.limited{color:var(--mu);background:rgba(6,16,20,.05)}
 
 .grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
 .panel{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:24px}
@@ -965,9 +968,15 @@ async function loadPicks(){
     const tp=allMyPicks.reduce((s,p)=>s+p.pnl,0);
     const roi=ts>0?((tp/ts)*100).toFixed(1):'0';
     const wr=(wins+losses)>0?((wins/(wins+losses))*100).toFixed(0):'0';
+    const settled=wins+losses+allMyPicks.filter(p=>p.result==='push').length;
     document.getElementById('statTotal').textContent=allMyPicks.length;
-    document.getElementById('statROI').textContent=(tp>=0?'+':'')+roi+'%';
-    document.getElementById('statROI').className='stat-val '+(tp>=0?'pos':'neg');
+    if(settled>=20){
+      document.getElementById('statROI').textContent=(tp>=0?'+':'')+roi+'%';
+      document.getElementById('statROI').className='stat-val '+(tp>=0?'pos':'neg');
+    }else{
+      document.getElementById('statROI').innerHTML='Building<span class="roi-badge limited">'+settled+'/20</span>';
+      document.getElementById('statROI').className='stat-val building';
+    }
     document.getElementById('statWR').textContent=wr+'%';
     document.getElementById('statPnL').textContent=(tp>=0?'+':'')+'€'+Math.abs(tp).toFixed(2);
     document.getElementById('statPnL').className='stat-val '+(tp>=0?'pos':'neg');

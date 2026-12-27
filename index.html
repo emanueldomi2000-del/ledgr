@@ -388,6 +388,10 @@ async function loadData() {
       const roi = typeof t.roi === 'number' ? t.roi : 0;
       const wr  = typeof t.winRate === 'number' ? (t.winRate * 100).toFixed(0) : '—';
       const roiPos = roi >= 0;
+      const settled = (t.wins||0) + (t.losses||0) + (t.pushes||0);
+      const roiStatHTML = settled >= 20
+        ? '<div class="tc-stat-val ' + (roiPos ? 'pos' : 'neg') + '">' + (roiPos ? '+' : '') + roi.toFixed(1) + '%</div><div class="tc-stat-lbl">ROI</div>'
+        : '<div class="tc-stat-val neu" style="font-size:12px">Building</div><div class="tc-stat-lbl">record &middot; ' + settled + '/20</div>';
       const div = DIVISION_DISPLAY[t.division] || {cls:'',icon:'',label:t.division||'',color:'#5F7370'};
       const ss  = t.sharpScore || 0;
       const divBadge = div.label
@@ -403,7 +407,7 @@ async function loadData() {
         '<div style="margin-bottom:4px">' + divBadge + sharpBadge + '</div>' +
         '<div class="tc-picks">' + (t.totalPicks || 0) + ' picks tracked</div>' +
         '<div class="tc-stats">' +
-          '<div><div class="tc-stat-val ' + (roiPos ? 'pos' : 'neg') + '">' + (roiPos ? '+' : '') + roi.toFixed(1) + '%</div><div class="tc-stat-lbl">ROI</div></div>' +
+          '<div>' + roiStatHTML + '</div>' +
           '<div><div class="tc-stat-val neu">' + wr + '%</div><div class="tc-stat-lbl">Win Rate</div></div>' +
           '<div><div class="tc-stat-val neu">' + (t.totalPicks || 0) + '</div><div class="tc-stat-lbl">Picks</div></div>' +
         '</div>' +
@@ -433,12 +437,15 @@ async function loadData() {
           const since = t.createdAt
             ? new Date(t.createdAt).toLocaleDateString('en-US', {month:'short', year:'numeric'})
             : null;
+          const settled = (t.wins||0) + (t.losses||0) + (t.pushes||0);
           const roiStr = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
-          const roiSpan = '<span style="color:' + (roi >= 0 ? '#00A876' : '#F43F5E') + '">' + roiStr + '</span>';
+          const roiSpan = settled >= 20
+            ? '<span style="color:' + (roi >= 0 ? '#00A876' : '#F43F5E') + '">' + roiStr + '</span> ROI'
+            : '<span style="color:var(--color-muted)">Building record &middot; ' + settled + '/20</span>';
           const dot = ' <span style="color:var(--color-border)">·</span> ';
           const parts = [picks + ' picks'];
           if (wr !== null) parts.push(wr + '% win rate');
-          parts.push(roiSpan + ' ROI');
+          parts.push(roiSpan);
           if (rel) parts.push(rel + ' reliability');
           return '<a class="vtr-row" href="/tipster?u=' + t.username + '">' +
             '<div class="vtr-row-top">' +
