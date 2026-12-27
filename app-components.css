@@ -320,12 +320,14 @@
 }
 .btn:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
 
-/* Primary — vivid brand purple */
-.btn-primary { background: var(--ac-vivid, #7B2CFF); color: #fff; }
+/* Primary — mint/azure gradient stop. Fill is bright, so text must be dark
+   (not white) to clear contrast — same rule for every solid/gradient fill
+   using --ac-vivid or --ac-light below. */
+.btn-primary { background: var(--ac-vivid, #00FFB3); color: var(--tx, #061014); }
 .btn-primary:hover:not(:disabled) {
-  background: var(--ac-light, #B14CFF);
+  background: var(--ac-light, #00D9FF);
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(123,44,255,0.35);
+  box-shadow: 0 4px 16px var(--glow-vivid, rgba(0,255,179,0.35));
 }
 
 /* Soft — lavender tint surface */
@@ -453,13 +455,13 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #6d28d9, #b89fff);
+  background: var(--ac-gradient, linear-gradient(135deg, #00FFB3, #00D9FF));
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display, 'Bebas Neue', sans-serif);
   font-size: 14px;
-  color: #fff;
+  color: var(--tx, #061014);
   flex-shrink: 0;
 }
 .profile-card-name {
@@ -677,14 +679,15 @@
   animation: chipFloat 4s ease-in-out infinite;
 }
 
-/* Premium button — gradient CTA */
+/* Premium button — mint→azure gradient CTA. Dark text on the bright fill,
+   never white. */
 .premium-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, var(--ac-vivid, #7B2CFF), var(--ac-light, #B14CFF));
-  color: #fff;
+  background: var(--ac-gradient, linear-gradient(135deg, #00FFB3, #00D9FF));
+  color: var(--tx, #061014);
   border: none;
   border-radius: var(--r-md, 10px);
   padding: 13px 28px;
@@ -695,7 +698,7 @@
   text-decoration: none;
   transition: transform var(--motion-micro, 120ms) ease, box-shadow var(--motion-card, 300ms) ease;
 }
-.premium-button:hover  { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(123,44,255,0.40); }
+.premium-button:hover  { transform: translateY(-2px); box-shadow: 0 8px 32px var(--glow-vivid, rgba(0,255,179,0.40)); }
 .premium-button:active { transform: translateY(0); }
 
 
@@ -827,7 +830,7 @@ nav.brand-nav .logo span { color: var(--color-app-accent); }
 }
 
 .brand-nav-link.active {
-  color: var(--color-purple-light);
+  color: var(--color-app-accent);
 }
 
 nav.brand-nav.app-context .brand-nav-link.active {
@@ -852,7 +855,7 @@ nav.brand-nav.app-context .brand-nav-link.active {
 
 .brand-hamburger:hover {
   border-color: var(--color-app-accent);
-  color: var(--color-purple-light);
+  color: var(--color-app-accent);
 }
 
 /* ── SLIDE MENU ── */
@@ -968,14 +971,10 @@ nav.brand-nav.app-context .brand-nav-link.active {
   box-shadow: var(--shadow-glow);
 }
 
-/* ── BUTTONS ──
-   Note: text stays #fff on the vivid-accent fill, same as the pre-migration
-   brand.css. On the new bright mint/cyan fills this is lower contrast than
-   WCAG AA — flagged for the next (component) pass, not fixed here since
-   Step 1 is tokens-only. */
+/* ── BUTTONS ── */
 .brand-btn-primary {
   background: var(--color-purple);
-  color: #fff;
+  color: var(--color-text);
   border: none;
   border-radius: 8px;
   padding: 13px 28px;
@@ -996,7 +995,7 @@ nav.brand-nav.app-context .brand-nav-link.active {
 
 .brand-btn-secondary {
   background: transparent;
-  color: var(--color-purple-light);
+  color: var(--color-app-accent);
   border: 1px solid var(--color-purple);
   border-radius: 8px;
   padding: 12px 28px;
