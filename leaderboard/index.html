@@ -26,7 +26,7 @@ body::before{content:'';position:fixed;inset:0;
 
 /* ── PAGE HEADER ── */
 .lb-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
-.lb-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:4px;line-height:.92;color:var(--tx)}
+.lb-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:4px;line-height:.92;color:var(--bg,#EEF7F2)}
 .lb-title span{color:var(--ac)}
 .lb-sub{font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
 .lb-live-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:20px;padding:6px 14px;font-family:var(--font-mono);font-size:9px;color:var(--gr);letter-spacing:2px}
@@ -308,7 +308,7 @@ body::before{content:'';position:fixed;inset:0;
 .lb-eyebrow{font-size:11px;letter-spacing:0.25em;color:var(--ac);font-family:'DM Mono',monospace;margin-bottom:8px;display:block}
 
 /* ══ HEADER UPGRADE — Sprint 12 ══ */
-.lb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px)!important;color:var(--tx);letter-spacing:0.03em!important;line-height:1!important;margin-bottom:8px}
+.lb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px)!important;color:var(--bg,#EEF7F2);letter-spacing:0.03em!important;line-height:1!important;margin-bottom:8px}
 @keyframes slideFromLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes riseUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideFromRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
@@ -332,7 +332,7 @@ body::before{content:'';position:fixed;inset:0;
 .tm-sub{font-size:10px;color:var(--mu);font-family:'Syne',sans-serif}
 /* ── KINGDOM OF SHARPS HERO ── */
 .lb-hero{margin-bottom:24px}
-.lb-subtitle{font-size:13px;color:var(--mu);font-family:'Syne',sans-serif;letter-spacing:0.05em}
+.lb-subtitle{font-size:13px;color:rgba(255,255,255,.45);font-family:'Syne',sans-serif;letter-spacing:0.05em}
 /* Champion card */
 .champion-label{font-size:9px;letter-spacing:0.25em;color:#FFD700;font-family:'DM Mono',monospace;margin-bottom:8px;text-align:center}
 .pod-crown{font-size:28px;text-align:center;margin-bottom:8px;display:inline-block;animation:crownFloat 3s ease-in-out infinite;transform-origin:center bottom}
@@ -392,11 +392,11 @@ body::before{content:'';position:fixed;inset:0;
 .rel-hero-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--mu);letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
 /* Hero eyebrow inline dot */
 .lb-eyebrow-live{display:inline-flex;align-items:center;gap:6px;color:var(--gr)}
-.lb-eyebrow-sep{color:var(--mu);margin:0 6px;opacity:0.4}
+.lb-eyebrow-sep{color:rgba(255,255,255,.4);margin:0 6px;opacity:0.4}
 /* Hero ambient animations */
 @keyframes heroGradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes heroLightStreak{0%{transform:translateX(-120%) skewX(-20deg);opacity:0}8%{opacity:1}80%{opacity:0.3}100%{transform:translateX(220%) skewX(-20deg);opacity:0}}
-.lb-hero{position:relative;overflow:hidden}
+.lb-hero{position:relative;overflow:hidden;background:var(--btn2-bg,#061014);border-radius:20px;box-shadow:var(--shadow-lg,0 12px 48px rgba(6,16,20,.10))}
 .lb-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,44,255,0.04),rgba(255,215,0,0.03),rgba(0,229,160,0.03),rgba(123,44,255,0.04));background-size:400% 400%;animation:heroGradientShift 18s ease-in-out infinite;pointer-events:none;z-index:0;border-radius:12px}
 .hero-streak{position:absolute;top:0;left:0;width:60px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.06),transparent);pointer-events:none;z-index:1;animation:heroLightStreak 22s ease-in-out 3s infinite}
 .lb-hero>*{position:relative;z-index:2}
@@ -419,7 +419,7 @@ body::before{content:'';position:fixed;inset:0;
 <div class="main">
 
   <!-- Hero -->
-  <div class="lb-hero" style="padding:20px 0 12px">
+  <div class="lb-hero" style="padding:28px 32px">
     <div class="hero-streak"></div>
     <div class="lb-eyebrow">SEASON 3<span class="lb-eyebrow-sep">•</span><span class="lb-eyebrow-live"><span style="width:5px;height:5px;border-radius:50%;background:var(--gr);animation:live-pulse 1.5s ease-in-out infinite;display:inline-block;flex-shrink:0"></span>LIVE</span></div>
     <div class="lb-title">KINGDOM OF SHARPS</div>
@@ -955,9 +955,9 @@ async function loadLeaderboard() {
       const _champRoiVal = _champObj?.roi != null ? _champObj.roi : 0;
       const _champSettled=(allTipsters[0].wins||0)+(allTipsters[0].losses||0)+(allTipsters[0].pushes||0);
       if(_champSettled<20){
-        _lbSubtitle.innerHTML=`Season 3 · <span style="color:var(--ac)">@${_champUser}</span> · records still forming <span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:var(--mu);font-size:11px;font-family:'DM Mono',monospace;">${allTipsters.length} competing</span>`;
+        _lbSubtitle.innerHTML=`Season 3 · <span style="color:var(--ac)">@${_champUser}</span> · records still forming <span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:rgba(255,255,255,.45);font-size:11px;font-family:'DM Mono',monospace;">${allTipsters.length} competing</span>`;
       } else {
-        _lbSubtitle.innerHTML=`Current throne: <span style="color:var(--ac);font-weight:600;">@${_champUser}</span> &nbsp;·&nbsp; <span style="color:#FFD700;">+${_champRoiVal.toFixed(1)}% ROI leader</span><span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:var(--mu);font-size:11px;font-family:'DM Mono',monospace;">${allTipsters.length} competing</span>`;
+        _lbSubtitle.innerHTML=`Current throne: <span style="color:var(--ac);font-weight:600;">@${_champUser}</span> &nbsp;·&nbsp; <span style="color:#FFD700;">+${_champRoiVal.toFixed(1)}% ROI leader</span><span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:rgba(255,255,255,.45);font-size:11px;font-family:'DM Mono',monospace;">${allTipsters.length} competing</span>`;
       }
     }
     const _lbEyebrow = document.querySelector('.lb-eyebrow');
