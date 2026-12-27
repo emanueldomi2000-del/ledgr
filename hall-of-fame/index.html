@@ -52,7 +52,7 @@ body::before{content:'';position:fixed;inset:0;
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* ── HERO BANNER ── */
-.hero-wrap{position:relative;text-align:center;padding:80px 0 72px;overflow:hidden}
+.hero-wrap{position:relative;text-align:center;padding:80px 24px 72px;overflow:hidden;background:var(--btn2-bg,#061014);border-radius:24px;box-shadow:var(--shadow-lg,0 12px 48px rgba(6,16,20,.10))}
 .hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hp{position:absolute;border-radius:50%;animation:hp-rise var(--d,9s) ease-in var(--dl,0s) infinite}
 @keyframes hp-rise{0%{transform:translateY(100%) scale(1);opacity:0}10%{opacity:1}80%{opacity:.6}100%{transform:translateY(-120vh) scale(.2);opacity:0}}
@@ -81,7 +81,7 @@ body::before{content:'';position:fixed;inset:0;
 .hs-item:last-child{border-right:none}
 .hs-val{font-family:var(--font-display);font-size:42px;line-height:1;color:var(--gold);
   text-shadow:0 0 24px rgba(251,191,36,.5)}
-.hs-lbl{font-family:var(--font-mono);font-size:9px;color:var(--mu);letter-spacing:2px;
+.hs-lbl{font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,.45);letter-spacing:2px;
   text-transform:uppercase;margin-top:5px}
 
 /* ── SECTION HEADERS (monument-style) ── */
