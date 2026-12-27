@@ -121,10 +121,13 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes abSummerGlow{0%,100%{box-shadow:0 0 10px rgba(255,215,0,0.3)}50%{box-shadow:0 0 24px rgba(255,215,0,0.6)}}
 
 /* ── PROFILE BODY ── */
-.profile-body{background:var(--bg);padding:0 40px 28px;position:relative}
+.profile-body{background:var(--btn2-bg,#061014);padding:0 40px 28px;position:relative}
+/* Banner fades into the (now black) profile-body instead of the shared component's light-page default.
+   !important needed: app-components.css loads after this block and shares the same selector/specificity. */
+.banner-overlay{background:linear-gradient(to top, var(--btn2-bg,#061014) 0%, transparent 100%)!important}
 .profile-top{display:flex;align-items:flex-start;gap:24px;padding-top:0;margin-bottom:20px;flex-wrap:wrap}
 .avatar-wrap{position:relative;margin-top:-52px;flex-shrink:0;z-index:10}
-.avatar-big{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:700;border:4px solid var(--bg);background:linear-gradient(135deg,#7B2CFF,#B14CFF);color:#fff;position:relative;z-index:1}
+.avatar-big{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:700;border:4px solid var(--bg);background:linear-gradient(135deg,var(--ac-vivid),var(--ac-light));color:var(--tx,#061014);position:relative;z-index:1}
 .avatar-ring{position:absolute;inset:-6px;border-radius:50%;z-index:0}
 .ring-bronze{border:2px solid rgba(180,120,80,0.5);box-shadow:0 0 12px rgba(180,120,80,0.15)}
 .ring-silver{border:2px solid rgba(148,163,184,0.4);box-shadow:0 0 12px rgba(148,163,184,0.1)}
@@ -141,7 +144,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 /* ── IDENTITY ── */
 .identity-block{flex:1;min-width:200px;padding-top:20px}
 .rank-block{padding-top:20px;flex-shrink:0;text-align:right}
-.rank-lbl{font-family:var(--font-body);font-size:10px;color:var(--mu);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.rank-lbl{font-family:var(--font-body);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
 .rank-num{font-family:var(--font-mono);font-size:40px;font-weight:700;line-height:1;color:var(--gold)}
 .profile-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
 .verified-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.2);color:var(--gr);font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 12px;border-radius:20px;font-weight:700}
@@ -149,24 +152,24 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .streak-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:var(--orange);font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 12px;border-radius:20px;font-weight:700}
 .rank-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:var(--gold);font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 12px;border-radius:20px;font-weight:700}
 .archetype-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1.5px;border:1px solid}
-.profile-username{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:1px;line-height:1;margin-bottom:6px;color:var(--tx)}
-.profile-bio{font-size:14px;color:var(--mu);line-height:1.65;margin-bottom:8px;max-width:480px;font-family:var(--font-body)}
+.profile-username{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:1px;line-height:1;margin-bottom:6px;color:var(--bg,#EEF7F2)}
+.profile-bio{font-size:14px;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:8px;max-width:480px;font-family:var(--font-body)}
 .profile-social{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .social-link{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-family:var(--font-mono);font-size:10px;font-weight:600;text-decoration:none;transition:all .18s;border:1px solid var(--bd)}
 .social-link:hover{border-color:rgba(123,44,255,0.3);transform:translateY(-1px)}
 .social-link-x{color:#94a3b8;background:rgba(148,163,184,.07)}
 .social-link-ig{color:#fb923c;background:rgba(251,146,60,.08)}
 .profile-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px}
-.follow-btn{padding:10px 24px;border:1px solid var(--bd);color:var(--ac-l);background:var(--acg);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.follow-btn{padding:10px 24px;border:1px solid var(--bd);color:var(--ac);background:var(--acg);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
 .follow-btn:hover,.follow-btn.following{background:var(--ac);color:#fff;border-color:var(--ac)}
-.share-btn{padding:10px 16px;border:1px solid var(--bd);color:var(--mu);background:transparent;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;font-family:var(--font-body);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-.share-btn:hover{border-color:rgba(123,44,255,0.3);color:var(--tx)}
+.share-btn{padding:10px 16px;border:1px solid var(--bd);color:rgba(255,255,255,.45);background:transparent;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;font-family:var(--font-body);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.share-btn:hover{border-color:rgba(123,44,255,0.3);color:var(--bg,#EEF7F2)}
 .sub-btn{padding:10px 24px;background:var(--ac);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:all .2s}
 .sub-btn:hover:not(:disabled){background:var(--ac-l);transform:translateY(-1px)}
 .sub-btn:disabled{opacity:.6;cursor:not-allowed}
 .sub-btn.subscribed{background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.3);color:var(--gr)}
 .sub-btn.subscribed:hover{background:rgba(0,229,160,0.2)}
-.sub-count{font-family:var(--font-mono);font-size:10px;color:var(--mu);margin-top:3px;letter-spacing:1px}
+.sub-count{font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);margin-top:3px;letter-spacing:1px}
 
 /* ── BADGES ── */
 .badges-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -213,6 +216,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .roi-badge{display:inline-block;font-size:8px;font-family:var(--font-mono);padding:1px 5px;border-radius:3px;margin-left:3px;letter-spacing:.5px;vertical-align:middle}
 .roi-badge.verified{color:#34d399;background:rgba(52,211,153,.1)}
 .roi-badge.limited{color:var(--mu);background:rgba(255,255,255,.06)}
+.profile-body .roi-badge.limited{color:rgba(255,255,255,.45)}
 
 /* ── RECORD BAR ── */
 .record-bar-wrap{margin:12px 0 4px}
@@ -550,7 +554,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .hero-stat-dominants{display:flex;align-items:flex-start;gap:0;margin:12px 0 16px;flex-wrap:wrap}
 .hsd-item{display:flex;flex-direction:column;align-items:flex-start;padding-right:24px}
 .hsd-val{font-family:var(--font-display);font-size:44px;font-weight:700;line-height:1;letter-spacing:1px}
-.hsd-lbl{font-family:var(--font-mono);font-size:9px;color:var(--mu);letter-spacing:2px;text-transform:uppercase;margin-top:5px}
+.hsd-lbl{font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase;margin-top:5px}
 .hsd-sep{width:1px;background:rgba(255,255,255,0.08);margin-right:24px;align-self:stretch;min-height:44px}
 @media(max-width:768px){.hsd-item{padding-right:16px}.hsd-val{font-size:32px}.hsd-sep{margin-right:16px}}
 </style>
@@ -1580,17 +1584,17 @@ async function loadProfile(){
               </div>
               <div class="hsd-sep"></div>
               <div class="hsd-item">
-                <div class="hsd-val" id="heroPicks" style="color:var(--tx)">${_rpgPickCount}</div>
+                <div class="hsd-val" id="heroPicks" style="color:var(--bg,#EEF7F2)">${_rpgPickCount}</div>
                 <div class="hsd-lbl">Verified Picks</div>
               </div>
               <div class="hsd-sep"></div>
               <div class="hsd-item">
-                <div class="hsd-val" id="heroWR" style="color:${_tSettled<20?'var(--mu)':'var(--tx)'}">${wr}%${_tSettled<20?`<span style="font-family:var(--font-mono);font-size:0.38em;color:var(--mu);opacity:.65;margin-left:4px;vertical-align:middle">· ${_tSettled}/20</span>`:''}</div>
+                <div class="hsd-val" id="heroWR" style="color:${_tSettled<20?'rgba(255,255,255,.45)':'var(--bg,#EEF7F2)'}">${wr}%${_tSettled<20?`<span style="font-family:var(--font-mono);font-size:0.38em;color:rgba(255,255,255,.45);opacity:.65;margin-left:4px;vertical-align:middle">· ${_tSettled}/20</span>`:''}</div>
                 <div class="hsd-lbl">Win Rate</div>
               </div>
               <div class="hsd-sep"></div>
               <div class="hsd-item">
-                <div class="hsd-val" style="color:${finalSharpScore>0?ssColor:'var(--mu)'}">${finalSharpScore>0?Math.round(finalSharpScore):'—'}</div>
+                <div class="hsd-val" style="color:${finalSharpScore>0?ssColor:'rgba(255,255,255,.45)'}">${finalSharpScore>0?Math.round(finalSharpScore):'—'}</div>
                 <div class="hsd-lbl">Sharp Score</div>
               </div>
             </div>
@@ -1599,8 +1603,8 @@ async function loadProfile(){
             ${bioHtml}
             ${socialHtml}
             <div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">
-              <div id="followerCount" style="font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:1px">— followers</div>
-              <div id="subscriberCount" style="font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:1px;display:none">· — subscribers</div>
+              <div id="followerCount" style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1px">— followers</div>
+              <div id="subscriberCount" style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1px;display:none">· — subscribers</div>
             </div>
             <div class="profile-actions">
               <a class="share-btn" href="/analytics?u=${username}" id="analyticsBtn">📊 Analytics</a>
