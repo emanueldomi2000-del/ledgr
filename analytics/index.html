@@ -67,6 +67,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 /* CHART COMMON */
 .chart-wrap{width:100%;overflow:hidden;position:relative}
 .chart-empty{text-align:center;padding:48px;color:var(--mu);font-family:var(--font-mono);font-size:12px}
+.chart-empty .empty-state-icon{margin-bottom:10px;opacity:.6}
 
 /* PROFIT BARS */
 .profit-bar-win{fill:#34d399;opacity:.85}
@@ -165,6 +166,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <div class="bg-scan"></div>
 <div id="chart-tip"></div>
 <script src="/shared/avatar.js"></script>
+<script src="/icons.js"></script>
 <script src="/app-nav.js"></script>
 <script src="/motion.js"></script>
 <script>AppNav.init({active:'analytics'});</script>
@@ -236,7 +238,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
           </div>
           <div id="clvBySport"></div>
         </div>
-        <div class="chart-wrap" id="clvChartWrap"><div class="chart-empty" style="padding:24px">No CLV data yet</div></div>
+        <div class="chart-wrap" id="clvChartWrap"><div class="chart-empty" style="padding:24px"><div class="empty-state-icon"><svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="13"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="19" y1="20" x2="19" y2="4"/></svg></div>No CLV data yet</div></div>
       </div>
     </div>
 
@@ -509,7 +511,7 @@ function renderStats(){
 function renderROICurve(){
   const el=document.getElementById('roiCurveWrap');
   const p=allPicks.filter(x=>x.result==='win'||x.result==='loss'||x.result==='push');
-  if(p.length<2){el.innerHTML='<div class="chart-empty">Post 2+ picks to see your ROI curve.</div>';return;}
+  if(p.length<2){el.innerHTML='<div class="chart-empty"><div class="empty-state-icon">'+Icon('trending-up',{size:22})+'</div>Post 2+ picks to see your ROI curve.</div>';return;}
   const W=900,H=220,PL=58,PR=16,PT=16,PB=36,CW=W-PL-PR,CH=H-PT-PB;
   let cumStake=0,cumPnl=0;
   _roiPts=[{i:0,roi:0,pnl:0,cumPnl:0,date:p[0].createdAt,event:'Start',market:'',odds:0,result:''}];
@@ -596,7 +598,7 @@ function renderROICurve(){
 function renderProfitGraph(){
   const el=document.getElementById('profitWrap');
   const settled=allPicks.filter(p=>p.result!=='pending');
-  if(settled.length<2){el.innerHTML='<div class="chart-empty">Your curve builds as results settle.</div>';return;}
+  if(settled.length<2){el.innerHTML='<div class="chart-empty"><div class="empty-state-icon">'+Icon('clock',{size:22})+'</div>Your curve builds as results settle.</div>';return;}
   const W=900,H=180,PL=52,PR=16,PT=14,PB=8,CW=W-PL-PR,CH=H-PT-PB;
 
   // Sample if too many picks
@@ -643,7 +645,7 @@ function renderProfitGraph(){
 function renderWRTrend(){
   const el=document.getElementById('wrTrendWrap');
   const settled=allPicks.filter(p=>p.result!=='pending');
-  if(settled.length<5){el.innerHTML='<div class="chart-empty" style="padding:24px">5+ settled picks unlocks this view.</div>';return;}
+  if(settled.length<5){el.innerHTML='<div class="chart-empty" style="padding:24px"><div class="empty-state-icon">'+Icon('lock',{size:22})+'</div>5+ settled picks unlocks this view.</div>';return;}
   const WIN=30;const pts=[];
   settled.forEach((p,i)=>{const sl=settled.slice(Math.max(0,i-WIN+1),i+1);const w=sl.filter(x=>x.result==='win').length;pts.push((w/sl.length)*100);});
   const W=400,H=130,PT=8,PR=10,PB=8,PL=8,CW=W-PL-PR,CH=H-PT-PB;
@@ -704,7 +706,7 @@ function renderMarkets(){
     const avgOdds=d.odds.reduce((s,v)=>s+v,0)/d.odds.length;
     return{name,roi,wr,picks:d.picks,wins:d.wins,losses:d.losses,pushes:d.pushes,pnl:d.pnl,avgOdds};
   }).sort((a,b)=>b.roi-a.roi).slice(0,12);
-  if(!list.length){el.innerHTML='<div class="chart-empty" style="padding:24px">No market data yet</div>';return;}
+  if(!list.length){el.innerHTML='<div class="chart-empty" style="padding:24px"><div class="empty-state-icon">'+Icon('bar-chart',{size:22})+'</div>No market data yet</div>';return;}
   const maxROI=Math.max(...list.map(d=>Math.abs(d.roi)))||1;
   el.innerHTML=`<table class="mkt-table"><thead><tr><th>Market</th><th style="text-align:right">ROI</th><th style="text-align:right">WR</th><th style="text-align:right">W-L-P</th><th style="text-align:right">Picks</th></tr></thead><tbody>${
     list.map(d=>{const rPos=d.roi>=0;const barW=Math.min(100,(Math.abs(d.roi)/maxROI)*100).toFixed(0);const _rc=_mktProv?'var(--mu)':(rPos?'var(--gr)':'var(--rd)');return`<tr><td><div class="mkt-name">${d.name}</div><div class="mkt-roi-bar"><div class="mkt-roi-fill" style="width:${barW}%;background:${_rc}"></div></div></td><td style="text-align:right;font-family:var(--font-mono);color:${_rc}">${rPos?'+':''}${d.roi.toFixed(1)}%</td><td style="text-align:right;font-family:var(--font-mono);color:${_mktProv?'var(--mu)':'var(--mu2)'}">${d.wr.toFixed(0)}%</td><td style="text-align:right;font-family:var(--font-mono);color:var(--mu2)">${d.wins}–${d.losses}${d.pushes>0?`–${d.pushes}P`:''}</td><td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${d.picks}</td></tr>`;}).join('')
@@ -728,7 +730,7 @@ function renderLeagues(){
     const wr=(d.wins+d.losses)>0?((d.wins/(d.wins+d.losses))*100):0;
     return{name,roi,wr,picks:d.picks,wins:d.wins,losses:d.losses,pnl:d.pnl};
   }).sort((a,b)=>b.roi-a.roi);
-  if(!list.length){el.innerHTML='<div class="chart-empty" style="padding:24px">No league data yet</div>';return;}
+  if(!list.length){el.innerHTML='<div class="chart-empty" style="padding:24px"><div class="empty-state-icon">'+Icon('bar-chart',{size:22})+'</div>No league data yet</div>';return;}
   const maxROI=Math.max(...list.map(d=>Math.abs(d.roi)))||1;
   el.innerHTML=`<table class="mkt-table"><thead><tr><th>Sport</th><th style="text-align:right">ROI</th><th style="text-align:right">WR</th><th style="text-align:right">P&amp;L</th><th style="text-align:right">Picks</th></tr></thead><tbody>${
     list.map(d=>{const rPos=d.roi>=0;const pPos=d.pnl>=0;const barW=Math.min(100,(Math.abs(d.roi)/maxROI)*100).toFixed(0);const _lrc=_lgProv?'var(--mu)':(rPos?'var(--gr)':'var(--rd)');return`<tr><td><div class="mkt-name">${d.name}</div><div class="mkt-roi-bar"><div class="mkt-roi-fill" style="width:${barW}%;background:${_lrc}"></div></div></td><td style="text-align:right;font-family:var(--font-mono);color:${_lrc}">${rPos?'+':''}${d.roi.toFixed(1)}%</td><td style="text-align:right;font-family:var(--font-mono);color:${_lgProv?'var(--mu)':'var(--mu2)'}">${d.wr.toFixed(0)}%</td><td style="text-align:right;font-family:var(--font-mono);color:${pPos?'var(--gr)':'var(--rd)'}">${pPos?'+':''}${d.pnl.toFixed(1)}u</td><td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${d.picks}</td></tr>`;}).join('')
@@ -775,7 +777,7 @@ function renderStreaks(){
 // ── 9. VARIANCE ANALYSIS ─────────────────────────────────────────
 function renderVariance(){
   const settled=allPicks.filter(p=>p.result!=='pending');
-  if(settled.length<5){document.getElementById('varChartWrap').innerHTML='<div class="chart-empty" style="padding:16px">5+ settled picks unlocks this analysis.</div>';return;}
+  if(settled.length<5){document.getElementById('varChartWrap').innerHTML='<div class="chart-empty" style="padding:16px"><div class="empty-state-icon">'+Icon('lock',{size:22})+'</div>5+ settled picks unlocks this analysis.</div>';return;}
   const returns=settled.map(p=>p.stake>0?p.pnl/p.stake:0);
   const mean=returns.reduce((s,v)=>s+v,0)/returns.length;
   const variance=returns.reduce((s,v)=>s+Math.pow(v-mean,2),0)/returns.length;

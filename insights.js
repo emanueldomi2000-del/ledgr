@@ -100,6 +100,7 @@
 .ig-trend-badge.active{background:rgba(184,159,255,.1);color:#b89fff;border:1px solid rgba(184,159,255,.2)}
 .ig-trend-badge.cold{background:rgba(56,189,248,.08);color:#38bdf8;border:1px solid rgba(56,189,248,.18)}
 .ig-trend-empty{font-family:'DM Mono',monospace;font-size:11px;color:var(--mu,#6b6b6b);padding:16px 0;text-align:center}
+.ig-trend-empty .empty-state-icon{margin-bottom:8px;opacity:.6}
 
 /* ─── Alert Strip ─── */
 .ig-alert-strip{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
@@ -863,7 +864,7 @@
     if(!el)return;
     var trends=computeTrends(allPicks);
     if(!trends.length){
-      el.innerHTML='<div class="ig-trend-empty">Not enough settled data yet.</div>';
+      el.innerHTML='<div class="ig-trend-empty"><div class="empty-state-icon">'+(window.Icon?Icon('bar-chart',{size:18}):'')+'</div>Not enough settled data yet.</div>';
       return;
     }
     el.innerHTML='<div class="ig-trend-list">'+trends.map(trendItemHTML).join('')+'</div>';

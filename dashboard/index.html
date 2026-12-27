@@ -189,7 +189,6 @@ select option{background:#15122a}
 .conf-badge.max{background:var(--acg);color:var(--ac)}
 .pick-reasoning{font-size:11px;color:var(--mu2);margin-top:6px;font-style:italic;line-height:1.5;border-top:1px solid var(--bd);padding-top:6px}
 
-.empty{text-align:center;padding:40px;color:var(--mu);font-family:var(--font-mono);font-size:12px}
 .toast{position:fixed;bottom:24px;right:24px;background:var(--ac);color:#07060d;padding:12px 24px;border-radius:10px;font-family:var(--font-display);font-size:16px;letter-spacing:2px;z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
 .toast.show{transform:translateY(0);opacity:1}
 .not-logged{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center}
@@ -343,6 +342,7 @@ select option{background:#15122a}
 <body>
 <div class="bg-glow"></div>
 <script src="/shared/escape.js"></script>
+<script src="/icons.js"></script>
 <script src="/app-nav.js"></script>
 <script src="/motion.js"></script>
 <script>AppNav.init({ active: 'dashboard' });</script>
@@ -401,7 +401,7 @@ select option{background:#15122a}
     </div>
     <div class="grid">
       <!-- LEFT: POST A PICK -->
-      <div class="panel">
+      <div class="panel" id="postPickPanel">
         <div class="panel-title">POST A PICK</div>
 
         <!-- Mode toggle -->
@@ -533,7 +533,12 @@ select option{background:#15122a}
           <svg id="roiSvg" width="100%" height="28" viewBox="0 0 300 28" preserveAspectRatio="none"></svg>
         </div>
 
-        <div id="myPicks"><div class="empty">Your verified record starts here.<br>Post your first pick — it locks the moment it goes live.</div></div>
+        <div id="myPicks"><div class="empty-state">
+          <div class="empty-state-icon"><svg class="icon-svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <h3>YOUR RECORD STARTS HERE</h3>
+          <p>Post your first pick — it locks the moment it goes live.</p>
+          <a href="#postPickPanel" class="empty-state-cta">POST A PICK &rarr;</a>
+        </div></div>
       </div>
     </div>
   </div>
@@ -1020,7 +1025,14 @@ function renderMyPicks(){
   _sharePicks=filtered;
   const c=document.getElementById('myPicks');
   if(!filtered.length){
-    c.innerHTML=`<div class="empty">${currentPickFilter==='all'?'Your verified record starts here. Post your first pick.':'No '+currentPickFilter+' picks yet.'}</div>`;
+    c.innerHTML=currentPickFilter==='all'
+      ?`<div class="empty-state">
+          <div class="empty-state-icon">${Icon('target',{size:40})}</div>
+          <h3>YOUR RECORD STARTS HERE</h3>
+          <p>Post your first pick — it locks the moment it goes live.</p>
+          <a href="#postPickPanel" class="empty-state-cta">POST A PICK &rarr;</a>
+        </div>`
+      :`<div class="empty-state" style="padding:20px"><p>No ${currentPickFilter} picks yet.</p></div>`;
     return;
   }
   const confLabels={low:'🔴 Low',medium:'🟡 Med',high:'🟢 High',max:'⚡ Max'};
