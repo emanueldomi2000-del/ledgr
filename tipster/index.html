@@ -86,8 +86,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes abElecRun{from{background:linear-gradient(#1a1a2a,#1a1a2a) padding-box,conic-gradient(from 0deg,#7B2CFF,#fff 45deg,#7B2CFF 90deg,#4FC3F7 180deg,#fff 225deg,#7B2CFF) border-box}to{background:linear-gradient(#1a1a2a,#1a1a2a) padding-box,conic-gradient(from 360deg,#7B2CFF,#fff 45deg,#7B2CFF 90deg,#4FC3F7 180deg,#fff 225deg,#7B2CFF) border-box}}
 .ab-inferno-core{border:2px solid #FF6B35!important;box-shadow:0 0 12px rgba(255,107,53,0.5);animation:abInferno 1.5s ease-in-out infinite}
 @keyframes abInferno{0%,100%{border-color:#FF6B35}50%{border-color:#FFD700;box-shadow:0 0 24px rgba(255,107,53,0.8)}}
-.ab-cosmic-rift{border:3px solid transparent!important;background:linear-gradient(#0a0a1a,#0a0a1a) padding-box,conic-gradient(#7B2CFF,#4FC3F7,#00E5A0,#FFD700,#FF6BFF,#7B2CFF) border-box;animation:abCosmicHue 3s linear infinite;box-shadow:0 0 12px rgba(123,44,255,0.4)}
-@keyframes abCosmicHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.ab-cosmic-rift{border:3px solid transparent!important;background:linear-gradient(#0a0a1a,#0a0a1a) padding-box,conic-gradient(#7B2CFF,#4FC3F7,#00E5A0,#FFD700,#FF6BFF,#7B2CFF) border-box;box-shadow:0 0 12px rgba(123,44,255,0.4)}
 .ab-dragon-soul{border:3px solid #FF3355!important;animation:abDragonFire 2s ease-in-out infinite;box-shadow:0 0 16px rgba(255,51,85,0.5);position:relative;overflow:visible}
 .ab-dragon-soul::before,.ab-dragon-soul::after{content:'🔥';position:absolute;font-size:11px;top:50%;left:50%;animation:abFireOrbit 2.5s linear infinite;pointer-events:none}
 .ab-dragon-soul::after{content:'🐉';font-size:10px;animation:abFireOrbit 2.5s linear infinite reverse;animation-delay:-1.25s}
@@ -109,8 +108,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes abCelestial{0%,100%{border-color:rgba(170,120,255,0.3)}50%{border-color:rgba(170,120,255,0.8);box-shadow:0 0 24px rgba(170,120,255,0.4)}}
 .ab-time-collapse{border:2px solid rgba(255,107,255,0.7)!important;animation:abTimeGlitch 1.5s steps(4) infinite}
 @keyframes abTimeGlitch{0%{border-color:rgba(255,107,255,0.7);transform:translate(0)}25%{border-color:rgba(79,195,247,0.9);transform:translate(-2px,1px) skewX(-2deg)}50%{border-color:rgba(255,51,85,0.8);transform:translate(2px,-1px) skewX(2deg)}75%{border-color:rgba(255,215,0,0.7);transform:translate(-1px,2px)}100%{border-color:rgba(255,107,255,0.7);transform:translate(0)}}
-.ab-singularity{border:3px solid transparent!important;background:radial-gradient(circle at 50%,#000005,#050010) padding-box,conic-gradient(#FF6BFF 0deg,#000 60deg,#7B2CFF 120deg,#000 180deg,#4FC3F7 240deg,#000 300deg,#FF6BFF 360deg) border-box;box-shadow:0 0 28px rgba(255,107,255,0.4);animation:abSingSpin 1.2s linear infinite;position:relative;overflow:visible}
-@keyframes abSingSpin{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.ab-singularity{border:3px solid transparent!important;background:radial-gradient(circle at 50%,#000005,#050010) padding-box,conic-gradient(#FF6BFF 0deg,#000 60deg,#7B2CFF 120deg,#000 180deg,#4FC3F7 240deg,#000 300deg,#FF6BFF 360deg) border-box;box-shadow:0 0 28px rgba(255,107,255,0.4);position:relative;overflow:visible}
 .ab-unknown-signal{border:2px solid rgba(0,255,80,0.4)!important;animation:abSignal .8s steps(3) infinite}
 @keyframes abSignal{0%{border-color:rgba(0,255,80,0.4);transform:translate(0)}33%{border-color:rgba(0,200,255,0.6);transform:translate(-1px,0)}66%{border-color:rgba(255,0,100,0.5);transform:translate(1px,0)}}
 .ab-redacted{animation:abRedacted 4s linear infinite}

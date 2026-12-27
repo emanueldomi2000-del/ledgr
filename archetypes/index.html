@@ -890,13 +890,22 @@ function renderGrid(sorted) {
 }
 
 function applyRarityTreatments(grid) {
+  // Pause shimmer/pulse loops while their card is off-screen — same pattern
+  // used for the live ticker (live.js _observeTicker) to avoid running
+  // several infinite animations at once regardless of scroll position.
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    entries.forEach(e => { e.target.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; });
+  }, { threshold: 0 }) : null;
+
   grid.querySelectorAll('.arch-vault-card').forEach(card => {
     if (card.classList.contains('legendary')) {
       const shimmer = document.createElement('div');
       shimmer.style.cssText = `position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.06),transparent);animation:legendShimmer ${(4+Math.random()*2).toFixed(1)}s linear infinite;pointer-events:none;z-index:0;`;
       card.appendChild(shimmer);
+      if (io) io.observe(shimmer);
     } else if (card.classList.contains('mythic')) {
       card.style.animation = 'mythicPulse 3s ease-in-out infinite';
+      if (io) io.observe(card);
       card.addEventListener('mouseenter', () => {
         card.style.animation = 'mythicGlitch 0.4s steps(3) infinite';
         card.style.filter = 'hue-rotate(15deg)';
