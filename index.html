@@ -31,7 +31,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,179,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,179,0.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black,transparent);pointer-events:none}
 .hero-orb{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,179,0.07),transparent 68%);top:0;left:50%;transform:translateX(-50%);pointer-events:none}
 
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,179,0.07);border:1px solid rgba(0,255,179,0.2);color:var(--color-purple-light);padding:6px 16px;border-radius:4px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,179,0.07);border:1px solid rgba(0,255,179,0.2);color:var(--color-app-accent);padding:6px 16px;border-radius:4px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;position:relative;z-index:2}
 .hero-dot{width:5px;height:5px;background:#00A876;border-radius:50%;animation:blink 2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 
@@ -46,7 +46,7 @@ h1{font-family:var(--font-display);font-size:clamp(36px,5.5vw,82px);font-weight:
 .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;position:relative;z-index:2}
 .btn-primary{background:var(--color-purple);color:#fff;padding:12px 28px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s;font-family:var(--font-body);letter-spacing:.2px}
 .btn-primary:hover{background:var(--color-purple-light);transform:translateY(-1px)}
-.btn-secondary{color:var(--color-purple-light);padding:11px 28px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;border:1px solid var(--color-purple);font-family:var(--font-body)}
+.btn-secondary{color:var(--color-app-accent);padding:11px 28px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;border:1px solid var(--color-purple);font-family:var(--font-body)}
 .btn-secondary:hover{background:rgba(0,255,179,0.1);transform:translateY(-1px)}
 
 .hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;position:relative;z-index:2}
@@ -58,12 +58,12 @@ h1{font-family:var(--font-display);font-size:clamp(36px,5.5vw,82px);font-weight:
 .ticker-wrap{border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);overflow:hidden;padding:10px 0;background:rgba(0,255,179,0.02);position:relative;z-index:1;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 60px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 60px,#000 calc(100% - 60px),transparent 100%)}
 .ticker{display:flex;white-space:nowrap;animation:tick 32s linear infinite;width:max-content}
 .ti{font-family:var(--font-mono);font-size:10px;color:var(--color-muted);letter-spacing:.8px;padding:0 32px}
-.ti b{color:var(--color-purple-light)}
+.ti b{color:var(--color-app-accent)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* TRUST SECTION */
 .trust{padding:56px 24px;max-width:1000px;margin:0 auto;position:relative;z-index:1}
-.sec-label{font-family:var(--font-mono);font-size:10px;color:var(--color-purple-light);letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:10px}
+.sec-label{font-family:var(--font-mono);font-size:10px;color:var(--color-app-accent);letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:10px}
 .sec-h{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:1px;line-height:1;margin-bottom:36px;color:var(--color-text)}
 .sec-h em{color:var(--color-purple);font-style:normal}
 

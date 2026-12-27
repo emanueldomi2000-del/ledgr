@@ -14,7 +14,7 @@
 
   function applyTheme() {
     var cust = getCustomization();
-    var theme = cust.themeId || localStorage.getItem('ledgr_profile_theme') || '#7B2CFF';
+    var theme = cust.themeId || localStorage.getItem('ledgr_profile_theme') || '#00B388';
     document.documentElement.style.setProperty('--ac', theme);
     document.documentElement.style.setProperty('--profile-accent', theme);
   }
