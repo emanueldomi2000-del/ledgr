@@ -122,6 +122,7 @@
   var MAX_TICKER  = 24;
 
   function _buildHistoricalMsgs(picks) {
+    var now = Date.now();
     var msgs = [];
     var tmap = {};
     picks.forEach(function (p) {
@@ -525,6 +526,8 @@
 
   // ── Boot ─────────────────────────────────────────────────────────────────────
   async function init() {
+    var _ctrl = new AbortController();
+    var _xt = setTimeout(function () { _ctrl.abort(); }, 15000);
     try {
       if (IS_LB) _injectLBTicker();
 
@@ -532,9 +535,11 @@
       _wireWS();
 
       // Cold fetch for initial ticker + sidebar history
-      var r = await fetch(API + '/picks', { cache: 'no-store' });
+      var r = await fetch(API + '/picks', { cache: 'no-store', signal: _ctrl.signal });
+      clearTimeout(_xt);
+      if (!r.ok) throw new Error('Server error');
       var picks = await r.json();
-      if (!Array.isArray(picks)) return;
+      if (!Array.isArray(picks)) throw new Error('Invalid response');
 
       _tickerMsgs = _buildHistoricalMsgs(picks);
       _refreshTicker();
@@ -552,6 +557,7 @@
 
       // Active dots on leaderboard
       if (IS_LB) {
+        var now = Date.now();
         var active48 = {};
         picks.forEach(function (p) {
           if (now - new Date(p.createdAt).getTime() < 172800000 && p.user && p.user.username)
@@ -568,7 +574,11 @@
         }
       }, 90000);
 
-    } catch (_) { /* Non-critical — silent fail */ }
+    } catch (_) {
+      clearTimeout(_xt);
+      _setTickerEl('lv-msgs', ['Live feed unavailable']);
+      _setTickerEl('tickerText', ['Live feed unavailable']);
+    }
   }
 
   if (document.readyState === 'loading') {

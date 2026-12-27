@@ -979,7 +979,12 @@ async function loadPicks(){
     if(window.checkBadgeUnlock)window.checkBadgeUnlock(allMyPicks);
     if(window.checkStreak)window.checkStreak(allMyPicks);
     _checkMilestonesDash(allMyPicks);
-  }catch(e){clearTimeout(_xt);console.error(e);}
+  }catch(e){
+    clearTimeout(_xt);
+    console.error(e);
+    const mp=document.getElementById('myPicks');
+    if(mp)mp.innerHTML='<div class="empty-state"><span class="icon">⚠️</span><h3>COULD NOT LOAD</h3><p>Check your connection — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></p></div>';
+  }
 }
 
 function _checkMilestonesDash(picks){

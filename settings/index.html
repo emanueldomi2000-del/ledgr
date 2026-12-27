@@ -1617,8 +1617,11 @@ function loadIdentitySettings(){
 async function fetchAndComputeDNA(){
   const dnaEl=document.getElementById('dnaContent');
   if(!dnaEl||!user?.username)return;
+  const _ctrl=new AbortController();
+  const _xt=setTimeout(()=>_ctrl.abort(),15000);
   try{
-    const r=await fetch(API+'/rankings/'+user.username);
+    const r=await fetch(API+'/rankings/'+user.username,{signal:_ctrl.signal});
+    clearTimeout(_xt);
     if(!r.ok)throw new Error();
     const data=await r.json();
     const settled=(data.wins||0)+(data.losses||0);
@@ -1700,7 +1703,8 @@ async function fetchAndComputeDNA(){
     </div>
     ${settled<10?'<div class="dna-warning">⚠ Post at least 10 settled picks for accurate DNA detection.</div>':''}`;
   }catch(e){
-    dnaEl.innerHTML='<div class="dna-loading">Could not load stats — keep posting picks to unlock your DNA.</div>';
+    clearTimeout(_xt);
+    dnaEl.innerHTML='<div class="dna-loading">Could not load stats — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></div>';
   }
 }
 

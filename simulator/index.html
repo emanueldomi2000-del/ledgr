@@ -309,8 +309,12 @@ function selectRisk(mode, el) {
 }
 
 async function loadPicks() {
+  const _ctrl = new AbortController();
+  const _xt = setTimeout(() => _ctrl.abort(), 15000);
   try {
-    const resp = await fetch(API + '/picks', { cache: 'no-store' });
+    const resp = await fetch(API + '/picks', { cache: 'no-store', signal: _ctrl.signal });
+    clearTimeout(_xt);
+    if (!resp.ok) throw new Error('Server error');
     allPicks = await resp.json();
     if (!Array.isArray(allPicks)) allPicks = [];
     const tipsters = {};
@@ -318,7 +322,8 @@ async function loadPicks() {
     const sel = document.getElementById('tipsterFilter');
     sel.innerHTML = '<option value="all">All Tipsters</option>' + Object.keys(tipsters).sort().map(n => `<option value="${n}">@${n}</option>`).join('');
   } catch (e) {
-    document.getElementById('resultsContainer').innerHTML = '<div class="empty-state"><span class="icon">⚠️</span><h3>SYNC IN PROGRESS</h3><p>Could not load data. Try refreshing in a moment.</p></div>';
+    clearTimeout(_xt);
+    document.getElementById('resultsContainer').innerHTML = '<div class="empty-state"><span class="icon">⚠️</span><h3>SYNC IN PROGRESS</h3><p>Could not load data — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></p></div>';
   }
 }
 
