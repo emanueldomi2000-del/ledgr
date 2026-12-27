@@ -2,65 +2,74 @@
    LEDGR /app-tokens.css
    Canonical design tokens for all app pages.
    Load as the FIRST stylesheet on every app page.
-   Phase 2 — Foundation
+   Palette: "Ledgr Mint" — light, mobile-first. v2026-12-27.
 ───────────────────────────────────────────────────────────────────────── */
 
 /* App font stack — load centrally so pages don't repeat the Google Fonts URL */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
 
 :root {
 
   /* ── BACKGROUNDS ── */
-  --bg:  #07060d;       /* canonical app background (purple-tinted black) */
-  --s1:  #0c0a1a;       /* surface — cards, panels */
-  --s2:  #15122a;       /* elevated surface — hover state, dropdowns */
+  --bg:  #F6FFFB;       /* canonical app background (mint-tinted white) */
+  --s1:  #FFFFFF;       /* surface — cards, panels */
+  --s2:  #EEFBF5;       /* elevated surface — hover state, dropdowns */
 
   /* ── BORDERS ── */
-  --bd:  rgba(184,159,255,0.10);  /* default border — soft purple glow */
-  --bd2: rgba(184,159,255,0.20);  /* stronger border — hover / focus */
+  --bd:  #DFF3EC;                  /* default border */
+  --bd2: #BFE6D8;                  /* stronger border — hover / focus */
 
-  /* ── ACCENT — two-tier system ── */
-  --ac:       #b89fff;                   /* soft lavender — decorative, glow, hover tints */
-  --ac-vivid: #7B2CFF;                   /* vivid brand purple — CTAs, primary actions */
-  --ac-light: #B14CFF;                   /* lighter purple — hover on vivid */
-  --acg:      rgba(184,159,255,0.07);    /* accent background tint */
-  --acg2:     rgba(184,159,255,0.14);    /* stronger accent tint */
+  /* ── ACCENT — two-tier system ──
+     --ac is the TEXT-SAFE accent (links, logo, active nav, icons on light bg).
+     --ac-vivid / --ac-light are the two gradient stops — for FILLS only
+     (button backgrounds, badges, progress bars, glows) where contrast comes
+     from the surface behind the text, not from the accent itself. */
+  --ac:       #00B388;                   /* readable accent — text, links, icons */
+  --ac-vivid: #00FFB3;                   /* gradient stop 1 — fills, CTAs */
+  --ac-light: #00D9FF;                   /* gradient stop 2 — fills, hover */
+  --ac-gradient: linear-gradient(135deg, var(--ac-vivid), var(--ac-light));
+  --acg:      rgba(0,179,136,0.07);      /* accent background tint */
+  --acg2:     rgba(0,179,136,0.14);      /* stronger accent tint */
 
   /* ── TEXT ── */
-  --tx:  #f0edff;   /* primary text */
-  --mu:  #6a6690;   /* muted / secondary labels */
-  --mu2: #9590b8;   /* medium muted / metadata */
+  --tx:  #061014;   /* primary text */
+  --mu:  #5F7370;   /* muted / secondary labels */
+  --mu2: #3C4A48;   /* medium muted / metadata */
+
+  /* ── SECONDARY BUTTON (explicit, per brand spec) ── */
+  --btn2-bg: #061014;   /* secondary button fill — near-black */
+  --btn2-tx: #7CFFB2;   /* secondary button text — mint */
 
   /* ── SEMANTIC COLORS ── */
-  --gr:     #34d399;   /* win / positive (Tailwind emerald-400) */
-  --rd:     #f87171;   /* loss / negative (Tailwind red-400) */
-  --gold:   #fbbf24;   /* prestige / rank */
-  --cyan:   #38bdf8;   /* platinum / sky */
-  --orange: #fb923c;   /* streak / heat */
-  --silver: #94a3b8;   /* silver division */
-  --bronze: #b47850;   /* bronze division */
+  --gr:     #00A876;   /* win / positive */
+  --rd:     #F43F5E;   /* loss / negative */
+  --gold:   #F5B942;   /* prestige / rank — earned only, used sparingly */
+  --cyan:   #00D9FF;   /* platinum / sky (same family as accent-light) */
+  --orange: #FB923C;   /* streak / heat */
+  --silver: #94A3B8;   /* silver division */
+  --bronze: #B47850;   /* bronze division */
 
   /* ── RARITY COLORS (badge system) ── */
-  --rarity-common:    #94a3b8;   /* common — 6 particles */
-  --rarity-rare:      #38bdf8;   /* rare    — 12 particles */
-  --rarity-epic:      #b89fff;   /* epic    — 18 particles */
-  --rarity-legendary: #fbbf24;   /* legendary — 36 particles, animated border */
+  --rarity-common:    #94A3B8;   /* common */
+  --rarity-rare:      #00D9FF;   /* rare */
+  --rarity-epic:      #00B388;   /* epic */
+  --rarity-legendary: #F5B942;   /* legendary — animated border */
 
-  /* ── SHADOWS ── */
-  --shadow-sm:    0 2px  8px rgba(0,0,0,0.30);
-  --shadow-md:    0 4px 24px rgba(0,0,0,0.40);
-  --shadow-lg:    0 12px 48px rgba(0,0,0,0.50);
-  --shadow-glow:  0 0 24px rgba(184,159,255,0.15);
-  --shadow-gold:  0 0 24px rgba(251,191, 36,0.18);
-  --shadow-green: 0 0 24px rgba( 52,211,153,0.18);
-  --shadow-red:   0 0 24px rgba(248,113,113,0.18);
+  /* ── SHADOWS — light theme: soft, ink-tinted, never heavy black ── */
+  --shadow-sm:    0 2px  8px rgba(6,16,20,0.06);
+  --shadow-md:    0 4px 24px rgba(6,16,20,0.08);
+  --shadow-lg:    0 12px 48px rgba(6,16,20,0.10);
+  --shadow-glow:  0 0 24px rgba(0,179,136,0.15);
+  --shadow-gold:  0 0 24px rgba(245,185, 66,0.18);
+  --shadow-green: 0 0 24px rgba(  0,168,118,0.18);
+  --shadow-red:   0 0 24px rgba(244, 63, 94,0.18);
 
   /* ── GLOW VALUES (use in box-shadow / drop-shadow) ── */
-  --glow-ac:    rgba(184,159,255,0.35);
-  --glow-vivid: rgba(123, 44,255,0.35);
-  --glow-gold:  rgba(251,191, 36,0.35);
-  --glow-green: rgba( 52,211,153,0.35);
-  --glow-red:   rgba(248,113,113,0.35);
+  --glow-ac:    rgba(0,179,136,0.35);
+  --glow-vivid: rgba(0,255,179,0.35);
+  --glow-gold:  rgba(245,185, 66,0.35);
+  --glow-green: rgba(  0,168,118,0.35);
+  --glow-red:   rgba(244, 63, 94,0.35);
 
   /* ── BORDER RADIUS ── */
   --r-xs:  4px;
@@ -79,7 +88,7 @@
 
   /* ── TYPOGRAPHY ── */
   --font-display: 'Bebas Neue', sans-serif;   /* page titles, large numbers, logo */
-  --font-body:    'Syne',       sans-serif;   /* body copy, nav links, buttons */
+  --font-body:    'Inter',      sans-serif;   /* body copy, nav links, buttons */
   --font-mono:    'DM Mono',    monospace;    /* labels, metadata, data values */
 
   /* ── NAV DIMENSIONS ── */
@@ -90,8 +99,10 @@
   --slide-nav-w:     300px;
 
   /* ── BRIDGE ALIASES ────────────────────────────────────────────────────────
-     Maps brand.css --color-* names to the canonical app tokens.
-     Allows brand.css components to coexist without value conflicts.
+     Legacy --color-* names (formerly defined in the now-removed brand.css)
+     mapped onto the canonical app tokens above, so brand-nav/brand-card/
+     brand-btn-* components (merged into app-components.css) keep working
+     with zero markup changes.
   ───────────────────────────────────────────────────────────────────────── */
   --color-bg:           var(--bg);
   --color-surface:      var(--s1);
