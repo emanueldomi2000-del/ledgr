@@ -382,18 +382,20 @@
 
 /* Generic surface panel */
 .panel {
-  background: var(--s1, #0c0a1a);
+  background: var(--s1, #FFFFFF);
   border: 1px solid var(--bd, rgba(184,159,255,0.10));
   border-radius: var(--r-lg, 14px);
   padding: var(--sp-lg, 24px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(6,16,20,0.06));
 }
 
 /* Stat card — single metric display */
 .stat-card {
-  background: var(--s1, #0c0a1a);
+  background: var(--s1, #FFFFFF);
   border: 1px solid var(--bd, rgba(184,159,255,0.10));
   border-radius: var(--r-lg, 14px);
   padding: var(--sp-md, 16px) var(--sp-lg, 24px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(6,16,20,0.06));
   transition: background .2s;
 }
 .stat-card:hover { background: var(--s2, #15122a); }
@@ -420,10 +422,11 @@
 
 /* Glow card — accent border on hover */
 .glow-card {
-  background: var(--s1, #0c0a1a);
+  background: var(--s1, #FFFFFF);
   border: 1px solid var(--bd, rgba(184,159,255,0.10));
   border-radius: var(--r-lg, 14px);
   padding: var(--sp-lg, 24px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(6,16,20,0.06));
   transition: border-color .25s, box-shadow .25s;
 }
 .glow-card:hover {

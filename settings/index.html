@@ -1317,7 +1317,7 @@ function toggleSport(s){
 function renderThemes(){
   const grid=document.getElementById('themeGrid');
   if(!grid)return;
-  const cur=window.profileCustomization.themeId||'#7B2CFF';
+  const cur=window.profileCustomization.themeId||'#00B388';
   const swatches=THEMES.map(t=>`<div class="theme-swatch${cur===t.color?' selected':''}" id="theme_${t.id}" data-color="${t.color}" style="background:${t.color};--swatch-color:${t.color}" onclick="selectTheme('${t.color}')" title="${t.name}"></div>`).join('');
   grid.innerHTML=`<div class="theme-swatches-row">${swatches}</div><div class="theme-preview-bar"><div class="tpb-inner" id="themePreviewBar" style="background:${cur}"></div></div>`;
 }
@@ -1563,7 +1563,7 @@ async function postProfile(){
     border:pc.borderId||'none',
     bannerPack:pc.bannerId||'midnight',
     avatarBorder:pc.borderId||'none',
-    profileTheme:pc.themeId||'#7B2CFF',
+    profileTheme:pc.themeId||'#00B388',
     theme:config.theme||'purple',
     favSports:config.favSports||[],
     bio:config.bio||'',
@@ -2040,7 +2040,7 @@ window.onload=()=>{
   // window.profileCustomization already initialized from ledgr_profile_customization at script top — it is the single source of truth for cosmetics
 
   // Apply saved theme immediately
-  const _savedTheme=window.profileCustomization.themeId||'#7B2CFF';
+  const _savedTheme=window.profileCustomization.themeId||'#00B388';
   document.documentElement.style.setProperty('--ac',_savedTheme);
   document.documentElement.style.setProperty('--profile-accent',_savedTheme);
   document.documentElement.style.setProperty('--profile-glow',_savedTheme+'59');
@@ -2069,7 +2069,7 @@ window.onload=()=>{
   document.querySelectorAll('[data-border]').forEach(function(c) {
     c.classList.toggle('selected', c.getAttribute('data-border') === savedBorder);
   });
-  var savedThemeRestore = window.profileCustomization.themeId || '#7B2CFF';
+  var savedThemeRestore = window.profileCustomization.themeId || '#00B388';
   document.documentElement.style.setProperty('--ac', savedThemeRestore);
   document.querySelectorAll('.theme-swatch').forEach(function(s) {
     s.classList.toggle('selected', s.getAttribute('data-color') === savedThemeRestore);
