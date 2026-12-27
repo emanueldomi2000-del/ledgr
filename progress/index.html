@@ -66,12 +66,12 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 
 .hero-center { flex:1; min-width:220px; }
 .hero-div-name { font-family:var(--font-display); font-size:32px; font-weight:700; letter-spacing:2px; line-height:1; margin-bottom:4px; }
-.hero-elo-nums { font-family:var(--font-mono); font-size:13px; color:var(--mu2); margin-bottom:8px; letter-spacing:1px; font-variant-numeric:tabular-nums; }
+.hero-elo-nums { font-family:var(--font-mono); font-size:13px; color:rgba(255,255,255,.55); margin-bottom:8px; letter-spacing:1px; font-variant-numeric:tabular-nums; }
 .hero-bar-track { height:10px; background:rgba(255,255,255,0.06); border-radius:8px; overflow:hidden; margin-bottom:6px; position:relative; }
 .hero-bar-fill { height:100%; border-radius:8px; transition:width 0.8s cubic-bezier(0.34,1.15,0.64,1); position:relative; overflow:hidden; }
 .hero-bar-fill::after { content:''; position:absolute; top:0;left:-100%;width:100%;height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); animation:progressFlow 3s linear infinite; }
 @keyframes progressFlow { from{left:-100%} to{left:100%} }
-.hero-bar-sub { font-family:var(--font-mono); font-size:11px; color:var(--mu); margin-bottom:4px; }
+.hero-bar-sub { font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,.45); margin-bottom:4px; }
 .hero-bar-week { font-family:var(--font-mono); font-size:10px; color:var(--gr); }
 
 .hero-pills { display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
@@ -232,7 +232,7 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 @keyframes riseUp{0%,100%{opacity:.3;transform:translateX(-50%) translateY(0)}50%{opacity:.52;transform:translateX(-50%) translateY(-18px)}}
 .bg-horizon{position:fixed;bottom:-80px;left:50%;transform:translateX(-50%);width:1200px;height:380px;background:radial-gradient(ellipse,rgba(251,146,60,.07),rgba(251,191,36,.04) 30%,transparent 65%);pointer-events:none;z-index:0;animation:riseUp 11s ease-in-out infinite}
 /* ── Hero Next Reward ── */
-.hero-next-reward{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-family:var(--font-mono);font-size:10px;color:var(--mu);padding:5px 8px;background:rgba(255,255,255,.03);border-radius:5px}
+.hero-next-reward{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);padding:5px 8px;background:rgba(255,255,255,.03);border-radius:5px}
 /* ── Momentum Analysis ── */
 .momentum-analysis{margin-top:12px;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:6px;border-left:2px solid var(--ac);position:relative;z-index:1}
 .analysis-label{font-family:var(--font-mono);font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
@@ -254,7 +254,7 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 @keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 /* ── Hero Identity ── */
 .hero-identity{text-align:center;margin-top:8px}
-.hero-username{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--tx);letter-spacing:0.05em}
+.hero-username{font-family:'Bebas Neue',sans-serif;font-size:17px;color:rgba(255,255,255,.92);letter-spacing:0.05em}
 .hero-archetype{font-size:10px;color:var(--ac);font-family:'Syne',sans-serif;letter-spacing:0.12em;margin-top:1px}
 /* ── Season Identity Card ── */
 .season-identity-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 24px;text-align:center;margin-bottom:16px}
@@ -271,10 +271,10 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 
 /* ── Current Target Card ── */
 .current-target-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px 14px;min-width:150px;margin-top:4px}
-.ct-eyebrow{font-size:8px;letter-spacing:0.2em;color:var(--mu);font-family:'DM Mono',monospace;text-transform:uppercase;margin-bottom:5px}
+.ct-eyebrow{font-size:8px;letter-spacing:0.2em;color:rgba(255,255,255,.45);font-family:'DM Mono',monospace;text-transform:uppercase;margin-bottom:5px}
 .ct-goal{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:0.05em;margin-bottom:1px;line-height:1}
-.ct-rp{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);margin-bottom:7px}
-.ct-arrow{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;color:var(--mu);margin-bottom:4px}
+.ct-rp{font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.45);margin-bottom:7px}
+.ct-arrow{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,.45);margin-bottom:4px}
 .ct-arrow-icon{font-size:14px;animation:arrowPulse 1.5s ease-in-out infinite;display:inline-block}
 @keyframes arrowPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .ct-unlock{font-size:9px;color:var(--ac);font-family:'DM Mono',monospace;letter-spacing:0.04em}
@@ -868,23 +868,23 @@ function buildHTML(d) {
           </div>
         </div>
         <div class="hero-center">
-          <div class="hero-div-name" style="color:${_prov?'var(--mu)':divColor}">${_prov?`PROVISIONAL <span style="font-family:var(--font-mono);font-size:0.42em;color:var(--mu);opacity:.7;letter-spacing:0.5px;vertical-align:middle">· ${_settled}/20 · ${20-_settled} picks to unlock</span>`:`${tier.name} ${roman}`}</div>
-          <div class="hero-elo-nums" style="${_prov?'color:var(--mu);opacity:.45':''}">${actualElo.toLocaleString()} / ${tier.max.toLocaleString()} RP</div>
+          <div class="hero-div-name" style="color:${_prov?'rgba(255,255,255,.45)':divColor}">${_prov?`PROVISIONAL <span style="font-family:var(--font-mono);font-size:0.42em;color:rgba(255,255,255,.45);opacity:.7;letter-spacing:0.5px;vertical-align:middle">· ${_settled}/20 · ${20-_settled} picks to unlock</span>`:`${tier.name} ${roman}`}</div>
+          <div class="hero-elo-nums" style="${_prov?'color:rgba(255,255,255,.45);opacity:.45':''}">${actualElo.toLocaleString()} / ${tier.max.toLocaleString()} RP</div>
           <div class="hero-bar-track">
             <div class="hero-bar-fill" id="heroBarFill" style="width:0%;background:linear-gradient(90deg,${divColor}aa,${divColor})"></div>
           </div>
           ${isEmpty
             ? `<div style="font-family:var(--font-display);font-size:clamp(22px,3vw,30px);letter-spacing:4px;color:${divColor};margin:6px 0 4px;line-height:1;text-shadow:0 0 24px ${divColor}66">START YOUR JOURNEY</div>
-               <div style="font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:1px;margin-bottom:12px">Every legend begins with pick #1</div>
+               <div style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1px;margin-bottom:12px">Every legend begins with pick #1</div>
                <a href="/dashboard" style="display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#07060d;padding:9px 22px;border-radius:9px;font-family:var(--font-display);font-size:14px;letter-spacing:2px;text-decoration:none;box-shadow:0 4px 20px rgba(184,159,255,.3)">POST FIRST PICK →</a>`
-            : `<div class="hero-bar-sub" style="${_prov?'color:var(--mu);opacity:.5':''}">${eloToNext.toLocaleString()} RP until ${nextTier.name}</div>
+            : `<div class="hero-bar-sub" style="${_prov?'color:rgba(255,255,255,.45);opacity:.5':''}">${eloToNext.toLocaleString()} RP until ${nextTier.name}</div>
                ${!_prov && picks.length >= 5 ? (myRank > 0 && myRank <= 10
                  ? `<div class="hero-bar-week" style="color:var(--gr)">↑ #${myRank} globally</div>`
                  : myRank > 0
-                 ? `<div style="font-family:var(--font-mono);font-size:10px;color:var(--mu);margin-top:2px">Season rank: #${myRank}${rankPct!=null?' · Top '+(100-rankPct)+'%':''}</div>`
+                 ? `<div style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.45);margin-top:2px">Season rank: #${myRank}${rankPct!=null?' · Top '+(100-rankPct)+'%':''}</div>`
                  : '') : ''}
                ${tier.name !== 'LEGENDARY'
-                 ? `<div class="hero-next-reward"><span>→ ${nextTier.name}: ${_nextReward}</span>${_rpDelta>0?`<span style="color:var(--gr)">↑ +${_rpDelta} RP this week</span>`:`<span style="color:var(--mu)">Post wins for RP</span>`}</div>`
+                 ? `<div class="hero-next-reward"><span>→ ${nextTier.name}: ${_nextReward}</span>${_rpDelta>0?`<span style="color:var(--gr)">↑ +${_rpDelta} RP this week</span>`:`<span style="color:rgba(255,255,255,.45)">Post wins for RP</span>`}</div>`
                  : `<div class="hero-next-reward"><span>🏆 Maximum division reached</span><span style="color:var(--gold)">LEGENDARY</span></div>`}`
           }
         </div>
@@ -892,13 +892,13 @@ function buildHTML(d) {
         <div class="hero-pills">
           ${streak >= 3 ? `<span class="hero-pill pill-streak">${streak}W Streak 🔥</span>` : ''}
           ${!_prov && rankPct != null ? `<span class="hero-pill pill-rank">Top ${100-rankPct}%</span>` : ''}
-          ${(()=>{const _ps=wins+losses+pushes;const _pprov=_ps<20;return `<span class="hero-pill ${_pprov?'':sharpScore>=70?'pill-sharp-green':sharpScore>=40?'pill-sharp-amber':'pill-sharp-red'}" style="cursor:pointer${_pprov?';color:var(--mu);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)':''}" onclick="showSharpExplainer()" title="Click to see why">Sharp: ${sharpScore.toFixed(0)}${_pprov?` · ${_ps}/20`:''} ⓘ</span>`;})()}
+          ${(()=>{const _ps=wins+losses+pushes;const _pprov=_ps<20;return `<span class="hero-pill ${_pprov?'':sharpScore>=70?'pill-sharp-green':sharpScore>=40?'pill-sharp-amber':'pill-sharp-red'}" style="cursor:pointer${_pprov?';color:rgba(255,255,255,.45);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)':''}" onclick="showSharpExplainer()" title="Click to see why">Sharp: ${sharpScore.toFixed(0)}${_pprov?` · ${_ps}/20`:''} ⓘ</span>`;})()}
           ${tier.name !== 'LEGENDARY' ? `
           <div class="current-target-card">
             <div class="ct-eyebrow">Current Target</div>
             <div class="ct-goal" style="color:${nextTier.color}">${nextTier.name}</div>
             <div class="ct-rp">${eloToNext.toLocaleString()} RP needed</div>
-            <div class="ct-arrow"><span class="ct-arrow-icon">→</span><span style="color:var(--mu2)">${tier.name}</span><span>&nbsp;→&nbsp;</span><span style="color:${nextTier.color}">${nextTier.name}</span></div>
+            <div class="ct-arrow"><span class="ct-arrow-icon">→</span><span style="color:rgba(255,255,255,.55)">${tier.name}</span><span>&nbsp;→&nbsp;</span><span style="color:${nextTier.color}">${nextTier.name}</span></div>
             <div class="ct-unlock">Unlock: ${_nextReward}</div>
           </div>` : `
           <div class="current-target-card">
