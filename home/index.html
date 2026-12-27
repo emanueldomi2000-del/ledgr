@@ -735,6 +735,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <svg style="position:fixed;top:0;left:0;width:100%;height:100%;opacity:0.015;pointer-events:none;z-index:0;" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 80 0 L 0 0 0 80" fill="none" stroke="#ffffff" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/></svg>
 <div class="bg-grid"></div>
 <script src="/shared/escape.js"></script>
+<script src="/icons.js"></script>
 <script src="/app-nav.js"></script>
 <script src="/motion.js"></script>
 <script>AppNav.init({ active: 'home' });</script>
@@ -755,7 +756,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div id="heroArchHero"></div>
     <div class="hero-meta">
       <div class="division-badge div-bronze" id="divisionBadge"></div>
-      <div id="streakPill" style="display:none" class="streak-pill">🔥 <span id="streakText"></span></div>
+      <div id="streakPill" style="display:none" class="streak-pill"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 22c4.4 0 7-2.7 7-6.6 0-3-2-5-3.3-6.6.2 1.8-.5 3-1.7 3.3C14.8 9 14 6 11.5 4c.3 2-.6 4-2 5.5C8 11 7 13 7 15.2 7 19.2 9.4 22 12 22Z"/></svg> <span id="streakText"></span></div>
     </div>
     <div class="hero-sub">
       <span><b id="hsROI">—</b> ROI</span>
@@ -783,7 +784,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     </div>
     <div class="id-card-main">
       <div class="id-left">
-        <div class="id-av" id="idAv">?<div class="id-verified">✓</div></div>
+        <div class="id-av" id="idAv">?<div class="id-verified"><svg class="icon-svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></div>
         <div class="id-info">
           <div class="id-name" id="idName"><span class="skel-inline" style="width:120px;height:24px;display:inline-block;background:var(--s2);border-radius:4px;vertical-align:middle"></span></div>
           <div class="id-division div-bronze" id="idDiv"><span class="skel-inline" style="width:80px;height:12px;display:inline-block;background:var(--s2);border-radius:4px;vertical-align:middle"></span></div>
@@ -809,7 +810,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
   </div>
   <div class="hero-cards-row">
     <div class="missions-card panel-highlight">
-      <div class="missions-title">⚡ Daily Missions</div>
+      <div class="missions-title"><svg class="icon-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Daily Missions</div>
       <div id="dailyMissions"><div class="skel skel-text" style="width:60%;height:11px;margin-bottom:8px"></div><div class="skel skel-text" style="width:40%;height:9px"></div></div>
     </div>
     <div id="repProgressCard" style="display:none"></div>
@@ -857,9 +858,9 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div class="ticker-scroll">
       <div class="ticker-text" id="tickerText">
         <span><b>LEDGR</b> — picks verified in real time</span>
-        <span>🔥 Post picks · climb the leaderboard · build your record</span>
+        <span><svg class="icon-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M12 22c4.4 0 7-2.7 7-6.6 0-3-2-5-3.3-6.6.2 1.8-.5 3-1.7 3.3C14.8 9 14 6 11.5 4c.3 2-.6 4-2 5.5C8 11 7 13 7 15.2 7 19.2 9.4 22 12 22Z"/></svg> Post picks · climb the leaderboard · build your record</span>
         <span><b>LEDGR</b> — picks verified in real time</span>
-        <span>🔥 Post picks · climb the leaderboard · build your record</span>
+        <span><svg class="icon-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M12 22c4.4 0 7-2.7 7-6.6 0-3-2-5-3.3-6.6.2 1.8-.5 3-1.7 3.3C14.8 9 14 6 11.5 4c.3 2-.6 4-2 5.5C8 11 7 13 7 15.2 7 19.2 9.4 22 12 22Z"/></svg> Post picks · climb the leaderboard · build your record</span>
       </div>
     </div>
   </div>
@@ -1114,7 +1115,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 const API='https://ledgr-backend-7hmh.onrender.com';
 let user=null;
 const AV_COLORS=['linear-gradient(135deg,#7c3aed,#a855f7)','linear-gradient(135deg,#059669,#10b981)','linear-gradient(135deg,#b45309,#f59e0b)','linear-gradient(135deg,#0369a1,#38bdf8)','linear-gradient(135deg,#0f766e,#14b8a6)','linear-gradient(135deg,#dc2626,#ef4444)','linear-gradient(135deg,#7c3aed,#ec4899)'];
-const SPORT_ICON={'Soccer':'⚽','Basketball':'🏀','Tennis':'🎾','Football':'🏈','Baseball':'⚾','MMA/Boxing':'🥊'};
+const SPORT_ICON={'Soccer':'soccer','Basketball':'basketball','Tennis':'tennis','Football':'football','Baseball':'baseball','MMA/Boxing':'boxing'};
 
 /* ──── STATUS BADGE ENGINE ──── */
 function getPickBadges(pick,tipsterPicks){
@@ -1334,7 +1335,7 @@ function _renderDataError(){
   // Don't wipe miniLeaderboard — rankings fetch runs independently
   const mv=document.querySelector('.mvp-wrap');if(mv)mv.style.display='none';
   const ms=document.querySelector('.matchup-section');if(ms)ms.style.display='none';
-  const dm=document.getElementById('dailyMissions');if(dm)dm.innerHTML='<div class="mission-card"><div class="mission-icon">🎯</div><div class="mission-body"><div class="mission-title">Post your first verified pick</div><div class="mission-reward">+25 XP · First Blood badge</div></div><div class="mission-status todo">To do</div></div>';
+  const dm=document.getElementById('dailyMissions');if(dm)dm.innerHTML='<div class="mission-card"><div class="mission-icon">'+Icon('target')+'</div><div class="mission-body"><div class="mission-title">Post your first verified pick</div><div class="mission-reward">+25 XP · First Blood badge</div></div><div class="mission-status todo">To do</div></div>';
   renderMyPicks([]);
 }
 
@@ -1572,8 +1573,8 @@ function renderIdentityPanel(myPicks,rank,totalTipsters){
   const pts=[0,...sorted.map(p=>{cum+=p.pnl;cumStake+=p.stake;return cumStake>0?(cum/cumStake)*100:0;})];
   if(pts.length>1){const min=Math.min(...pts),max=Math.max(...pts),range=max-min||1;const W=280,H=40;const svgPts=pts.map((v,i)=>`${(i/(pts.length-1||1))*W},${H-((v-min)/range)*(H-6)-3}`).join(' ');const isPos=pts[pts.length-1]>=0;const color=isPos?'#34d399':'#f87171';const graph=document.getElementById('idGraph');if(graph)graph.innerHTML=`<defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.2"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${svgPts} ${W},${H}" fill="url(#ig)"/><polyline points="${svgPts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;}
   const today=new Date().toDateString();const todayPicks=myPicks.filter(p=>new Date(p.createdAt).toDateString()===today);const todayWins=todayPicks.filter(p=>p.result==='win').length;const tails=getTails();const tailedToday=Object.values(tails).filter(t=>t&&new Date(t.ts).toDateString()===today).length;
-  const missions=[{icon:'🎯',text:'Post 1 pick today',reward:'+25 XP · Sharp Score boost',done:todayPicks.length>=1},{icon:'🔥',text:'Keep your streak alive',reward:'+50 XP · Streak badge eligible',done:finalStreak>=1},{icon:'👥',text:'Tail 2 picks',reward:'+15 XP · Follower network XP',done:tailedToday>=2},{icon:'📈',text:'Win a pick today',reward:'+75 XP · Boosts reliability score',done:todayWins>=1}];
-  const missionsEl=document.getElementById('dailyMissions');if(missionsEl)missionsEl.innerHTML=missions.map(m=>`<div class="mission-card"><div class="mission-icon">${m.icon}</div><div class="mission-body"><div class="mission-title">${m.text}</div><div class="mission-reward">${m.reward}</div></div><div class="mission-status ${m.done?'done':'todo'}">${m.done?'✓ Done':'To do'}</div></div>`).join('');
+  const missions=[{icon:Icon('target'),text:'Post 1 pick today',reward:'+25 XP · Sharp Score boost',done:todayPicks.length>=1},{icon:Icon('fire'),text:'Keep your streak alive',reward:'+50 XP · Streak badge eligible',done:finalStreak>=1},{icon:Icon('users'),text:'Tail 2 picks',reward:'+15 XP · Follower network XP',done:tailedToday>=2},{icon:Icon('trending-up'),text:'Win a pick today',reward:'+75 XP · Boosts reliability score',done:todayWins>=1}];
+  const missionsEl=document.getElementById('dailyMissions');if(missionsEl)missionsEl.innerHTML=missions.map(m=>`<div class="mission-card"><div class="mission-icon">${m.icon}</div><div class="mission-body"><div class="mission-title">${m.text}</div><div class="mission-reward">${m.reward}</div></div><div class="mission-status ${m.done?'done':'todo'}">${m.done?Icon('check',{size:10})+' Done':'To do'}</div></div>`).join('');
   if(window.Follows&&user&&user.id){window.Follows.getFollowerCount(user.id).then(count=>{const el=document.getElementById('idFollowers');if(el)el.textContent=count+(count===1?' follower':' followers');});}
   // Subscriber count for tipsters
   if(user&&user.id){fetch(API+'/subscribers/'+user.id).then(r=>r.json()).then(d=>{if(d.count>0){const el=document.getElementById('idSubscriberCount');if(el){el.textContent=d.count+(d.count===1?' subscriber':' subscribers');el.style.display='block';}}}).catch(()=>{});}
@@ -1667,17 +1668,17 @@ function renderMyPicks(all){
   if(vl&&user&&user.username){vl.href='/tipster?u='+encodeURIComponent(user.username);vl.style.display=my.length>0?'':'none';}
   if(!my.length){
     el.innerHTML=`<div class="mp-empty">
-      <div class="mp-empty-icon">🎯</div>
+      <div class="mp-empty-icon">${Icon('target',{size:28})}</div>
       <div class="mp-empty-title">YOUR RECORD STARTS HERE</div>
       <div class="mp-empty-sub">Every legend begins with pick #1</div>
       <a href="/dashboard" class="mp-cta">POST FIRST PICK →</a>
     </div>`;
     return;
   }
-  const sportIcons={Football:'⚽',Basketball:'🏀',Tennis:'🎾','American Football':'🏈',Baseball:'⚾',Hockey:'🏒',MMA:'🥊',Boxing:'🥊',Cricket:'🏏',Rugby:'🏉',Golf:'⛳'};
+  const sportIcons={Football:'soccer',Basketball:'basketball',Tennis:'tennis','American Football':'football',Baseball:'baseball',Hockey:'hockey',MMA:'boxing',Boxing:'boxing',Cricket:'cricket',Rugby:'rugby',Golf:'golf'};
   el.innerHTML=my.slice(0,6).map(p=>{
     const accentColor=p.result==='win'?'#00E5A0':p.result==='loss'?'#FF3355':'var(--ac)';
-    const icon=sportIcons[p.sport]||'🎯';
+    const icon=Icon(sportIcons[p.sport]||'target');
     const pnlHtml=p.result==='pending'
       ?`<div class="mp-pnl pend">PENDING</div>`
       :p.pnl>0?`<div class="mp-pnl pos">+${p.pnl.toFixed(2)}u</div>`
@@ -1866,10 +1867,10 @@ function renderSpotlight(all,rankings){
   if(wins.length){const bO=[...wins].sort((a,b)=>parseFloat(b.odds)-parseFloat(a.odds))[0];if(parseFloat(bO.odds)>=2.5)items.push({c:'var(--gold)',badge:'LONGSHOT HIT',val:parseFloat(bO.odds).toFixed(2),sub:'@'+(bO.username||'—')+' · '+(bO.event||'').slice(0,28)});}
   if(!items.length){
     const myPicks=all.filter(p=>p.userId===user.id);
-    if(rankings&&rankings.length>0){const top=rankings[0];const topRoi=top.roi!=null?parseFloat(top.roi).toFixed(1):'0';items.push({c:'var(--gold)',badge:'🏆 LEADERBOARD',val:'@'+(top.username||'—'),sub:'+'+topRoi+'% ROI — #1 ranked'});}
-    if(myPicks.length>0){const wins=myPicks.filter(p=>p.result==='win').length;items.push({c:'var(--ac)',badge:'📊 YOUR RECORD',val:myPicks.length+' PICKS',sub:wins+' verified wins on your ledger'});}
-    items.push({c:'var(--mu)',badge:'🔒 VERIFIED',val:'ZERO FAKES',sub:'All picks immutable — no edits ever'});
-    items.push({c:'var(--mu)',badge:'⚡ AUTO-GRADED',val:'LIVE RESULTS',sub:'Results verified automatically after kickoff'});
+    if(rankings&&rankings.length>0){const top=rankings[0];const topRoi=top.roi!=null?parseFloat(top.roi).toFixed(1):'0';items.push({c:'var(--gold)',badge:Icon('trophy')+' LEADERBOARD',val:'@'+(top.username||'—'),sub:'+'+topRoi+'% ROI — #1 ranked'});}
+    if(myPicks.length>0){const wins=myPicks.filter(p=>p.result==='win').length;items.push({c:'var(--ac)',badge:Icon('bar-chart')+' YOUR RECORD',val:myPicks.length+' PICKS',sub:wins+' verified wins on your ledger'});}
+    items.push({c:'var(--mu)',badge:Icon('lock')+' VERIFIED',val:'ZERO FAKES',sub:'All picks immutable — no edits ever'});
+    items.push({c:'var(--mu)',badge:Icon('zap')+' AUTO-GRADED',val:'LIVE RESULTS',sub:'Results verified automatically after kickoff'});
     if(!items.length){const sp=el.closest('.spotlight-strip');if(sp)sp.style.display='none';return;}
   }
   el.innerHTML=items.map(it=>`<div class="sl-item"><div class="sl-badge" style="color:${it.c}">${it.badge}</div><div class="sl-val" style="color:${it.c}">${it.val}</div><div class="sl-sub">${it.sub}</div></div>`).join('');
@@ -2073,22 +2074,22 @@ function renderRecords(all){
 
   const grid=wrap.querySelector('.records-grid');
   grid.innerHTML=
-    makeCard('rc-win','⚡','BIGGEST WIN',
+    makeCard('rc-win',Icon('zap',{size:20}),'BIGGEST WIN',
       bigWin?(bigWin.pnl>=0?'+':'')+bigWin.pnl.toFixed(1)+'u':null,
       bigWin?.username,
       bigWin?((bigWin.event||'').slice(0,38)+' @ '+parseFloat(bigWin.odds).toFixed(2)):null,
       bigWin?'/tipster?u='+bigWin.username:null)+
-    makeCard('rc-streak','🔥','HOTTEST STREAK',
+    makeCard('rc-streak',Icon('fire',{size:20}),'HOTTEST STREAK',
       streakUser&&streakLen>=2?'W'+streakLen:null,
       streakUser&&streakLen>=2?streakUser:null,
       streakLen>=2?streakLen+' consecutive wins':'No active streak',
       streakUser&&streakLen>=2?'/tipster?u='+streakUser:null)+
-    makeCard('rc-odds','💎','HIGHEST ODDS WIN',
+    makeCard('rc-odds',Icon('diamond',{size:20}),'HIGHEST ODDS WIN',
       bigOdds?parseFloat(bigOdds.odds).toFixed(2):null,
       bigOdds?.username,
       bigOdds?(bigOdds.event||'').slice(0,40):null,
       bigOdds?'/tipster?u='+bigOdds.username:null)+
-    makeCard('rc-roi','📈','BEST ROI',
+    makeCard('rc-roi',Icon('trending-up',{size:20}),'BEST ROI',
       roiUser?(roiVal>=0?'+':'')+roiVal.toFixed(1)+'%':null,
       roiUser,
       roiUser?(dayMap[roiUser]?.n||0)+' picks':null,
@@ -2215,9 +2216,9 @@ function renderMarketHeat(all){
   const el=document.getElementById('marketHeat');if(!el)return;
   const sportCounts={};all.forEach(p=>{if(!p.sport)return;sportCounts[p.sport]=(sportCounts[p.sport]||0)+1;});
   const sorted2=Object.entries(sportCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const icons={Soccer:'⚽',Basketball:'🏀',Football:'🏈',Tennis:'🎾','MMA/Boxing':'🥊',Baseball:'⚾'};
+  const icons={Soccer:'soccer',Basketball:'basketball',Football:'football',Tennis:'tennis','MMA/Boxing':'boxing',Baseball:'baseball'};
   if(!sorted2.length){el.innerHTML='<div style="color:var(--mu);font-size:12px;padding:8px 0">No activity yet</div>';return;}
-  el.innerHTML=sorted2.map(([sport,count])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="font-size:13px;color:var(--tx)">${icons[sport]||'🎯'} ${sport}</span><span style="font-size:12px;color:var(--ac);font-family:var(--font-mono)">${count} pick${count>1?'s':''}</span></div>`).join('');
+  el.innerHTML=sorted2.map(([sport,count])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="font-size:13px;color:var(--tx)">${Icon(icons[sport]||'target')} ${sport}</span><span style="font-size:12px;color:var(--ac);font-family:var(--font-mono)">${count} pick${count>1?'s':''}</span></div>`).join('');
 }
 function renderTrendingPicks(all){
   const localTails=getTails();
@@ -2231,7 +2232,7 @@ function renderTrendingPicks(all){
       grid.innerHTML=recent.map(p=>{
         const ev=p.event;const mkt=p.market||'Pick';
         return`<div class="pick-card">
-          <div class="pc-top"><div><div class="pc-user" onclick="window.location.href='/tipster?u=${p.username}'">${p.username||'—'}</div><div class="pc-sport">${SPORT_ICON[p.sport]||'🎯'} ${p.sport}</div></div><span class="badge badge-win" style="font-size:9px">✓ WIN</span></div>
+          <div class="pc-top"><div><div class="pc-user" onclick="window.location.href='/tipster?u=${p.username}'">${p.username||'—'}</div><div class="pc-sport">${Icon(SPORT_ICON[p.sport]||'target')} ${p.sport}</div></div><span class="badge badge-win" style="font-size:9px">${Icon('check')} WIN</span></div>
           <div class="pc-event">${ev}</div><div class="pc-market">${mkt}</div>
           <div class="pc-footer"><div class="pc-odds">${parseFloat(p.odds).toFixed(2)}</div></div>
         </div>`;
@@ -2239,13 +2240,13 @@ function renderTrendingPicks(all){
     }else{
       const totalPicks=all.length;
       const dynamicCard=totalPicks>0
-        ?{icon:'📈',title:totalPicks+' PICKS ON RECORD',sub:'Real verified performance data'}
-        :{icon:'🎯',title:'POST FIRST PICK',sub:'Your picks appear here for others to follow'};
+        ?{icon:'trending-up',title:totalPicks+' PICKS ON RECORD',sub:'Real verified performance data'}
+        :{icon:'target',title:'POST FIRST PICK',sub:'Your picks appear here for others to follow'};
       const staticCards=[
-        {icon:'🔒',title:'VERIFIED ONLY',sub:'Every result auto-graded by live data'},
-        {icon:'⚡',title:'SHARP SCORE',sub:'Beat closing odds to prove your edge'}
+        {icon:'lock',title:'VERIFIED ONLY',sub:'Every result auto-graded by live data'},
+        {icon:'zap',title:'SHARP SCORE',sub:'Beat closing odds to prove your edge'}
       ];
-      grid.innerHTML=[dynamicCard,...staticCards].map(f=>`<div class="pick-card" style="cursor:default"><div style="font-size:22px;margin-bottom:10px">${f.icon}</div><div class="pc-market">${f.title}</div><div class="pc-event" style="font-size:11px;color:var(--mu);margin-top:6px">${f.sub}</div></div>`).join('');
+      grid.innerHTML=[dynamicCard,...staticCards].map(f=>`<div class="pick-card" style="cursor:default"><div style="margin-bottom:10px">${Icon(f.icon,{size:22})}</div><div class="pc-market">${f.title}</div><div class="pc-event" style="font-size:11px;color:var(--mu);margin-top:6px">${f.sub}</div></div>`).join('');
     }
     return;
   }
@@ -2262,7 +2263,7 @@ function renderTrendingPicks(all){
       <div class="pc-top">
         <div>
           <div class="pc-user" onclick="window.location.href='/tipster?u=${p.username}'">${p.username||'—'}</div>
-          <div class="pc-sport">${SPORT_ICON[p.sport]||'🎯'} ${p.sport}</div>
+          <div class="pc-sport">${Icon(SPORT_ICON[p.sport]||'target')} ${p.sport}</div>
         </div>
       </div>
       ${badgeHtml?`<div class="pc-status-badges">${badgeHtml}</div>`:''}
@@ -2318,19 +2319,19 @@ function renderFeed(all){
   const c=document.getElementById('communityFeed');
   if(!feed.length){
     const fallbackFeed=[
-      {icon:'🏆',badge:'PLATFORM',val:'100% Verified',sub:'Every result auto-graded by live data'},
-      {icon:'🔒',badge:'INTEGRITY',val:'Zero Fakes',sub:'Immutable pick records — no edits ever'},
-      {icon:'⚡',badge:'SHARP SCORE',val:'Beat the Market',sub:'Track CLV to prove your edge'},
-      {icon:'🎯',badge:'GET STARTED',val:'Post a Pick',sub:'Your first pick builds your verified record'}
+      {icon:'trophy',badge:'PLATFORM',val:'100% Verified',sub:'Every result auto-graded by live data'},
+      {icon:'lock',badge:'INTEGRITY',val:'Zero Fakes',sub:'Immutable pick records — no edits ever'},
+      {icon:'zap',badge:'SHARP SCORE',val:'Beat the Market',sub:'Track CLV to prove your edge'},
+      {icon:'target',badge:'GET STARTED',val:'Post a Pick',sub:'Your first pick builds your verified record'}
     ];
-    c.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`+fallbackFeed.map(f=>`<div style="background:rgba(255,255,255,.025);border:1px solid var(--bd);border-radius:12px;padding:14px"><div style="font-size:18px;margin-bottom:6px">${f.icon}</div><div style="font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--mu);margin-bottom:4px">${f.badge}</div><div style="font-family:var(--font-display);font-size:16px;color:var(--tx);margin-bottom:4px">${f.val}</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--mu2)">${f.sub}</div></div>`).join('')+`</div>`;
+    c.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`+fallbackFeed.map(f=>`<div style="background:rgba(255,255,255,.025);border:1px solid var(--bd);border-radius:12px;padding:14px"><div style="margin-bottom:6px">${Icon(f.icon,{size:18})}</div><div style="font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--mu);margin-bottom:4px">${f.badge}</div><div style="font-family:var(--font-display);font-size:16px;color:var(--tx);margin-bottom:4px">${f.val}</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--mu2)">${f.sub}</div></div>`).join('')+`</div>`;
     return;
   }
   const tpMap={};all.forEach(p=>{if(!p.username)return;if(!tpMap[p.username])tpMap[p.username]=[];tpMap[p.username].push(p);});
   const tails=getTails();
   c.innerHTML=feed.map((p,i)=>{
-    if(p._teaser){return`<div class="feed-card" style="border-color:rgba(123,44,255,0.25)"><div class="feed-top"><div class="feed-av" style="background:${AV_COLORS[i%AV_COLORS.length]}">${p.username.slice(0,2).toUpperCase()}</div><div><div class="feed-user" onclick="window.location.href='/tipster?u=${p.username}'">${p.username}</div><div class="feed-meta">${getTimeAgo(new Date(p.createdAt))} · ${SPORT_ICON[p.sport]||'🎯'} ${p.sport}</div></div></div><div style="position:relative;margin-top:10px;border-radius:10px;overflow:hidden"><div style="background:rgba(255,255,255,0.03);padding:12px;filter:blur(4px);pointer-events:none;user-select:none;display:flex;justify-content:space-between;align-items:center"><div><div style="font-family:var(--font-mono);font-size:10px;color:var(--mu);margin-bottom:3px">MARKET</div><div style="font-size:13px;color:var(--tx)">███████████</div></div><div style="font-size:22px;color:#b89fff">█.██</div></div><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,44,255,0.12),rgba(184,159,255,0.06));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backdrop-filter:blur(1px)"><div style="font-family:var(--font-display);font-size:14px;letter-spacing:3px;color:#b89fff">🔒 PREMIUM PICK</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--mu2)">Market · Odds · Stake · Analysis</div><a href="/tipster?u=${p.username}" style="background:linear-gradient(135deg,#7b2cff,#5a1fd1);color:#fff;border:none;border-radius:8px;padding:7px 18px;font-size:12px;letter-spacing:2px;text-decoration:none">UNLOCK →</a></div></div></div>`}
-    const resultBadge=p.result==='win'?'<span class="badge badge-win">✓ WIN</span>':p.result==='loss'?'<span class="badge badge-loss">✗ LOSS</span>':p.result==='cashout'?'<span class="badge badge-cashout">💸 CASHOUT</span>':'<span class="badge badge-pending">⏳</span>';
+    if(p._teaser){return`<div class="feed-card" style="border-color:rgba(123,44,255,0.25)"><div class="feed-top"><div class="feed-av" style="background:${AV_COLORS[i%AV_COLORS.length]}">${p.username.slice(0,2).toUpperCase()}</div><div><div class="feed-user" onclick="window.location.href='/tipster?u=${p.username}'">${p.username}</div><div class="feed-meta">${getTimeAgo(new Date(p.createdAt))} · ${Icon(SPORT_ICON[p.sport]||'target')} ${p.sport}</div></div></div><div style="position:relative;margin-top:10px;border-radius:10px;overflow:hidden"><div style="background:rgba(255,255,255,0.03);padding:12px;filter:blur(4px);pointer-events:none;user-select:none;display:flex;justify-content:space-between;align-items:center"><div><div style="font-family:var(--font-mono);font-size:10px;color:var(--mu);margin-bottom:3px">MARKET</div><div style="font-size:13px;color:var(--tx)">███████████</div></div><div style="font-size:22px;color:#b89fff">█.██</div></div><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,44,255,0.12),rgba(184,159,255,0.06));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backdrop-filter:blur(1px)"><div style="font-family:var(--font-display);font-size:14px;letter-spacing:3px;color:#b89fff">${Icon('lock')} PREMIUM PICK</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--mu2)">Market · Odds · Stake · Analysis</div><a href="/tipster?u=${p.username}" style="background:linear-gradient(135deg,#7b2cff,#5a1fd1);color:#fff;border:none;border-radius:8px;padding:7px 18px;font-size:12px;letter-spacing:2px;text-decoration:none">UNLOCK →</a></div></div></div>`}
+    const resultBadge=p.result==='win'?'<span class="badge badge-win">'+Icon('check')+' WIN</span>':p.result==='loss'?'<span class="badge badge-loss">'+Icon('x')+' LOSS</span>':p.result==='cashout'?'<span class="badge badge-cashout">'+Icon('dollar-sign')+' CASHOUT</span>':'<span class="badge badge-pending">'+Icon('clock')+'</span>';
     const myPicks=tpMap[p.username]||[];const {icons}=getBadgeIcons(myPicks);
     const badgeHtml=icons.slice(0,2).map(ic=>`<span style="font-size:12px">${ic}</span>`).join('');
     const oddsClass=p.result==='win'?'win':p.result==='loss'?'loss':'pending';
@@ -2339,7 +2340,7 @@ function renderFeed(all){
         <div class="feed-av" style="background:${AV_COLORS[i%AV_COLORS.length]}">${p.username.slice(0,2).toUpperCase()}</div>
         <div>
           <div class="feed-user" onclick="window.location.href='/tipster?u=${p.username}'">${p.username}</div>
-          <div class="feed-meta">${getTimeAgo(new Date(p.createdAt))} · ${SPORT_ICON[p.sport]||'🎯'} ${p.sport}</div>
+          <div class="feed-meta">${getTimeAgo(new Date(p.createdAt))} · ${Icon(SPORT_ICON[p.sport]||'target')} ${p.sport}</div>
         </div>
         <div class="feed-badges">${badgeHtml}</div>
       </div>
@@ -2501,7 +2502,7 @@ document.addEventListener('click',e=>{const p=document.getElementById('notifPane
 function renderNotifPanel(){
   const notifs=getNotifs();const list=document.getElementById('npList');if(!list)return;
   if(!notifs.length){list.innerHTML='<div class="np-empty">All quiet. Follow tipsters to get alerts.</div>';return;}
-  list.innerHTML=notifs.slice(0,20).map(n=>`<div class="np-item ${n.read?'':'unread'}" onclick="handleNotifClick('${n.type||''}','${n.ref||''}')"><span class="np-icon">${n.icon||'🔔'}</span><div><div class="np-text">${n.text}</div><div class="np-time">${getTimeAgo(new Date(n.ts))}</div></div></div>`).join('');
+  list.innerHTML=notifs.slice(0,20).map(n=>`<div class="np-item ${n.read?'':'unread'}" onclick="handleNotifClick('${n.type||''}','${n.ref||''}')"><span class="np-icon">${n.icon||Icon('bell')}</span><div><div class="np-text">${n.text}</div><div class="np-time">${getTimeAgo(new Date(n.ts))}</div></div></div>`).join('');
 }
 function handleNotifClick(type,ref){
   document.getElementById('notifPanel').classList.remove('open');
