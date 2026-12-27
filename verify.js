@@ -15,66 +15,66 @@
 .ve-envelope{font-size:48px;line-height:1;margin-bottom:20px;animation:ve-float 3s ease-in-out infinite}
 @keyframes ve-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-.ve-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:#f0edff;margin-bottom:10px}
+.ve-title{font-family:var(--font-display,'Bebas Neue',sans-serif);font-size:28px;letter-spacing:4px;color:var(--tx,#061014);margin-bottom:10px}
 
-.ve-sub{font-family:'DM Mono',monospace;font-size:11px;color:#6a6690;letter-spacing:.5px;line-height:1.7;margin-bottom:6px}
-.ve-email-val{color:#b89fff;font-weight:700;display:block;margin-top:2px;font-size:12px}
+.ve-sub{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--mu,#5F7370);letter-spacing:.5px;line-height:1.7;margin-bottom:6px}
+.ve-email-val{color:var(--ac,#00B388);font-weight:700;display:block;margin-top:2px;font-size:12px}
 
 /* OTP Boxes */
 .ve-otp-wrap{display:flex;gap:8px;justify-content:center;margin:24px 0 6px}
 .ve-otp-box{
   width:44px;height:54px;
-  background:#15122a;
-  border:2px solid rgba(184,159,255,0.15);
+  background:var(--s2,#EEFBF5);
+  border:2px solid var(--bd,#DFF3EC);
   border-radius:10px;
   text-align:center;
-  font-family:'DM Mono',monospace;
+  font-family:var(--font-mono,'DM Mono',monospace);
   font-size:22px;font-weight:700;
-  color:#f0edff;
-  caret-color:#b89fff;
+  color:var(--tx,#061014);
+  caret-color:var(--ac,#00B388);
   outline:none;
   transition:border-color .15s,box-shadow .15s,transform .1s;
   -webkit-appearance:none;
   appearance:none
 }
 .ve-otp-box:focus{
-  border-color:#b89fff;
-  box-shadow:0 0 0 3px rgba(184,159,255,0.15);
+  border-color:var(--ac,#00B388);
+  box-shadow:0 0 0 3px rgba(0,179,136,0.15);
   transform:scale(1.04)
 }
-.ve-otp-box.ve-filled{border-color:rgba(184,159,255,0.4)}
-.ve-otp-box.ve-error{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,0.12)}
+.ve-otp-box.ve-filled{border-color:rgba(0,179,136,0.4)}
+.ve-otp-box.ve-error{border-color:#F43F5E;box-shadow:0 0 0 3px rgba(244,63,94,0.12)}
 @media(max-width:380px){.ve-otp-box{width:38px;height:48px;font-size:18px;gap:5px}}
 
 /* Message */
-.ve-msg{font-family:'DM Mono',monospace;font-size:11px;min-height:18px;margin-bottom:16px;letter-spacing:.3px;transition:color .2s}
+.ve-msg{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;min-height:18px;margin-bottom:16px;letter-spacing:.3px;transition:color .2s}
 
 /* Buttons */
 .ve-submit-btn{
-  width:100%;background:#b89fff;color:#07060d;
+  width:100%;background:var(--ac,#00B388);color:var(--tx,#061014);
   border:none;border-radius:8px;padding:13px;
   font-size:14px;font-weight:700;cursor:pointer;
-  font-family:'Syne',sans-serif;transition:all .2s;
+  font-family:var(--font-body,'Syne',sans-serif);transition:all .2s;
   margin-bottom:10px
 }
-.ve-submit-btn:hover:not(:disabled){background:#cdb8ff}
+.ve-submit-btn:hover:not(:disabled){background:#2EC9A0}
 .ve-submit-btn:disabled{opacity:.65;cursor:not-allowed}
 
 .ve-resend-btn{
-  background:none;border:1px solid rgba(184,159,255,0.15);
+  background:none;border:1px solid rgba(0,179,136,0.15);
   border-radius:8px;padding:10px 20px;width:100%;
-  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.5px;
-  color:#6a6690;cursor:pointer;transition:all .2s;margin-bottom:14px
+  font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;letter-spacing:.5px;
+  color:var(--mu,#5F7370);cursor:pointer;transition:all .2s;margin-bottom:14px
 }
-.ve-resend-btn:hover:not(:disabled){border-color:rgba(184,159,255,0.3);color:#9590b8}
+.ve-resend-btn:hover:not(:disabled){border-color:rgba(0,179,136,0.3);color:var(--mu2,#3C4A48)}
 .ve-resend-btn:disabled{cursor:not-allowed;opacity:.7}
 
 .ve-back-btn{
-  background:none;border:none;font-family:'DM Mono',monospace;
-  font-size:11px;color:#544f6e;cursor:pointer;transition:color .2s;
+  background:none;border:none;font-family:var(--font-mono,'DM Mono',monospace);
+  font-size:11px;color:var(--mu,#5F7370);cursor:pointer;transition:color .2s;
   padding:4px 0;letter-spacing:.5px
 }
-.ve-back-btn:hover{color:#b89fff}
+.ve-back-btn:hover{color:var(--ac,#00B388)}
 
 /* Success state */
 .ve-success-icon{font-size:52px;margin-bottom:16px;animation:ve-pop .4s cubic-bezier(.34,1.56,.64,1)}
@@ -216,7 +216,7 @@
       var code = getCode();
       if (code.length !== 6) {
         markError(true);
-        setMsg('Enter all 6 digits', '#f87171');
+        setMsg('Enter all 6 digits', '#F43F5E');
         return;
       }
       var btn = document.getElementById('veSubmit');
@@ -233,17 +233,17 @@
       .then(function (d) {
         if (d.token && d.user) {
           clearInterval(countdownIv);
-          setMsg('Email verified! ✓', '#34d399');
+          setMsg('Email verified! ✓', '#00A876');
           onSuccess(d);
         } else {
           markError(true);
-          setMsg(d.error || 'Invalid code — try again', '#f87171');
+          setMsg(d.error || 'Invalid code — try again', '#F43F5E');
           btn.disabled = false;
           btn.textContent = 'Verify →';
         }
       })
       .catch(function () {
-        setMsg('Connection error — try again', '#f87171');
+        setMsg('Connection error — try again', '#F43F5E');
         btn.disabled = false;
         btn.textContent = 'Verify →';
       });
@@ -256,7 +256,7 @@
     document.getElementById('veResend').addEventListener('click', function () {
       var btn = document.getElementById('veResend');
       btn.disabled = true;
-      setMsg('Sending...', '#9590b8');
+      setMsg('Sending...', '#3C4A48');
 
       fetch(API + '/auth/resend-verification', {
         method: 'POST',
@@ -266,10 +266,10 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d.error) {
-          setMsg(d.error, '#f87171');
+          setMsg(d.error, '#F43F5E');
           btn.disabled = false;
         } else {
-          setMsg('Code resent — check your email', '#34d399');
+          setMsg('Code resent — check your email', '#00A876');
           document.querySelectorAll('.ve-otp-box').forEach(function (b) {
             b.value = ''; b.classList.remove('ve-filled', 've-error');
           });
@@ -280,7 +280,7 @@
         }
       })
       .catch(function () {
-        setMsg('Could not resend — try again', '#f87171');
+        setMsg('Could not resend — try again', '#F43F5E');
         btn.disabled = false;
       });
     });
