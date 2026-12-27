@@ -210,12 +210,12 @@
       Math.min(20, Math.max(0, (picks.length / 100) * 20)) +
       Math.min(10, picks.length)
     );
-    if (sc >= 90) return { name:'LEGENDARY', cls:'la-div-legend',   icon:'◉' };
-    if (sc >= 75) return { name:'ELITE',     cls:'la-div-elite',    icon:'⊕' };
-    if (sc >= 60) return { name:'DIAMOND',   cls:'la-div-diamond',  icon:'✦' };
-    if (sc >= 45) return { name:'PLATINUM',  cls:'la-div-platinum', icon:'⬡' };
-    if (sc >= 30) return { name:'GOLD',      cls:'la-div-gold',     icon:'★' };
-    if (sc >= 15) return { name:'SILVER',    cls:'la-div-silver',   icon:'◆' };
+    if (sc >= 92) return { name:'LEGENDARY', cls:'la-div-legend',   icon:'◉' };
+    if (sc >= 80) return { name:'ELITE',     cls:'la-div-elite',    icon:'⊕' };
+    if (sc >= 65) return { name:'DIAMOND',   cls:'la-div-diamond',  icon:'✦' };
+    if (sc >= 50) return { name:'PLATINUM',  cls:'la-div-platinum', icon:'⬡' };
+    if (sc >= 35) return { name:'GOLD',      cls:'la-div-gold',     icon:'★' };
+    if (sc >= 20) return { name:'SILVER',    cls:'la-div-silver',   icon:'◆' };
     return { name:'BRONZE', cls:'la-div-bronze', icon:'▲' };
   }
 

@@ -49,53 +49,6 @@
     return score >= 70 ? '#34d399' : score >= 40 ? '#fbbf24' : '#f87171';
   }
 
-  // ── Archetype ────────────────────────────────────────────────────
-
-  window.getArchetype = function (picks) {
-    if (!picks || !picks.length) return null;
-
-    var settled = picks.filter(function (p) { return p.result === 'win' || p.result === 'loss'; });
-    if (settled.length < 5) return null;
-    var wins    = picks.filter(function (p) { return p.result === 'win'; }).length;
-    var losses  = picks.filter(function (p) { return p.result === 'loss'; }).length;
-    var stake   = picks.reduce(function (s, p) { return s + (p.stake || 0); }, 0);
-    var pnl     = picks.reduce(function (s, p) { return s + (p.pnl   || 0); }, 0);
-    var roi     = stake > 0 ? (pnl / stake) * 100 : 0;
-    var avgOdds = picks.length ? picks.reduce(function (s, p) { return s + (p.odds || 1); }, 0) / picks.length : 0;
-    var ss      = 0;
-
-    var byDate = settled.slice().sort(function (a, b) {
-      return new Date(b.createdAt) - new Date(a.createdAt);
-    });
-    var streak = 0;
-    for (var i = 0; i < byDate.length; i++) {
-      if (byDate[i].result === 'win') streak++;
-      else break;
-    }
-
-    // Priority order — first match wins
-    if (streak > 5)
-      return { key:'demon',    icon:'😈', name:'The Demon',           subtitle:'Momentum Specialist',     color:'#f87171',
-               desc:'On a relentless hot streak — win after win.' };
-    if (settled.length >= 10 && picks.length < 50 && roi > 20)
-      return { key:'sniper',   icon:'🎯', name:'The Sniper',          subtitle:'Precision Analyst',        color:'#34d399',
-               desc:'Fewer picks, elite ROI — precision over volume.' };
-    if (ss > 70)
-      return { key:'sharp',    icon:'📐', name:'The Sharp',           subtitle:'Consistent Edge Player',   color:'#38bdf8',
-               desc:'Sharp Score over 70 — consistent skill, not luck.' };
-    if (picks.length > 100 && roi > 0)
-      return { key:'grinder',  icon:'⚙️', name:'The Grinder',         subtitle:'High-Volume Strategist',   color:'#b89fff',
-               desc:'Volume player with a proven positive edge.' };
-    if (avgOdds > 3.0 && roi > 0)
-      return { key:'underdog', icon:'🦁', name:'The Underdog Hunter', subtitle:'Value Contrarian',         color:'#fbbf24',
-               desc:'Profits by backing outsiders everyone else ignores.' };
-    if (avgOdds >= 2.5 && avgOdds <= 3.5 && roi > 0)
-      return { key:'value',    icon:'💎', name:'The Value Hunter',    subtitle:'Odds Value Analyst',       color:'#b89fff',
-               desc:'Finds consistent value in mid-range odds.' };
-
-    return null;
-  };
-
   // ── Sharp Score Gauge (SVG) ──────────────────────────────────────
   // Call animateSharpGauges() after inserting HTML into the DOM.
 

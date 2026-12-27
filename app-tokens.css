@@ -52,8 +52,9 @@
   /* ── RARITY COLORS (badge system) ── */
   --rarity-common:    #94A3B8;   /* common */
   --rarity-rare:      #00D9FF;   /* rare */
-  --rarity-epic:      #00B388;   /* epic */
+  --rarity-epic:      #7B2CFF;   /* epic */
   --rarity-legendary: #F5B942;   /* legendary — animated border */
+  --rarity-mythic:    #FF6BFF;   /* mythic — animated border */
 
   /* ── SHADOWS — light theme: soft, ink-tinted, never heavy black ── */
   --shadow-sm:    0 2px  8px rgba(6,16,20,0.06);

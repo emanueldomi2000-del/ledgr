@@ -1003,10 +1003,9 @@ function buildTipsters() {
     map[u].streak = streak;
     map[u].isLive = map[u].lastPickAt >= yesterday;
     map[u].elo = (window._eloMap && window._eloMap[u] != null) ? window._eloMap[u] : 0;
-    const allTimePicks = allPicks.filter(p => p.username === u);
     const _rm = rankingsData && Array.isArray(rankingsData.tipsters) ? rankingsData.tipsters.find(r => r.username === u) : null;
     map[u].sharpScore = _rm ? (_rm.sharpScore || 0) : 0;
-    map[u].archetype  = window.getArchetype  ? window.getArchetype(allTimePicks)  : null;
+    map[u].archetype  = _rm ? _rm.archetype : null;
     // Pre-compute roi/winRate for consistent rendering with rankings path
     map[u].roi     = map[u].stake > 0 ? (map[u].pnl / map[u].stake) * 100 : 0;
     map[u].winRate = (map[u].wins + map[u].losses) > 0 ? map[u].wins / (map[u].wins + map[u].losses) : 0;

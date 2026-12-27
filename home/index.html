@@ -1997,9 +1997,9 @@ function renderMVP(all){
   const badgeEl=document.getElementById('mvpBadges');
   if(badgeEl){
     const bs=[];
-    if(streak>=3)bs.push('🔥 '+streak+' streak');
-    if(parseFloat(roi)>=20)bs.push('💎 Elite ROI');
-    if(mvp.picks.length>=50)bs.push('👑 Grinder');
+    if(streak>=5)bs.push('🔥 '+streak+' streak');
+    if(parseFloat(roi)>=20&&mvp.picks.length>=50)bs.push('💎 Elite ROI');
+    if(mvp.picks.length>=100)bs.push('👑 Grinder');
     badgeEl.innerHTML=bs.map(b=>`<span class="mvp-badge">${b}</span>`).join('');
   }
   document.getElementById('mvpROI').textContent=(parseFloat(roi)>=0?'+':'')+roi+'%';
@@ -2691,7 +2691,7 @@ function subscribeWS(){
     const span=document.createElement('span');span.innerHTML=html;
     ticker.insertBefore(span,ticker.firstChild);
   }
-  const DIV_ICON={LEGENDARY:'🐐',ELITE:'🔱',DIAMOND:'💎',PLATINUM:'⚡',GOLD:'🏆',SILVER:'🥈',BRONZE:'🥉'};
+  const DIV_ICON={LEGENDARY:'◉',ELITE:'⊕',DIAMOND:'✦',PLATINUM:'⬡',GOLD:'★',SILVER:'◆',BRONZE:'▲'};
 
   window.LedgrWS.on('big_win',function(ev){
     if(!window.LedgrWS.isVisible())return;
@@ -2721,7 +2721,7 @@ function subscribeWS(){
     }
     if((ev._rarity||1)<3)return;
     const u=ev.username||'';
-    _addToTicker((DIV_ICON[p.toDivision]||'🏆')+' <b>@'+u+'</b> reached <b>'+p.toDivision+'</b>');
+    _addToTicker((DIV_ICON[p.toDivision]||'★')+' <b>@'+u+'</b> reached <b>'+p.toDivision+'</b>');
   });
 
   window.LedgrWS.on('division_down',function(ev){

@@ -505,6 +505,7 @@
 .badge-pill-sharp   { background: rgba( 52,211,153,0.10); border: 1px solid rgba( 52,211,153,0.25); color: var(--gr,     #34d399); }
 .badge-pill-rising  { background: rgba(123, 44,255,0.10); border: 1px solid rgba(123, 44,255,0.25); color: var(--ac-light,#B14CFF); }
 .badge-pill-gold    { background: rgba(251,191, 36,0.10); border: 1px solid rgba(251,191, 36,0.28); color: var(--gold,   #fbbf24); }
+.badge-pill-value   { background: rgba(  0,255,179,0.10); border: 1px solid rgba(  0,255,179,0.25); color: var(--ac-vivid,#00FFB3); }
 
 /* By rarity (badge vault / BadgeSystem v2) */
 .badge-common    { background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.20); color: var(--rarity-common,    #94a3b8); }

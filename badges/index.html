@@ -313,7 +313,7 @@ const BADGES = [
 const RARITY_ORDER = ['common','rare','epic','legendary','mythic'];
 const RARITY_PCT = { common:45, rare:18, epic:6, legendary:1.2, mythic:0.3 };
 
-const DIV_MAP = { bronze:0, silver:1, gold:2, platinum:3, diamond:4, elite:5, legendary:6 };
+const DIVISION_RANK_ORDER = { bronze:0, silver:1, gold:2, platinum:3, diamond:4, elite:5, legendary:6 };
 const DIV_COLORS = { bronze:'var(--bronze)', silver:'var(--silver)', gold:'var(--gold)', platinum:'var(--cyan)', diamond:'var(--ac)', elite:'#e879a0', legendary:'var(--gold)' };
 
 // Showcase
@@ -350,7 +350,7 @@ function renderShowcase() {
 }
 
 function rarityColor(r) {
-  return { common:'var(--rarity-common)', rare:'var(--rarity-rare)', epic:'var(--rarity-epic)', legendary:'var(--rarity-legendary)', mythic:'#ff6ac1' }[r] || 'var(--mu)';
+  return { common:'var(--rarity-common)', rare:'var(--rarity-rare)', epic:'var(--rarity-epic)', legendary:'var(--rarity-legendary)', mythic:'var(--rarity-mythic)' }[r] || 'var(--mu)';
 }
 
 // Particles
@@ -459,7 +459,7 @@ function computeBadgeData(picks, rm, seasons, hofData) {
   const roi = (rm&&rm.roi!=null)?rm.roi:0;
   const clvAvg = (rm&&rm.clvAvg!=null)?rm.clvAvg:0;
   const division = (rm&&rm.division)?rm.division.toLowerCase():'bronze';
-  const divIndex = DIV_MAP[division]||0;
+  const divIndex = DIVISION_RANK_ORDER[division]||0;
 
   // Best streak
   let bestStreak=0, cur=0;
@@ -680,7 +680,7 @@ function openModal(id) {
   const d = computedData;
   const p = b.progress(d);
   const pct = p.max>0?Math.min(100,Math.round(p.cur/p.max*100)):0;
-  const rarityColor = {common:'var(--rarity-common)',rare:'var(--rarity-rare)',epic:'var(--rarity-epic)',legendary:'var(--rarity-legendary)',mythic:'#ff6ac1'}[b.rarity];
+  const rarityColor = {common:'var(--rarity-common)',rare:'var(--rarity-rare)',epic:'var(--rarity-epic)',legendary:'var(--rarity-legendary)',mythic:'var(--rarity-mythic)'}[b.rarity];
   const equipped = showcaseIds.includes(b.id);
   const rarityPct = RARITY_PCT[b.rarity] || 5;
 

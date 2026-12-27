@@ -566,7 +566,6 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <div class="toast" id="toast"></div>
 <script src="/shared/escape.js"></script>
 <script src="/shared/avatar.js"></script>
-<script src="/shared/archetype-avatars.js"></script>
 <script src="/app-nav.js"></script>
 <script src="/motion.js"></script>
 <script>AppNav.init({ active: 'tipster' });</script>
@@ -716,7 +715,7 @@ function getBadges(picks){
   if(wr>=60&&(wins+losses)>=30)badges.push({icon:'🎯',name:'Sharp',cls:'sharp'});
   if(roi>=15&&picks.length>=10&&picks.length<50)badges.push({icon:'🚀',name:'Rising Star',cls:'rising'});
   if(avgOdds>=2.5&&roi>0&&picks.length>=20)badges.push({icon:'⚡',name:'Value Hunter',cls:'value'});
-  if(picks.length>=100)badges.push({icon:'👑',name:'Veteran',cls:'veteran'});
+  if(picks.length>=100)badges.push({icon:'👑',name:'Veteran',cls:'gold'});
   return{badges,streak};
 }
 
@@ -1391,7 +1390,6 @@ async function loadProfile(){
     const rPos=parseFloat(roi)>=0,pPos=pnl>=0;
     const {score,desc,color,needs,needsN}=getScore(allPicks);
     const {badges,streak}=getBadges(allPicks);
-    const autoArchetype=window.getArchetype?window.getArchetype(allPicks):null;
 
     let tipsterSubPriceCents=null;
 
@@ -1440,7 +1438,7 @@ async function loadProfile(){
     })();
 
     const badgesHtml=badges.length>0
-      ?badges.map(b=>`<div class="badge-pill ${b.cls}">${b.icon} <span class="badge-pill-name">${b.name}</span></div>`).join('')
+      ?badges.map(b=>`<div class="badge-pill badge-pill-${b.cls}">${b.icon} <span class="badge-pill-name">${b.name}</span></div>`).join('')
       :`<div style="font-size:11px;color:var(--mu);font-family:var(--font-mono)">No badges yet — keep posting picks!</div>`;
 
     const reliabilityHtml=needs
@@ -1452,7 +1450,7 @@ async function loadProfile(){
     const borderRingCls=profileCfg.border==='pulse'?'ring-pulse':profileCfg.border==='gold'?'ring-gold':profileCfg.border==='fire'?'ring-fire':profileCfg.border==='diamond'?'ring-diamond':profileCfg.border==='legend'?'ring-legend':'';
     const favSports=profileCfg.favSports&&profileCfg.favSports.length?profileCfg.favSports:[];
     const favSportsHtml=favSports.length?`<div class="dna-tags" style="margin-top:8px">${favSports.map(s=>`<span class="dna-tag grinder">${SPORT_ICONS_MINI[s]||'🎯'} ${s}</span>`).join('')}</div>`:'';
-    const displayArch=arch||((wins+losses+pushes>=20)?autoArchetype:null);
+    const displayArch=arch;
     const dnaSummaryTxt=getDNASummary(computeDNA(allPicks),displayArch);
     const archetypeHtml=displayArch?(window.archetypeBadgeHTML?window.archetypeBadgeHTML(displayArch,false):`<span class="arch-label" title="${displayArch.desc||''}">${displayArch.name}</span>`):'';
     const finalSharpScore=(rankingMeta&&(wins+losses)>=20)?(rankingMeta.sharpScore||0):0;
@@ -1490,17 +1488,6 @@ async function loadProfile(){
     const customAv=window.LedgrAvatar ? window.LedgrAvatar.get(avKey) : localStorage.getItem('ledgr_avatar_'+avKey);
     const customBannerImg=localStorage.getItem('ledgr_banner_img_'+avKey);
 
-    // Profile photo = personal identity (always shown if available)
-    // Archetype character = competitive identity (shown separately alongside photo)
-    const _rankArchKey = rankingMeta&&rankingMeta.archetype&&typeof rankingMeta.archetype==='object'
-      ? rankingMeta.archetype.key : (rankingMeta&&rankingMeta.archetype||null);
-    const _avatarArchKey = profileCfg.archetype || _rankArchKey;
-    const archCosmetic = window.LedgrArchetypeAvatar
-      ? window.LedgrArchetypeAvatar.resolve(_avatarArchKey)
-      : null;
-    console.log('[LedgrArchetypeAvatar] ARCHETYPE SOURCE: tipster | profileCfg.archetype:', profileCfg.archetype, '| rankings key:', _rankArchKey);
-    if(archCosmetic) console.log('[LedgrArchetypeAvatar] AVATAR APPLIED: tipster arch-identity-wrap →', archCosmetic.name);
-
     // Build profile photo HTML (personal identity — always uses photo or initials, never archetype)
     let profileAvHTML;
     if(customAv){
@@ -1514,14 +1501,6 @@ async function loadProfile(){
         ?window.Divisions.avHTML(username.substring(0,2).toUpperCase(),'linear-gradient(135deg,var(--ac-vivid),var(--ac-light))',divObj,{width:96,height:96,borderRadius:'50%',fontSize:36,style:'border:4px solid var(--bg);'})
         :`<div class="avatar-big">${username.substring(0,2).toUpperCase()}</div>`;
     }
-
-    // Build archetype character HTML (competitive identity — separate from photo)
-    const archIdentityHTML = archCosmetic && window.LedgrArchetypeAvatar
-      ? `<div class="arch-identity-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0">
-          ${window.LedgrArchetypeAvatar.avatarHTML(_avatarArchKey,72,{shape:'rounded'})}
-          <div style="font-family:var(--font-mono);font-size:7px;letter-spacing:2px;color:${archCosmetic.color};text-align:center;white-space:nowrap;opacity:.9">${archCosmetic.name.toUpperCase()}</div>
-        </div>`
-      : '';
 
     const _tSettled=rankingMeta&&rankingMeta.totalPicks!=null?rankingMeta.totalPicks:allPicks.filter(p=>p.result!=='pending').length;
     const _tScore=window.Divisions?window.Divisions.calcScore(rankingMeta?rankingMeta.roi||0:0,rankingMeta?(rankingMeta.winRate||0)*100:0,_tSettled):0;
@@ -1563,7 +1542,6 @@ async function loadProfile(){
               <div class="avatar-ring ${autoRingCls}"></div>
               ${profileAvHTML}
             </div>
-            ${archIdentityHTML}
           </div>
           <div class="identity-block anim-identity">
             <div class="profile-tags">

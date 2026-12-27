@@ -328,14 +328,14 @@ footer{border-top:1px solid var(--color-border);padding:32px 40px;display:flex;a
 <script>
 const API = 'https://ledgr-backend-7hmh.onrender.com';
 const COLORS = ['linear-gradient(135deg,#7c3aed,#a855f7)','linear-gradient(135deg,#059669,#10b981)','linear-gradient(135deg,#b45309,#f59e0b)','linear-gradient(135deg,#0369a1,#38bdf8)','linear-gradient(135deg,#0f766e,#14b8a6)','linear-gradient(135deg,#dc2626,#ef4444)'];
-const DIV_MAP = {
-  LEGENDARY:{cls:'div-elite',icon:'🐐',label:'Legendary',color:'#F43F5E'},
-  ELITE:    {cls:'div-elite',icon:'🔱',label:'Elite',color:'#F43F5E'},
-  DIAMOND:  {cls:'div-diamond',icon:'💎',label:'Diamond',color:'#00D9FF'},
-  PLATINUM: {cls:'div-platinum',icon:'⚡',label:'Platinum',color:'#00D9FF'},
-  GOLD:     {cls:'div-gold',icon:'🏆',label:'Gold',color:'#F5B942'},
-  SILVER:   {cls:'',icon:'🥈',label:'Silver',color:'#94a3b8'},
-  BRONZE:   {cls:'',icon:'🥉',label:'Bronze',color:'#b47850'},
+const DIVISION_DISPLAY = {
+  LEGENDARY:{cls:'div-legend',icon:'◉',label:'Legendary',color:'#fbbf24'},
+  ELITE:    {cls:'div-elite',icon:'⊕',label:'Elite',color:'#e879a0'},
+  DIAMOND:  {cls:'div-diamond',icon:'✦',label:'Diamond',color:'#b89fff'},
+  PLATINUM: {cls:'div-platinum',icon:'⬡',label:'Platinum',color:'#38bdf8'},
+  GOLD:     {cls:'div-gold',icon:'★',label:'Gold',color:'#fbbf24'},
+  SILVER:   {cls:'div-silver',icon:'◆',label:'Silver',color:'#94a3b8'},
+  BRONZE:   {cls:'div-bronze',icon:'▲',label:'Bronze',color:'#b47850'},
 };
 
 async function loadData() {
@@ -388,7 +388,7 @@ async function loadData() {
       const roi = typeof t.roi === 'number' ? t.roi : 0;
       const wr  = typeof t.winRate === 'number' ? (t.winRate * 100).toFixed(0) : '—';
       const roiPos = roi >= 0;
-      const div = DIV_MAP[t.division] || {cls:'',icon:'',label:t.division||'',color:'#5F7370'};
+      const div = DIVISION_DISPLAY[t.division] || {cls:'',icon:'',label:t.division||'',color:'#5F7370'};
       const ss  = t.sharpScore || 0;
       const divBadge = div.label
         ? '<span style="display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:8px;letter-spacing:1px;padding:2px 8px;border-radius:4px;border:1px solid ' + div.color + '33;color:' + div.color + ';background:' + div.color + '11;margin-bottom:12px">' + div.icon + ' ' + div.label.toUpperCase() + '</span>'
