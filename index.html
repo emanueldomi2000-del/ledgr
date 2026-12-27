@@ -27,7 +27,7 @@ body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-b
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.35}
 
 /* HERO */
-.hero{padding:96px 24px 72px;text-align:center;position:relative;overflow:hidden;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hero{padding:96px 24px 72px;margin:16px;border-radius:24px;background:var(--btn2-bg,#061014);box-shadow:var(--shadow-lg,0 12px 48px rgba(6,16,20,.10));text-align:center;position:relative;overflow:hidden;z-index:1;display:flex;flex-direction:column;align-items:center}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,179,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,179,0.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black,transparent);pointer-events:none}
 .hero-orb{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,179,0.07),transparent 68%);top:0;left:50%;transform:translateX(-50%);pointer-events:none}
 
@@ -36,23 +36,23 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 
 h1{font-family:var(--font-display);font-size:clamp(36px,5.5vw,82px);font-weight:700;letter-spacing:0px;line-height:.92;margin-bottom:22px;position:relative;z-index:2}
-.h1-line1{display:block;color:var(--color-text)}
+.h1-line1{display:block;color:var(--bg,#EEF7F2)}
 .h1-line2{display:block;color:var(--color-purple)}
-.h1-line3{display:block;color:var(--color-text)}
+.h1-line3{display:block;color:var(--bg,#EEF7F2)}
 
-.hero-sub{font-size:15px;color:var(--color-muted);line-height:1.75;max-width:400px;margin:0 auto 36px;position:relative;z-index:2;font-weight:400}
-.hero-sub strong{color:var(--color-text);font-weight:500}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.45);line-height:1.75;max-width:400px;margin:0 auto 36px;position:relative;z-index:2;font-weight:400}
+.hero-sub strong{color:var(--bg,#EEF7F2);font-weight:500}
 
 .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;position:relative;z-index:2}
-.btn-primary{background:var(--color-purple);color:#fff;padding:12px 28px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s;font-family:var(--font-body);letter-spacing:.2px}
+.btn-primary{background:var(--color-purple);color:var(--tx,#061014);padding:12px 28px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s;font-family:var(--font-body);letter-spacing:.2px}
 .btn-primary:hover{background:var(--color-purple-light);transform:translateY(-1px)}
 .btn-secondary{color:var(--color-app-accent);padding:11px 28px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;border:1px solid var(--color-purple);font-family:var(--font-body)}
 .btn-secondary:hover{background:rgba(0,255,179,0.1);transform:translateY(-1px)}
 
 .hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;position:relative;z-index:2}
 .hs{text-align:center}
-.hs-val{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--color-text);line-height:1;letter-spacing:1px}
-.hs-lbl{font-family:var(--font-mono);font-size:9px;color:var(--color-muted);letter-spacing:2px;text-transform:uppercase;margin-top:5px}
+.hs-val{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1;letter-spacing:1px;background:var(--ac-gradient,linear-gradient(135deg,#00FFB3,#00D9FF));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hs-lbl{font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase;margin-top:5px}
 
 /* TICKER */
 .ticker-wrap{border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);overflow:hidden;padding:10px 0;background:rgba(0,255,179,0.02);position:relative;z-index:1;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 60px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 60px,#000 calc(100% - 60px),transparent 100%)}
@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--color-border);padding:32px 40px;display:flex;a
   <div class="brand-nav-links">
     <a href="/leaderboard" class="brand-nav-link">Leaderboard</a>
     <a href="/become-a-tipster" class="brand-nav-link">Become a Tipster</a>
-    <button class="brand-nav-link" onclick="openAuth()" style="background:var(--color-purple);color:#fff;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-size:12px;font-weight:500;font-family:var(--font-body);letter-spacing:.2px">Log In</button>
+    <button class="brand-nav-link" onclick="openAuth()" style="background:var(--color-purple);color:var(--tx,#061014);border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-size:12px;font-weight:500;font-family:var(--font-body);letter-spacing:.2px">Log In</button>
   </div>
   <button class="brand-hamburger" onclick="brandMenuToggle()">&#9776;</button>
 </nav>
@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--color-border);padding:32px 40px;display:flex;a
     <a href="/become-a-tipster" class="btn-secondary">Become a Tipster</a>
   </div>
   <div class="hero-stats">
-    <div class="hs"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-muted);letter-spacing:1px;line-height:1.65;max-width:280px">Building the first generation of verified tipsters.</div></div>
+    <div class="hs"><div style="font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,.45);letter-spacing:1px;line-height:1.65;max-width:280px">Building the first generation of verified tipsters.</div></div>
     <div class="hs"><div class="hs-val">100%</div><div class="hs-lbl">Verified Records</div></div>
   </div>
 </section>
