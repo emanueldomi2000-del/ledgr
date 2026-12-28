@@ -12,9 +12,20 @@
     localStorage.setItem('ledgr_profile_customization', JSON.stringify(cust));
   }
 
+  var THEME_COLORS = {
+    purple: '#7B2CFF', gold: '#FFD700', emerald: '#00E5A0', crimson: '#FF3355',
+    ice: '#4FC3F7', ember: '#FF6B35', neon: '#E040FB', platinum: '#FFFFFF',
+  };
+
+  function resolveThemeColor(theme) {
+    if (!theme) return '#00B388';
+    if (THEME_COLORS[theme]) return THEME_COLORS[theme];
+    return /^#[0-9a-fA-F]{3,8}$/.test(theme) ? theme : '#00B388';
+  }
+
   function applyTheme() {
     var cust = getCustomization();
-    var theme = cust.themeId || localStorage.getItem('ledgr_profile_theme') || '#00B388';
+    var theme = resolveThemeColor(cust.themeId || localStorage.getItem('ledgr_profile_theme'));
     document.documentElement.style.setProperty('--ac', theme);
     document.documentElement.style.setProperty('--profile-accent', theme);
   }
