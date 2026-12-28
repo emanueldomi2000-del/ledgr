@@ -15,14 +15,14 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--profile-accent:#7B2CFF}
-body{background:var(--bg);color:var(--tx);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx-canvas,#EAF6F1);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.4}
 .bg-glow{position:fixed;top:-300px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(124,95,230,0.05),transparent 70%);pointer-events:none;z-index:0}
 
 /* MAIN */
 .main{max-width:1120px;margin:0 auto;padding:60px 24px 100px;position:relative;z-index:2}
 .not-logged{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;gap:16px}
-.not-logged h2{font-family:var(--font-display);font-size:48px;letter-spacing:3px;color:var(--mu)}
+.not-logged h2{font-family:var(--font-display);font-size:48px;letter-spacing:3px;color:var(--tx-canvas,#EAF6F1)}
 
 /* HERO */
 .hero{text-align:center;margin-bottom:72px}
@@ -33,7 +33,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 
 /* CURRENT ARCHETYPE */
 .current-arch-wrap{margin-bottom:72px}
-.section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--mu);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--mu-canvas,rgba(255,255,255,.45));margin-bottom:20px;display:flex;align-items:center;gap:12px}
 .section-label::after{content:'';flex:1;height:1px;background:var(--bd)}
 .current-card{border-radius:24px;padding:40px;position:relative;overflow:hidden;border:1px solid rgba(184,159,255,0.15)}
 .current-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(184,159,255,0.08),transparent 60%);pointer-events:none}
@@ -50,8 +50,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .ca-conf-fill{height:100%;border-radius:2px;transition:width .8s ease}
 .ca-undefined{text-align:center;padding:60px 40px}
 .ca-undefined-icon{font-size:64px;margin-bottom:20px;opacity:.3}
-.ca-undefined-title{font-family:var(--font-display);font-size:32px;letter-spacing:3px;color:var(--mu);margin-bottom:8px}
-.ca-undefined-sub{font-family:var(--font-mono);font-size:11px;color:var(--mu);line-height:1.7}
+.ca-undefined-title{font-family:var(--font-display);font-size:32px;letter-spacing:3px;color:var(--tx-canvas,#EAF6F1);margin-bottom:8px}
+.ca-undefined-sub{font-family:var(--font-mono);font-size:11px;color:var(--mu-canvas,rgba(255,255,255,.45));line-height:1.7}
 
 /* ARCHETYPE GRID */
 .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:72px}
@@ -73,6 +73,11 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .arch-conditions{list-style:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
 .arch-conditions li{font-family:var(--font-mono);font-size:9px;color:var(--mu2);padding:2px 0 2px 10px;position:relative;line-height:1.4}
 .arch-conditions li::before{content:'·';position:absolute;left:0;color:var(--ac);opacity:.6}
+.arch-card.is-primary .arch-desc,.arch-card[data-arch="The Ghost"] .arch-desc,
+.arch-card.is-primary .arch-rarity,.arch-card[data-arch="The Ghost"] .arch-rarity,
+.arch-card.is-primary .locked-hint,.arch-card[data-arch="The Ghost"] .locked-hint{color:var(--mu-canvas,rgba(255,255,255,.45))}
+.arch-card.is-primary .arch-conditions li,.arch-card[data-arch="The Ghost"] .arch-conditions li{color:var(--mu-canvas,rgba(255,255,255,.45))}
+.arch-card.is-primary .locked-name,.arch-card[data-arch="The Ghost"] .locked-name{color:var(--tx-canvas,#EAF6F1)}
 
 /* EVOLUTION PATH */
 .evolution-wrap{margin-bottom:72px}
@@ -94,15 +99,15 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 
 /* SECTION HEADERS */
 .section-hd{margin-bottom:48px}
-.s-eyebrow{font-family:var(--font-mono);font-size:9px;color:var(--mu);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
-.s-title{font-family:var(--font-display);font-size:clamp(32px,5vw,52px);letter-spacing:2px;color:var(--tx);margin-bottom:8px}
-.s-sub{font-size:13px;color:var(--mu2);line-height:1.6}
+.s-eyebrow{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.s-title{font-family:var(--font-display);font-size:clamp(32px,5vw,52px);letter-spacing:2px;color:var(--tx-canvas,#EAF6F1);margin-bottom:8px}
+.s-sub{font-size:13px;color:var(--mu-canvas,rgba(255,255,255,.45));line-height:1.6}
 
 /* TOAST */
 .toast{position:fixed;bottom:24px;right:24px;background:var(--gr);color:#07060d;padding:12px 24px;border-radius:10px;font-family:var(--font-display);font-size:16px;letter-spacing:2px;z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
 .toast.show{transform:translateY(0);opacity:1}
 
-.loading-state{text-align:center;padding:80px 40px;font-family:var(--font-mono);font-size:12px;color:var(--mu)}
+.loading-state{text-align:center;padding:80px 40px;font-family:var(--font-mono);font-size:12px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 
 @media(max-width:768px){.current-inner{grid-template-columns:1fr;text-align:center}.ca-stats{min-width:unset}.evo-grid{grid-template-columns:1fr;gap:8px}.evo-arrow{transform:rotate(90deg)}}
 @media(max-width:600px){.arch-grid{grid-template-columns:repeat(2,1fr)}.hero-title{font-size:64px}}
@@ -159,8 +164,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes scanMove{0%{top:0%;opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{top:100%;opacity:0}}
 .dna-eyebrow{font-size:10px;letter-spacing:0.3em;color:var(--ac);font-family:'DM Mono',monospace;margin-bottom:12px;animation:eyebrowPulse 3s ease-in-out infinite}
 @keyframes eyebrowPulse{0%,100%{opacity:0.7}50%{opacity:1}}
-.dna-main-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,80px);color:var(--tx);letter-spacing:0.03em;line-height:1;margin-bottom:12px}
-.dna-subtitle{font-size:13px;color:var(--mu);font-family:'Syne',sans-serif;max-width:480px;margin:0 auto}
+.dna-main-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,80px);color:var(--tx-canvas,#EAF6F1);letter-spacing:0.03em;line-height:1;margin-bottom:12px}
+.dna-subtitle{font-size:13px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;max-width:480px;margin:0 auto}
 @keyframes dnaParticle{0%,100%{transform:translate(0,0);opacity:0.3}33%{transform:translate(10px,-15px);opacity:0.6}66%{transform:translate(-8px,10px);opacity:0.2}}
 
 /* ── HOVER REVEAL ── */
@@ -207,8 +212,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes glitchText{0%,100%{transform:translate(0)}25%{transform:translate(-1px,0)}75%{transform:translate(1px,0)}}
 
 /* ── POSSIBLE FUTURES ── */
-.pf-eyebrow{font-size:9px;letter-spacing:0.25em;color:var(--mu);font-family:'DM Mono',monospace;margin-bottom:8px}
-.pf-title{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--tx);letter-spacing:0.03em;margin-bottom:6px}
+.pf-eyebrow{font-size:9px;letter-spacing:0.25em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono',monospace;margin-bottom:8px}
+.pf-title{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--tx-canvas,#EAF6F1);letter-spacing:0.03em;margin-bottom:6px}
 .pf-subtitle{font-size:12px;color:var(--mu);font-family:'Syne',sans-serif;margin-bottom:24px}
 .pf-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pf-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px;text-align:center;transition:all 0.2s ease;position:relative;overflow:hidden}
@@ -238,8 +243,9 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .arch-identity-area{flex:1;padding:32px 28px}
 .arch-rarity-pill{display:inline-block;font-size:8px;letter-spacing:0.2em;font-family:'DM Mono',monospace;padding:2px 10px;border-radius:20px;margin-bottom:8px}
 .arch-hero-card .arch-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);color:var(--arch-c,var(--ac));letter-spacing:0.02em;line-height:1;margin-bottom:4px}
-.arch-class{font-size:9px;letter-spacing:0.25em;color:var(--mu);font-family:'DM Mono',monospace;margin-bottom:10px}
-.arch-hero-card .arch-desc{font-size:13px;color:var(--mu);font-family:'Syne',sans-serif;margin-bottom:14px;line-height:1.5;font-style:italic}
+.arch-class{font-size:9px;letter-spacing:0.25em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono',monospace;margin-bottom:10px}
+.arch-hero-card .arch-desc{font-size:13px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;margin-bottom:14px;line-height:1.5;font-style:italic}
+.passive-row{color:var(--tx-canvas,#EAF6F1)}
 .arch-passives{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
 .passive-row{font-size:11px;font-family:'Syne',sans-serif;display:flex;align-items:center;gap:6px}
 .passive-plus{color:#00E5A0}
@@ -247,8 +253,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .arch-stats-row{display:flex;align-items:center;gap:0;margin:14px 0;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden}
 .as-item{flex:1;text-align:center;padding:10px 8px;border-right:1px solid rgba(255,255,255,0.05)}
 .as-item:last-child{border-right:none}
-.as-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--tx);line-height:1}
-.as-lbl{font-size:8px;letter-spacing:0.12em;color:var(--mu);font-family:'DM Mono',monospace;margin-top:2px}
+.as-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--tx-canvas,#EAF6F1);line-height:1}
+.as-lbl{font-size:8px;letter-spacing:0.12em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono',monospace;margin-top:2px}
 @media(max-width:768px){.arch-hero-card{flex-direction:column}.arch-portrait-area{flex:none;width:100%;min-height:220px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.04)}.arch-identity-area{padding:24px 20px}}
 
 /* ── VAULT RARITY SIZES ── */
@@ -282,7 +288,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .evo-vt-branch{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px 20px;display:flex;align-items:center;gap:16px;min-width:280px;transition:all 0.2s ease;cursor:default}
 .evo-vt-branch:hover{border-color:var(--ac);transform:scale(1.02)}
 .evo-vt-pct{font-family:'Bebas Neue',sans-serif;font-size:32px;min-width:56px;text-align:center}
-.evo-vt-name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--tx)}
+.evo-vt-name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--tx-canvas,#EAF6F1)}
 .evo-vt-trigger{font-size:10px;color:var(--ac);font-family:'Syne',sans-serif;margin-top:2px}
 
 /* ── SCAN PROCESS ── */
@@ -316,20 +322,20 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 
 /* ── POSSIBLE FUTURES HEADER ── */
 .pf-hero-header{margin-bottom:24px}
-.pf-scanning-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);color:var(--tx);letter-spacing:0.05em;margin-bottom:4px}
+.pf-scanning-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);color:var(--tx-canvas,#EAF6F1);letter-spacing:0.05em;margin-bottom:4px}
 .pf-scanning-text span{color:var(--ac);animation:textShift 4s ease-in-out infinite}
 @keyframes textShift{0%,100%{opacity:1}50%{opacity:0.6}}
-.pf-current-state{font-size:12px;color:var(--mu);font-family:'Syne',sans-serif;margin-bottom:20px}
+.pf-current-state{font-size:12px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;margin-bottom:20px}
 .pf-current-state span{color:var(--ac);font-weight:600}
 
 /* ── TERMINAL SCAN ── */
 .terminal-scan{background:rgba(0,0,0,0.6);border:1px solid rgba(0,229,160,0.2);border-radius:10px;padding:20px;font-family:'DM Mono',monospace;font-size:12px;max-width:600px}
-.ts-header{color:var(--mu);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.ts-header{color:var(--mu-canvas,rgba(255,255,255,.45));margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.05)}
 .ts-prompt{color:#00E5A0}
-.ts-cmd{color:var(--tx)}
+.ts-cmd{color:var(--tx-canvas,#EAF6F1)}
 .ts-cursor{animation:cursorBlink 1s steps(1) infinite}
 @keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
-.ts-line{padding:4px 0;color:var(--mu);opacity:0;animation:termReveal 0.3s ease forwards}
+.ts-line{padding:4px 0;color:var(--mu-canvas,rgba(255,255,255,.45));opacity:0;animation:termReveal 0.3s ease forwards}
 .ts-line.success{color:#00E5A0}
 .ts-line.highlight{color:var(--ac)}
 @keyframes termReveal{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:translateX(0)}}
@@ -343,7 +349,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 
 <div class="not-logged" id="notLogged" style="display:none">
   <h2>NOT LOGGED IN</h2>
-  <p style="color:var(--mu2)">Log in to see your betting DNA.</p>
+  <p style="color:var(--mu-canvas,rgba(255,255,255,.45))">Log in to see your betting DNA.</p>
   <a href="/login" style="background:var(--ac);color:#07060d;padding:10px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:13px">Log In</a>
 </div>
 
@@ -666,7 +672,7 @@ function showDNAIntro(archName, archColor) {
   overlay.style.cssText = 'position:fixed;inset:0;background:#0A0A0A;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:\'Bebas Neue\',sans-serif;cursor:pointer';
   overlay.innerHTML = `
     <div id="dnaStep1" style="text-align:center;opacity:0;transition:opacity 0.5s">
-      <div style="font-size:11px;letter-spacing:0.3em;color:var(--mu);font-family:'DM Mono',monospace;margin-bottom:20px">ANALYZING BETTING PATTERNS</div>
+      <div style="font-size:11px;letter-spacing:0.3em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono',monospace;margin-bottom:20px">ANALYZING BETTING PATTERNS</div>
       <div style="width:200px;height:3px;background:#1a1a1a;border-radius:2px;overflow:hidden;margin:0 auto">
         <div id="dnaBar" style="height:100%;width:0%;background:linear-gradient(90deg,#7B2CFF,#00E5A0);transition:width 1.5s ease;border-radius:2px"></div>
       </div>
@@ -675,10 +681,10 @@ function showDNAIntro(archName, archColor) {
       <div style="font-size:13px;letter-spacing:0.3em;color:#00E5A0;font-family:'DM Mono',monospace">MATCH FOUND</div>
     </div>
     <div id="dnaStep3" style="text-align:center;opacity:0;transition:opacity 0.5s;position:absolute">
-      <div style="font-size:10px;letter-spacing:0.3em;color:var(--mu);font-family:'DM Mono',monospace;margin-bottom:10px">YOUR BETTING DNA IS</div>
+      <div style="font-size:10px;letter-spacing:0.3em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono',monospace;margin-bottom:10px">YOUR BETTING DNA IS</div>
       <div style="font-size:clamp(48px,10vw,80px);color:${archColor||'var(--ac)'};letter-spacing:0.05em;text-shadow:0 0 40px ${archColor||'rgba(123,44,255,0.5)'}">${(archName||'UNKNOWN').toUpperCase()}</div>
-      <div style="font-size:12px;color:var(--mu);font-family:'Syne',sans-serif;margin-top:10px;letter-spacing:1px">Only a small percentage of bettors match this profile</div>
-      <div style="margin-top:20px;font-size:10px;color:var(--mu);font-family:'DM Mono',monospace;letter-spacing:1px;opacity:0.5">tap to continue</div>
+      <div style="font-size:12px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;margin-top:10px;letter-spacing:1px">Only a small percentage of bettors match this profile</div>
+      <div style="margin-top:20px;font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono',monospace;letter-spacing:1px;opacity:0.5">tap to continue</div>
     </div>`;
   document.body.appendChild(overlay);
 
@@ -814,14 +820,14 @@ function renderCurrentCard(sorted) {
       <div class="arch-class">${heroConfig.label}</div>
       <div class="arch-desc">${p.desc}</div>
       <div class="arch-stats-row">
-        <div class="as-item"><div class="as-val" style="${settled<20?'color:var(--mu)':''}">${userStats.winRate}%${settled<20?` <span style="font-size:8px;font-family:var(--font-mono)">· ${settled}/20</span>`:''}</div><div class="as-lbl">WIN RATE</div></div>
-        <div class="as-item"><div class="as-val" style="color:${settled<20?'var(--mu)':userStats.roi>=0?'#00E5A0':'#FF3355'}">${userStats.roi>=0?'+':''}${userStats.roi.toFixed(1)}%${settled<20?` <span style="font-size:8px;font-family:var(--font-mono)">· ${settled}/20</span>`:''}</div><div class="as-lbl">ROI</div></div>
+        <div class="as-item"><div class="as-val" style="${settled<20?'color:var(--mu-canvas,rgba(255,255,255,.45))':''}">${userStats.winRate}%${settled<20?` <span style="font-size:8px;font-family:var(--font-mono)">· ${settled}/20</span>`:''}</div><div class="as-lbl">WIN RATE</div></div>
+        <div class="as-item"><div class="as-val" style="color:${settled<20?'var(--mu-canvas,rgba(255,255,255,.45))':userStats.roi>=0?'#00E5A0':'#FF3355'}">${userStats.roi>=0?'+':''}${userStats.roi.toFixed(1)}%${settled<20?` <span style="font-size:8px;font-family:var(--font-mono)">· ${settled}/20</span>`:''}</div><div class="as-lbl">ROI</div></div>
         <div class="as-item"><div class="as-val">${userStats.picks}</div><div class="as-lbl">PICKS</div></div>
         <div class="as-item"><div class="as-val" style="color:${heroConfig.color}">${confidence}%</div><div class="as-lbl">MATCH</div></div>
       </div>
       <div class="arch-passives">${passivesHtml}</div>
       <div class="arch-match-bars" id="archMatchBars">
-        <div style="font-size:9px;letter-spacing:0.2em;color:var(--mu);font-family:'DM Mono';margin:16px 0 10px">CHARACTER TRAITS</div>
+        <div style="font-size:9px;letter-spacing:0.2em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono';margin:16px 0 10px">CHARACTER TRAITS</div>
       </div>
     </div>
   </div>`;
@@ -838,10 +844,10 @@ function renderCurrentCard(sorted) {
     _traitDefs.forEach(t => {
       const row = document.createElement('div');
       row.style.cssText = 'margin-bottom:8px';
-      const _valColor = _trProv ? 'var(--mu)' : 'var(--ac)';
-      const _barBg = _trProv ? 'var(--mu)' : 'linear-gradient(90deg,var(--ac),#00E5A0)';
+      const _valColor = _trProv ? 'var(--mu-canvas,rgba(255,255,255,.45))' : 'var(--ac)';
+      const _barBg = _trProv ? 'var(--mu-canvas,rgba(255,255,255,.45))' : 'linear-gradient(90deg,var(--ac),#00E5A0)';
       const _barVal = _trProv ? 0 : t.val;
-      row.innerHTML = `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span style="font-size:12px">${t.icon}</span><span style="font-size:10px;color:var(--mu);font-family:'Syne'">${t.label}</span><span style="font-size:10px;color:${_valColor};font-family:'DM Mono';margin-left:auto">${Math.round(t.val)}%</span></div><div style="height:3px;background:#1a1a1a;border-radius:2px;overflow:hidden"><div style="height:100%;border-radius:2px;background:${_barBg};width:0%;transition:width 1s ease" data-val="${_barVal}"></div></div>`;
+      row.innerHTML = `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span style="font-size:12px">${t.icon}</span><span style="font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne'">${t.label}</span><span style="font-size:10px;color:${_valColor};font-family:'DM Mono';margin-left:auto">${Math.round(t.val)}%</span></div><div style="height:3px;background:#1a1a1a;border-radius:2px;overflow:hidden"><div style="height:100%;border-radius:2px;background:${_barBg};width:0%;transition:width 1s ease" data-val="${_barVal}"></div></div>`;
       _barsEl.appendChild(row);
     });
     setTimeout(() => {
@@ -883,7 +889,7 @@ function renderGrid(sorted) {
       <div class="arch-rarity">${a.rarity}% of bettors</div>
       ${isP || matched ? `<ul class="arch-conditions">${a.conditions.map(c=>`<li>${c}</li>`).join('')}</ul>` : ''}
       ${close ? '<div class="arch-lock">— Within reach</div>' : ''}
-      <div class="arch-hover-reveal"><div style="font-size:9px;letter-spacing:0.2em;color:var(--mu);font-family:'DM Mono';margin-bottom:8px">POPULATION</div><div style="font-family:'Bebas Neue';font-size:28px;color:var(--ac)">${a.rarity}%</div><div style="margin-top:10px;width:100%">${getArchStats(a.name).map(s=>`<div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="color:var(--mu);font-family:'Syne'">${s.label}</span><span style="color:var(--tx);font-family:'DM Mono'">${s.val}</span></div>`).join('')}</div></div>
+      <div class="arch-hover-reveal"><div style="font-size:9px;letter-spacing:0.2em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono';margin-bottom:8px">POPULATION</div><div style="font-family:'Bebas Neue';font-size:28px;color:var(--ac)">${a.rarity}%</div><div style="margin-top:10px;width:100%">${getArchStats(a.name).map(s=>`<div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne'">${s.label}</span><span style="color:var(--tx-canvas,#EAF6F1);font-family:'DM Mono'">${s.val}</span></div>`).join('')}</div></div>
     </div>`;
   }).join('');
   applyRarityTreatments(grid);
@@ -942,9 +948,9 @@ function renderEvolution(sorted) {
       <div id="evtBranches"></div>
     </div>`;
   document.getElementById('evtCurrent').innerHTML = `
-    <div style="font-size:10px;letter-spacing:0.2em;color:var(--mu);font-family:'DM Mono';margin-bottom:6px">CURRENT IDENTITY</div>
+    <div style="font-size:10px;letter-spacing:0.2em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono';margin-bottom:6px">CURRENT IDENTITY</div>
     <div style="font-family:'Bebas Neue';font-size:20px;color:var(--ac);letter-spacing:0.05em">${p.name.toUpperCase()}</div>
-    <div style="font-size:10px;color:var(--mu);font-family:'DM Mono';margin-top:4px">100% MATCH</div>
+    <div style="font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono';margin-top:4px">100% MATCH</div>
   `;
   const evoColors = ['#7B2CFF','#00E5A0','#4FC3F7'];
   const branchContainer = document.getElementById('evtBranches');
@@ -1015,7 +1021,7 @@ function renderSecretSlots() {
     const card = document.createElement('div');
     card.className = 'arch-vault-card locked-secret';
     card.style.cssText = 'background:rgba(255,255,255,0.01);border:1px dashed rgba(255,107,255,0.15);border-radius:12px;padding:20px 12px;text-align:center;cursor:not-allowed;position:relative;overflow:hidden;';
-    card.innerHTML = `<div style="font-size:9px;letter-spacing:0.2em;color:rgba(255,107,255,0.5);font-family:'DM Mono';margin-bottom:8px;animation:classifiedBlink 2s steps(1) infinite">${s.hint}</div><div style="font-family:'Bebas Neue';font-size:28px;color:rgba(255,255,255,0.08);letter-spacing:0.1em;margin-bottom:6px;animation:glitchText 4s steps(2) infinite">[REDACTED]</div><div style="font-size:8px;color:var(--mu);font-family:'DM Mono';margin-bottom:6px">Probability: ${s.prob}</div><div style="font-size:8px;color:rgba(255,107,255,0.4);font-family:'DM Mono';letter-spacing:0.1em">MYTHIC</div>`;
+    card.innerHTML = `<div style="font-size:9px;letter-spacing:0.2em;color:rgba(255,107,255,0.5);font-family:'DM Mono';margin-bottom:8px;animation:classifiedBlink 2s steps(1) infinite">${s.hint}</div><div style="font-family:'Bebas Neue';font-size:28px;color:rgba(255,255,255,0.08);letter-spacing:0.1em;margin-bottom:6px;animation:glitchText 4s steps(2) infinite">[REDACTED]</div><div style="font-size:8px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'DM Mono';margin-bottom:6px">Probability: ${s.prob}</div><div style="font-size:8px;color:rgba(255,107,255,0.4);font-family:'DM Mono';letter-spacing:0.1em">MYTHIC</div>`;
     vault.appendChild(card);
   });
 }

@@ -193,7 +193,7 @@ select option{background:#15122a}
 .toast.show{transform:translateY(0);opacity:1}
 .not-logged{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center}
 .not-logged h2{font-family:var(--font-display);font-size:48px;letter-spacing:3px;color:var(--ac);margin-bottom:12px}
-.not-logged p{color:var(--mu2);margin-bottom:28px}
+.not-logged p{color:var(--mu-canvas,rgba(255,255,255,.45));margin-bottom:28px}
 .go-home{background:var(--ac);color:#07060d;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;display:inline-block}
 
 /* TUTORIAL */
@@ -289,33 +289,33 @@ select option{background:#15122a}
 .pp-hd{padding:18px 20px 14px;border-bottom:1px solid rgba(251,191,36,.12);display:flex;align-items:center;gap:10px}
 .pp-title{font-family:var(--font-display);font-size:20px;letter-spacing:3px;color:var(--gold);flex:1}
 .pp-badge{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);border-radius:20px;padding:3px 10px;font-family:var(--font-mono);font-size:8px;color:var(--gold);letter-spacing:1.5px}
-.pp-close{background:none;border:none;color:var(--mu2);font-size:18px;cursor:pointer;padding:0;line-height:1;transition:color .2s}
-.pp-close:hover{color:var(--tx)}
+.pp-close{background:none;border:none;color:rgba(255,255,255,.65);font-size:18px;cursor:pointer;padding:0;line-height:1;transition:color .2s}
+.pp-close:hover{color:var(--tx-canvas,#EAF6F1)}
 .pp-legs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin;scrollbar-color:rgba(251,191,36,.15) transparent}
-.pp-empty{text-align:center;padding:40px 16px;color:var(--mu);font-family:var(--font-mono);font-size:10px;letter-spacing:1px;line-height:1.8}
+.pp-empty{text-align:center;padding:40px 16px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono);font-size:10px;letter-spacing:1px;line-height:1.8}
 .pp-leg{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:11px 13px;display:flex;align-items:flex-start;gap:10px;transition:border-color .2s}
 .pp-leg:hover{border-color:rgba(251,191,36,.2)}
 .pp-ln{font-family:var(--font-display);font-size:20px;color:rgba(251,191,36,.35);line-height:1;width:18px;flex-shrink:0}
 .pp-lb{flex:1;min-width:0}
-.pp-le{font-size:11px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
-.pp-lm{font-family:var(--font-mono);font-size:8px;color:var(--mu2);margin-bottom:3px}
+.pp-le{font-size:11px;font-weight:700;color:var(--tx-canvas,#EAF6F1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.pp-lm{font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,.65);margin-bottom:3px}
 .pp-lo{font-family:var(--font-display);font-size:18px;color:var(--gold);line-height:1}
-.pp-lx{background:none;border:none;color:var(--mu);font-size:14px;cursor:pointer;padding:2px;line-height:1;transition:color .2s;flex-shrink:0}
+.pp-lx{background:none;border:none;color:var(--mu-canvas,rgba(255,255,255,.45));font-size:14px;cursor:pointer;padding:2px;line-height:1;transition:color .2s;flex-shrink:0}
 .pp-lx:hover{color:var(--rd)}
 .pp-ft{padding:14px 16px;border-top:1px solid rgba(251,191,36,.12);display:flex;flex-direction:column;gap:9px}
 .pp-or{display:flex;justify-content:space-between;align-items:baseline}
-.pp-ol{font-family:var(--font-mono);font-size:8px;color:var(--mu);letter-spacing:2px;text-transform:uppercase}
+.pp-ol{font-family:var(--font-mono);font-size:8px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:2px;text-transform:uppercase}
 .pp-on{font-family:var(--font-display);font-size:30px;color:var(--gold);line-height:1}
 .pp-si{width:100%;background:var(--s2);border:1px solid rgba(251,191,36,.22);border-radius:8px;color:var(--tx);font-family:var(--font-display);font-size:18px;padding:10px 14px;outline:none;letter-spacing:1px;transition:border-color .2s}
 .pp-si:focus{border-color:rgba(251,191,36,.5)}
 .pp-si::placeholder{color:var(--mu);font-size:13px}
 .pp-pr{display:flex;justify-content:space-between;align-items:baseline}
-.pp-pl{font-family:var(--font-mono);font-size:8px;color:var(--mu);letter-spacing:2px;text-transform:uppercase}
+.pp-pl{font-family:var(--font-mono);font-size:8px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:2px;text-transform:uppercase}
 .pp-pn{font-family:var(--font-display);font-size:22px;color:var(--gr);line-height:1}
 .pp-pb{width:100%;padding:14px;background:linear-gradient(135deg,rgba(251,191,36,.9),rgba(245,158,11,.8));color:#07060d;border:none;border-radius:9px;font-family:var(--font-display);font-size:19px;letter-spacing:3px;cursor:pointer;transition:all .2s}
 .pp-pb:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(251,191,36,.3)}
 .pp-pb:disabled{opacity:.35;cursor:not-allowed}
-.pp-cb{width:100%;padding:8px;background:transparent;border:1px solid rgba(255,255,255,.07);border-radius:7px;color:var(--mu);font-family:var(--font-mono);font-size:9px;cursor:pointer;letter-spacing:1px;transition:all .2s}
+.pp-cb{width:100%;padding:8px;background:transparent;border:1px solid rgba(255,255,255,.07);border-radius:7px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono);font-size:9px;cursor:pointer;letter-spacing:1px;transition:all .2s}
 .pp-cb:hover{color:var(--rd);border-color:rgba(248,113,113,.3)}
 .pp-mn{font-family:var(--font-mono);font-size:8px;color:rgba(251,191,36,.5);text-align:center;letter-spacing:1px}
 /* Floating trigger */

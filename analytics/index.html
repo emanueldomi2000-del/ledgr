@@ -29,13 +29,13 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 /* LAYOUT */
 .main{max-width:1120px;margin:0 auto;padding:32px 24px 80px;position:relative;z-index:2}
 .not-logged{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;gap:16px}
-.not-logged h2{font-family:var(--font-display);font-size:48px;letter-spacing:3px;color:var(--mu)}
+.not-logged h2{font-family:var(--font-display);font-size:48px;letter-spacing:3px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 
 /* PAGE HEADER */
 .page-header{margin-bottom:32px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.page-eyebrow{font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.page-eyebrow{font-family:var(--font-mono);font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 
-.page-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:1px;line-height:.9;color:var(--tx)}
+.page-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:1px;line-height:.9;color:var(--tx-canvas,#EAF6F1)}
 .page-title span{color:var(--ac)}
 .view-profile-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:1px solid var(--bd2);border-radius:8px;color:var(--ac);font-size:12px;font-weight:600;text-decoration:none;transition:all .2s;font-family:var(--font-body);white-space:nowrap;background:var(--acg)}
 .view-profile-btn:hover{background:var(--ac);color:#07060d}
@@ -57,10 +57,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;align-items:start}
 
 /* CHART TOOLTIP */
-#chart-tip{position:fixed;z-index:9000;pointer-events:none;background:#0c0a1a;border:1px solid rgba(184,159,255,.2);border-radius:10px;padding:9px 13px;font-family:var(--font-mono);font-size:10px;color:var(--tx);line-height:1.6;display:none;max-width:240px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
+#chart-tip{position:fixed;z-index:9000;pointer-events:none;background:#0c0a1a;border:1px solid rgba(184,159,255,.2);border-radius:10px;padding:9px 13px;font-family:var(--font-mono);font-size:10px;color:#EAF6F1;line-height:1.6;display:none;max-width:240px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
 #chart-tip.show{display:block}
-.tip-event{font-size:11px;color:var(--tx);font-family:var(--font-body);font-weight:600;margin-bottom:3px}
-.tip-detail{color:var(--mu2)}
+.tip-event{font-size:11px;color:#EAF6F1;font-family:var(--font-body);font-weight:600;margin-bottom:3px}
+.tip-detail{color:rgba(255,255,255,.65)}
 .tip-pnl{font-weight:700}
 .tip-pnl.pos{color:var(--gr)}.tip-pnl.neg{color:var(--rd)}
 
@@ -174,7 +174,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <div class="main">
   <div class="not-logged" id="notLogged" style="display:none">
     <h2>NOT LOGGED IN</h2>
-    <p style="color:var(--mu2)">Log in to see your analytics.</p>
+    <p style="color:var(--mu-canvas,rgba(255,255,255,.45))">Log in to see your analytics.</p>
     <a href="/login" class="btn btn-primary" style="margin-top:8px">Log In →</a>
   </div>
 

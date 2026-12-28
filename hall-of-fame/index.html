@@ -90,9 +90,9 @@ body::before{content:'';position:fixed;inset:0;
 .mon-head-rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.3),rgba(184,159,255,.2),transparent)}
 .mon-head-icon{font-size:22px;flex-shrink:0}
 .mon-head-text{font-family:var(--font-display);font-size:clamp(22px,4vw,34px);letter-spacing:5px;
-  color:var(--tx);white-space:nowrap}
+  color:var(--tx-canvas,#EAF6F1);white-space:nowrap}
 .mon-head-text span{color:var(--gold)}
-.mon-head-sub{font-family:var(--font-mono);font-size:9px;color:var(--mu);letter-spacing:3px;
+.mon-head-sub{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:3px;
   text-transform:uppercase;margin-top:10px}
 
 /* ── SEASON CHAMPIONS ── */
@@ -179,16 +179,16 @@ body::before{content:'';position:fixed;inset:0;
 
 .rec-icon{font-size:26px;margin-bottom:14px;display:block}
 .rec-cat{font-family:var(--font-mono);font-size:8px;letter-spacing:3px;
-  color:var(--mu);text-transform:uppercase;margin-bottom:8px}
+  color:var(--mu-canvas,rgba(255,255,255,.45));text-transform:uppercase;margin-bottom:8px}
 .rec-val{font-family:var(--font-display);font-size:42px;line-height:1;margin-bottom:8px}
-.rec-holder{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px}
-.rec-detail{font-family:var(--font-mono);font-size:9px;color:var(--mu)}
+.rec-holder{font-size:13px;font-weight:700;color:var(--tx-canvas,#EAF6F1);margin-bottom:3px}
+.rec-detail{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 .rec-glow-corner{position:absolute;top:-20px;right:-20px;width:80px;height:80px;
   border-radius:50%;filter:blur(28px);opacity:.18;pointer-events:none}
 .hof-unclaimed-state{text-align:center;padding:48px 24px;grid-column:1/-1}
 .hof-unclaimed-icon{font-size:48px;margin-bottom:16px}
-.hof-unclaimed-title{font-family:var(--font-display);font-size:28px;letter-spacing:4px;color:var(--tx);margin-bottom:10px}
-.hof-unclaimed-sub{font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:2px;line-height:2;text-transform:uppercase}
+.hof-unclaimed-title{font-family:var(--font-display);font-size:28px;letter-spacing:4px;color:var(--tx-canvas,#EAF6F1);margin-bottom:10px}
+.hof-unclaimed-sub{font-family:var(--font-mono);font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:2px;line-height:2;text-transform:uppercase}
 .rec-card-you{box-shadow:0 0 0 2px rgba(251,191,36,.35),0 0 28px rgba(251,191,36,.1)!important}
 .rec-you-chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:9px;color:var(--gold);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:20px;padding:3px 9px;margin-top:10px;letter-spacing:1px}
 
@@ -245,16 +245,16 @@ body::before{content:'';position:fixed;inset:0;
 .wof-body.green-entry{background:linear-gradient(135deg,rgba(52,211,153,.04),rgba(16,185,129,.02));border-color:rgba(52,211,153,.15)}
 .wof-icon{font-size:24px;flex-shrink:0;width:36px;text-align:center}
 .wof-text{flex:1}
-.wof-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:3px}
-.wof-sub{font-family:var(--font-mono);font-size:10px;color:var(--mu2)}
+.wof-title{font-size:14px;font-weight:700;color:var(--tx-canvas,#EAF6F1);margin-bottom:3px}
+.wof-sub{font-family:var(--font-mono);font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 .wof-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
-.wof-date{font-family:var(--font-mono);font-size:9px;color:var(--mu)}
+.wof-date{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 .wof-val{font-family:var(--font-display);font-size:22px;color:var(--gold);line-height:1}
 
 /* ── EMPTY / LOADING ── */
-.section-empty{text-align:center;padding:56px 24px;color:var(--mu)}
+.section-empty{text-align:center;padding:56px 24px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 .section-empty .icon{font-size:40px;margin-bottom:16px;display:block;opacity:.5}
-.section-empty h3{font-family:var(--font-display);font-size:26px;letter-spacing:3px;color:var(--mu2);margin-bottom:8px}
+.section-empty h3{font-family:var(--font-display);font-size:26px;letter-spacing:3px;color:var(--tx-canvas,#EAF6F1);margin-bottom:8px}
 .section-empty p{font-size:11px;font-family:var(--font-mono);line-height:1.7;max-width:340px;margin:0 auto}
 
 /* ── SKELETON ── */
