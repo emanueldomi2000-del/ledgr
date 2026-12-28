@@ -22,38 +22,38 @@
 
   // ── CSS ───────────────────────────────────────────────────────────────────
   var CSS = [
-    /* Top nav — floating dock */
+    /* Top nav — floating dark-glass dock, logo left / links centered / CTA+identity right */
     'body{padding-top:calc(var(--nav-gap,12px) + var(--nav-h,60px))}',
     '#appNav{',
       'position:fixed;top:var(--nav-gap,12px);left:50%;transform:translateX(-50%);',
       'width:calc(100% - 32px);max-width:1100px;box-sizing:border-box;',
       'z-index:100;',
       'height:var(--nav-h,60px);',
-      'display:flex;align-items:center;justify-content:space-between;',
-      'padding:0 24px;',
-      'background:rgba(255,255,255,0.72);',
+      'display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;',
+      'padding:0 20px;',
+      'background:rgba(6,16,20,0.55);',
       'backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);',
-      'border:1px solid var(--bd,#DFF3EC);',
+      'border:1px solid rgba(255,255,255,0.08);',
       'border-radius:16px;',
       'flex-shrink:0;',
     '}',
 
-    '.an-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}',
+    '.an-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;justify-self:start}',
     '.an-logo-img{width:24px;height:24px;object-fit:contain;flex-shrink:0}',
     '.an-logo-wordmark{',
       'font-family:var(--font-display,"Bebas Neue",sans-serif);',
-      'font-size:22px;letter-spacing:3px;color:var(--tx,#061014);',
+      'font-size:22px;letter-spacing:3px;color:var(--tx-canvas,#EAF6F1);',
     '}',
     '.an-logo-wordmark .logo-accent{color:var(--ac,#b89fff)}',
 
-    '.an-links{display:flex;gap:2px;align-items:center}',
+    '.an-links{display:flex;gap:2px;align-items:center;justify-content:center}',
 
     '.an-link{',
-      'color:var(--mu2,#9590b8);font-size:12px;font-weight:500;',
+      'color:rgba(255,255,255,.65);font-size:12px;font-weight:500;',
       'text-decoration:none;padding:7px 12px;border-radius:6px;',
       'transition:all .2s;font-family:var(--font-body,"Syne",sans-serif);',
     '}',
-    '.an-link:hover{color:var(--tx,#061014);background:rgba(6,16,20,0.04)}',
+    '.an-link:hover{color:var(--tx-canvas,#EAF6F1);background:rgba(255,255,255,0.08)}',
     '.an-link.active{color:var(--ac,#b89fff);background:var(--acg,rgba(184,159,255,0.07))}',
 
     /* Post Pick — accented nav link, mint→azure gradient fill, dark text */
@@ -64,20 +64,30 @@
     '.an-link.an-link-post:hover{background:var(--ac-gradient,linear-gradient(135deg,#00FFB3,#00D9FF));box-shadow:0 4px 16px var(--glow-vivid,rgba(0,255,179,.35));color:var(--tx,#061014)}',
     '.an-link.an-link-post.active{background:var(--ac-gradient,linear-gradient(135deg,#00FFB3,#00D9FF));color:var(--tx,#061014)}',
 
-    '.an-right{display:flex;align-items:center;gap:8px;flex-shrink:0}',
+    '.an-right{display:flex;align-items:center;gap:8px;flex-shrink:0;justify-self:end}',
 
     /* Identity cluster */
     '.an-identity{display:flex;align-items:center;gap:6px;position:relative}',
+
+    /* Post a Pick CTA — mint-azure gradient fill, always visible in the right zone */
+    '.an-cta{',
+      'display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;',
+      'background:var(--ac-gradient,linear-gradient(135deg,#00FFB3,#00D9FF));color:var(--tx,#061014);',
+      'font-size:12px;font-weight:700;font-family:var(--font-body,"Syne",sans-serif);',
+      'text-decoration:none;padding:8px 16px;border-radius:8px;',
+      'transition:box-shadow .2s,transform .2s;',
+    '}',
+    '.an-cta:hover{box-shadow:0 4px 16px var(--glow-vivid,rgba(0,255,179,.35));transform:translateY(-1px)}',
 
     /* Bell button */
     '.an-bell{',
       'position:relative;background:transparent;border:none;',
       'width:34px;height:34px;border-radius:8px;',
       'display:flex;align-items:center;justify-content:center;',
-      'color:var(--mu2,#9590b8);font-size:15px;cursor:pointer;',
+      'color:rgba(255,255,255,.65);font-size:15px;cursor:pointer;',
       'transition:all .2s;text-decoration:none;flex-shrink:0;',
     '}',
-    '.an-bell:hover{color:var(--tx,#061014);background:rgba(6,16,20,0.04)}',
+    '.an-bell:hover{color:var(--tx-canvas,#EAF6F1);background:rgba(255,255,255,0.08)}',
     '.an-bell-badge{',
       'position:absolute;top:3px;right:3px;',
       'background:var(--rd,#f87171);color:#fff;',
@@ -91,10 +101,10 @@
     /* User dropdown button */
     '.an-user-btn{',
       'background:transparent;',
-      'border:1px solid var(--bd,rgba(184,159,255,0.10));',
+      'border:1px solid rgba(255,255,255,0.14);',
       'border-radius:8px;padding:6px 12px;',
       'font-size:12px;font-family:var(--font-mono,"DM Mono",monospace);',
-      'color:var(--mu2,#9590b8);cursor:pointer;',
+      'color:rgba(255,255,255,.65);cursor:pointer;',
       'display:flex;align-items:center;gap:6px;',
       'transition:all .2s;white-space:nowrap;',
     '}',
@@ -132,7 +142,7 @@
     /* Hamburger */
     '.an-ham{',
       'display:none;background:none;border:none;',
-      'color:var(--mu2,#9590b8);font-size:20px;cursor:pointer;padding:4px 8px;',
+      'color:rgba(255,255,255,.75);font-size:20px;cursor:pointer;padding:4px 8px;',
     '}',
 
     /* Notification dot (kept for compat with any page-level badge elements) */
@@ -266,6 +276,7 @@
       '.an-ham{display:block}',
       '.an-logo-wordmark{display:none}',
       '.an-user-btn{display:none}',
+      '.an-cta{display:none}',
     '}'
   ].join('');
 
@@ -458,7 +469,9 @@
       var profileHref  = '/tipster?u=' + encodeURIComponent(user.username);
 
       rightHtml +=
-        '<div class="an-identity">'
+        '<a href="/dashboard" class="an-cta">+ POST A PICK</a>'
+
+        + '<div class="an-identity">'
 
         /* Bell */
         + '<a href="/notifications" class="an-bell" title="Notifications">'

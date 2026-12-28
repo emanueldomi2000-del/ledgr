@@ -10,10 +10,22 @@
 
 :root {
 
-  /* ── BACKGROUNDS ── */
-  --bg:  #EEF7F2;       /* canonical app background (mint-tinted white) */
-  --s1:  #FFFFFF;       /* surface — cards, panels */
-  --s2:  #EEFBF5;       /* elevated surface — hover state, dropdowns */
+  /* ── BACKGROUNDS ──
+     Dark teal gradient canvas (v2027-01), replacing the earlier light-mint page bg.
+     Cards stay light — rendered as translucent ivory "glass" floating on the canvas.
+     --bg stays a FLAT color (matches the gradient's dark end) because it's reused
+     throughout the app as a text-color / border-color / gradient-stop value —
+     none of those CSS properties accept a gradient function. The gradient itself
+     lives only in --bg-gradient, applied to body{background:...}. */
+  --bg:          #061014;                                           /* flat — text/border/gradient-stop contexts */
+  --bg-gradient: linear-gradient(160deg, #0B3B36 0%, #061014 100%); /* canvas gradient — body background only */
+  --s1:         rgba(250,247,240,0.95);  /* surface — ivory glass cards/panels, pair with backdrop-filter:blur(20px) */
+  --s2:         rgba(250,247,240,0.70);  /* elevated surface — hover state, dropdowns (more translucent) */
+
+  /* ── TEXT ON DARK CANVAS ──
+     For content sitting directly on --bg (outside any --s1 card) — headlines, nav, footer. */
+  --tx-canvas:  #EAF6F1;             /* primary text directly on the dark canvas */
+  --mu-canvas:  rgba(255,255,255,.45); /* muted text directly on the dark canvas */
 
   /* ── BORDERS ── */
   --bd:  #DFF3EC;                  /* default border */
@@ -106,7 +118,7 @@
      brand-btn-* components (merged into app-components.css) keep working
      with zero markup changes.
   ───────────────────────────────────────────────────────────────────────── */
-  --color-bg:           var(--bg);
+  --color-bg:           var(--bg-gradient);
   --color-surface:      var(--s1);
   --color-surface-2:    var(--s2);
   --color-purple:       var(--ac-vivid);
@@ -122,8 +134,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
-  color: var(--tx);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--tx-canvas);
   font-family: var(--font-body);
   min-height: 100vh;
   overflow-x: hidden;

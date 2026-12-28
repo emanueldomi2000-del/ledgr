@@ -152,10 +152,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .streak-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:var(--orange);font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 12px;border-radius:20px;font-weight:700}
 .rank-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:var(--gold);font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;padding:4px 12px;border-radius:20px;font-weight:700}
 .archetype-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1.5px;border:1px solid}
-.profile-username{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:1px;line-height:1;margin-bottom:6px;color:var(--bg,#EEF7F2)}
+.profile-username{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:1px;line-height:1;margin-bottom:6px;color:var(--tx-canvas,#EAF6F1)}
 .profile-bio{font-size:14px;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:8px;max-width:480px;font-family:var(--font-body)}
 .profile-social{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.social-link{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-family:var(--font-mono);font-size:10px;font-weight:600;text-decoration:none;transition:all .18s;border:1px solid var(--bd)}
+.social-link{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-family:var(--font-mono);font-size:10px;font-weight:600;text-decoration:none;transition:all .18s;border:1px solid rgba(255,255,255,0.14)}
 .social-link:hover{border-color:rgba(123,44,255,0.3);transform:translateY(-1px)}
 .social-link-x{color:#94a3b8;background:rgba(148,163,184,.07)}
 .social-link-ig{color:#fb923c;background:rgba(251,146,60,.08)}
@@ -163,7 +163,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .follow-btn{padding:10px 24px;border:1px solid var(--bd);color:var(--ac);background:var(--acg);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
 .follow-btn:hover,.follow-btn.following{background:var(--ac);color:#fff;border-color:var(--ac)}
 .share-btn{padding:10px 16px;border:1px solid var(--bd);color:rgba(255,255,255,.45);background:transparent;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;font-family:var(--font-body);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-.share-btn:hover{border-color:rgba(123,44,255,0.3);color:var(--bg,#EEF7F2)}
+.share-btn:hover{border-color:rgba(123,44,255,0.3);color:var(--tx-canvas,#EAF6F1)}
 .sub-btn{padding:10px 24px;background:var(--ac);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:all .2s}
 .sub-btn:hover:not(:disabled){background:var(--ac-light);transform:translateY(-1px)}
 .sub-btn:disabled{opacity:.6;cursor:not-allowed}
@@ -257,33 +257,33 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .pick-card.push-border{border-left:3px solid var(--cyan)}
 .pick-card.push-border:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .pick-card.void-border{border-left:3px solid var(--mu)}
-.pick-void-note{margin-top:8px;padding:8px 12px;background:rgba(107,107,107,.06);border:1px solid rgba(107,107,107,.15);border-radius:8px;font-family:var(--font-mono);font-size:10px;color:var(--mu);line-height:1.5}
+.pick-void-note{margin-top:8px;padding:8px 12px;background:rgba(107,107,107,.06);border:1px solid rgba(107,107,107,.15);border-radius:8px;font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.65);line-height:1.5}
 .pick-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
 .pick-event-wrap{flex:1;min-width:0}
-.pick-event-text{font-family:var(--font-body);font-weight:600;font-size:13px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-event-text{font-family:var(--font-body);font-weight:600;font-size:13px;color:var(--tx-canvas,#EAF6F1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pick-sport-date{display:flex;align-items:center;gap:6px;margin-top:3px}
-.pick-sport-pill{font-family:var(--font-mono);font-size:9px;color:var(--mu);background:rgba(255,255,255,0.04);border:1px solid var(--bd);border-radius:20px;padding:2px 8px}
-.pick-date-text{font-size:9px;color:var(--mu);font-family:var(--font-mono)}
+.pick-sport-pill{font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,.65);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:2px 8px}
+.pick-date-text{font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono)}
 .result-badge{font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:4px;flex-shrink:0;white-space:nowrap}
 .rb-win{background:rgba(0,229,160,0.12);color:var(--gr);border:1px solid rgba(0,229,160,0.25)}
 .rb-loss{background:rgba(255,51,85,0.12);color:var(--rd);border:1px solid rgba(255,51,85,0.25)}
 .rb-pending{background:rgba(123,44,255,0.12);color:var(--ac);border:1px solid rgba(123,44,255,0.25)}
 .rb-push{background:rgba(56,189,248,0.12);color:var(--cyan);border:1px solid rgba(56,189,248,0.25)}
-.rb-void{background:rgba(107,107,107,0.12);color:var(--mu);border:1px solid rgba(107,107,107,0.25)}
+.rb-void{background:rgba(107,107,107,0.12);color:rgba(255,255,255,.65);border:1px solid rgba(107,107,107,0.25)}
 .pending-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-right:3px;animation:pendingPulse 1.5s ease-in-out infinite;vertical-align:middle}
 .pick-mid-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.pick-market{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--tx)}
+.pick-market{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--tx-canvas,#EAF6F1)}
 .pick-odds-large{font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
 .pick-bot-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pick-stake-lbl{font-family:var(--font-mono);font-size:10px;color:var(--mu)}
+.pick-stake-lbl{font-family:var(--font-mono);font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 .pick-pnl{font-family:var(--font-mono);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
-.pick-pnl.pos{color:var(--gr)}.pick-pnl.neg{color:var(--rd)}.pick-pnl.zero{color:var(--mu)}
-.pick-verified{font-family:var(--font-mono);font-size:9px;color:var(--mu);margin-left:auto;display:inline-flex;align-items:center;gap:3px}
-.pick-reasoning{font-size:11px;color:var(--mu);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.04);line-height:1.5;font-family:var(--font-body)}
+.pick-pnl.pos{color:var(--gr)}.pick-pnl.neg{color:var(--rd)}.pick-pnl.zero{color:var(--mu-canvas,rgba(255,255,255,.45))}
+.pick-verified{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));margin-left:auto;display:inline-flex;align-items:center;gap:3px}
+.pick-reasoning{font-size:11px;color:rgba(255,255,255,.65);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);line-height:1.5;font-family:var(--font-body)}
 .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-family:var(--font-mono)}
 .badge.clv-pos{background:rgba(0,229,160,0.1);color:var(--gr);border:1px solid rgba(0,229,160,0.28)}
 .badge.clv-neg{background:rgba(255,51,85,0.1);color:var(--rd);border:1px solid rgba(255,51,85,0.28)}
-.badge.clv-null{background:rgba(255,255,255,0.04);color:var(--mu);border:1px solid rgba(255,255,255,0.06)}
+.badge.clv-null{background:rgba(255,255,255,0.04);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,0.06)}
 .conf-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-family:var(--font-mono)}
 .conf-badge.low{background:rgba(255,51,85,.1);color:var(--rd)}
 .conf-badge.medium{background:rgba(251,191,36,.1);color:var(--gold)}
@@ -294,8 +294,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .react-bar{display:flex;align-items:center;gap:5px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.04);flex-wrap:wrap;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
 .pick-card:hover .react-bar{visibility:visible;opacity:1}
 @media(max-width:700px){.react-bar{visibility:visible;opacity:1}}
-.react-btn{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);color:var(--mu);font-size:11px;font-family:var(--font-mono);cursor:pointer;transition:all .14s;user-select:none;line-height:1}
-.react-btn:hover:not(:disabled){border-color:rgba(255,255,255,.18);color:var(--tx);transform:scale(1.06)}
+.react-btn{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);color:var(--mu-canvas,rgba(255,255,255,.45));font-size:11px;font-family:var(--font-mono);cursor:pointer;transition:all .14s;user-select:none;line-height:1}
+.react-btn:hover:not(:disabled){border-color:rgba(255,255,255,.18);color:var(--tx-canvas,#EAF6F1);transform:scale(1.06)}
 .react-btn:disabled{opacity:.6;cursor:default}
 .react-btn.reacted{border-color:rgba(123,44,255,.5);background:rgba(123,44,255,.14);color:var(--ac)}
 .react-count{font-size:9px;min-width:6px}
@@ -337,7 +337,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .empty-state .es-sub{font-size:14px;color:var(--mu);line-height:1.7;margin-bottom:20px;font-family:var(--font-body)}
 .empty-state .es-cta{background:var(--ac);color:#fff;padding:11px 28px;border-radius:8px;font-family:var(--font-body);font-size:14px;font-weight:600;text-decoration:none;display:inline-block;transition:background .2s}
 .empty-state .es-cta:hover{background:var(--ac-light)}
-.empty{text-align:center;padding:36px;color:var(--mu);font-family:var(--font-mono);font-size:12px}
+.empty{text-align:center;padding:36px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono);font-size:12px}
 
 /* ── UTILITY ── */
 .not-found{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center}
@@ -394,7 +394,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes archEnergy{0%,100%{box-shadow:0 0 0 0 rgba(184,159,255,0)}60%{box-shadow:0 0 14px 3px rgba(184,159,255,.12)}}
 
 /* DNA summary inline */
-.dna-sum{font-family:var(--font-mono);font-size:10px;color:var(--mu2);letter-spacing:.5px;margin:3px 0 8px;font-style:italic}
+.dna-sum{font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.65);letter-spacing:.5px;margin:3px 0 8px;font-style:italic}
 
 /* DNA Panel */
 .dna-bar-row{margin-bottom:11px}
@@ -451,15 +451,15 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 
 /* Personal Timeline */
 .ptl-section{padding:0 40px;margin-bottom:32px}
-.ptl-title{font-family:var(--font-display);font-size:17px;letter-spacing:2px;color:var(--tx);border-left:2px solid var(--ac);padding-left:10px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.ptl-title::after{content:'';flex:1;height:1px;background:var(--bd)}
+.ptl-title{font-family:var(--font-display);font-size:17px;letter-spacing:2px;color:var(--tx-canvas,#EAF6F1);border-left:2px solid var(--ac);padding-left:10px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.ptl-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.08)}
 .ptl-wrap{display:flex;flex-direction:column;gap:0;position:relative}
 .ptl-wrap::before{content:'';position:absolute;left:10px;top:20px;bottom:20px;width:1px;background:rgba(255,255,255,.06)}
 .ptl-row{display:flex;align-items:flex-start;gap:14px;padding:9px 0;position:relative;animation:tlFade .4s ease both}
 .ptl-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;border:1px solid rgba(255,255,255,.1);background:var(--s1);z-index:1;font-family:var(--font-mono);line-height:1}
 .ptl-body{flex:1;padding-top:1px}
-.ptl-label{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:2px;line-height:1.3}
-.ptl-date{font-family:var(--font-mono);font-size:9px;color:var(--mu)}
+.ptl-label{font-size:12px;font-weight:600;color:var(--tx-canvas,#EAF6F1);margin-bottom:2px;line-height:1.3}
+.ptl-date{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 
 /* Micro-interactions */
 .avatar-wrap{transition:transform .22s cubic-bezier(.34,1.4,.64,1)}
@@ -490,10 +490,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .hqs-val{font-family:'Bebas Neue',sans-serif;font-size:14px}
 .hero-id-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px;padding:8px 0;border-top:1px solid rgba(255,255,255,0.05)}
 .his-item{display:inline-flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.04em}
-.his-label{color:var(--mu);font-size:9px;text-transform:uppercase}
-.his-val{color:var(--tx);font-weight:600}
+.his-label{color:rgba(255,255,255,.45);font-size:9px;text-transform:uppercase}
+.his-val{color:var(--tx-canvas,#EAF6F1);font-weight:600}
 .his-sep{color:rgba(255,255,255,0.1);margin:0 2px}
-.profile-bio-quote{font-size:13px;color:var(--mu);line-height:1.65;margin-bottom:10px;max-width:480px;font-family:var(--font-body);font-style:italic;border-left:2px solid var(--ac);padding-left:12px;opacity:0.85}
+.profile-bio-quote{font-size:13px;color:rgba(255,255,255,.65);line-height:1.65;margin-bottom:10px;max-width:480px;font-family:var(--font-body);font-style:italic;border-left:2px solid var(--ac);padding-left:12px;opacity:0.85}
 .rpg-card{background:linear-gradient(135deg,rgba(18,18,18,0.95),rgba(30,18,45,0.7));border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden}
 .rpg-card-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .rpg-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
@@ -571,7 +571,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <script>AppNav.init({ active: 'tipster' });</script>
 
 <div class="main" id="mainContent">
-  <div style="text-align:center;padding:80px;color:var(--mu);font-family:var(--font-mono)">Loading profile...</div>
+  <div style="text-align:center;padding:80px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono)">Loading profile...</div>
 </div>
 <script src="/divisions.js"></script>
 <script src="/archetypes-dict.js"></script>
@@ -797,17 +797,17 @@ function renderPicks(){
         <div style="position:relative;margin-top:10px;border-radius:10px;overflow:hidden">
           <div style="background:rgba(255,255,255,0.03);padding:12px;filter:blur(4px);pointer-events:none;user-select:none;display:flex;justify-content:space-between;align-items:center">
             <div>
-              <div style="font-family:var(--font-mono);font-size:10px;color:var(--mu);margin-bottom:3px">MARKET</div>
-              <div style="font-family:var(--font-body);font-size:13px;color:var(--tx)">███████████</div>
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));margin-bottom:3px">MARKET</div>
+              <div style="font-family:var(--font-body);font-size:13px;color:var(--tx-canvas,#EAF6F1)">███████████</div>
             </div>
             <div style="text-align:right">
               <div style="font-family:var(--font-display);font-size:22px;color:#b89fff">█.██</div>
-              <div style="font-family:var(--font-mono);font-size:9px;color:var(--mu)">██ units</div>
+              <div style="font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45))">██ units</div>
             </div>
           </div>
           <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,44,255,0.12),rgba(184,159,255,0.06));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backdrop-filter:blur(1px)">
             <div style="font-family:var(--font-display);font-size:15px;letter-spacing:3px;color:#b89fff">🔒 PREMIUM PICK</div>
-            <div style="font-family:var(--font-mono);font-size:9px;color:var(--mu2);letter-spacing:.5px">Market · Odds · Stake · Analysis</div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:.5px">Market · Odds · Stake · Analysis</div>
             <button onclick="handleSubscribe()" style="background:linear-gradient(135deg,#7b2cff,#5a1fd1);color:#fff;border:none;border-radius:8px;padding:8px 22px;font-family:var(--font-display);font-size:13px;letter-spacing:2px;cursor:pointer;box-shadow:0 4px 16px rgba(123,44,255,.4);transition:all .2s" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">UNLOCK →</button>
           </div>
         </div>
@@ -861,10 +861,10 @@ function renderPicks(){
       </div>
       <div class="pick-mid-row">
         <div>
-          <div style="font-family:var(--font-mono);font-size:8px;color:var(--mu);letter-spacing:1.5px;margin-bottom:2px">SELECTION</div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:1.5px;margin-bottom:2px">SELECTION</div>
           <span class="pick-market">${p.market}</span>
         </div>
-        ${(p.odds>0&&p.odds<1000)?`<div style="text-align:right"><div style="font-family:var(--font-mono);font-size:8px;color:var(--mu);letter-spacing:1.5px;margin-bottom:2px">ODDS</div><span class="pick-odds-large">${p.odds}</span></div>`:''}
+        ${(p.odds>0&&p.odds<1000)?`<div style="text-align:right"><div style="font-family:var(--font-mono);font-size:8px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:1.5px;margin-bottom:2px">ODDS</div><span class="pick-odds-large">${p.odds}</span></div>`:''}
       </div>
       <div class="pick-bot-row">
         <span class="pick-stake-lbl">${p.stake}u stake</span>
@@ -1327,7 +1327,7 @@ function repBadgeHTML(rep, large) {
 async function loadProfile(){
   if(!username){showNotFound();return;}
   await wakeBackend();
-  const _ctrl=new AbortController();const _xt=setTimeout(()=>{_ctrl.abort();document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>SERVER WAKING UP</h2><p style="color:var(--mu2)">Request timed out — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></p><a href="/leaderboard" class="back-btn">← Back to Leaderboard</a></div>';},15000);
+  const _ctrl=new AbortController();const _xt=setTimeout(()=>{_ctrl.abort();document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>SERVER WAKING UP</h2><p style="color:var(--mu-canvas,rgba(255,255,255,.45))">Request timed out — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></p><a href="/leaderboard" class="back-btn">← Back to Leaderboard</a></div>';},15000);
   try{
     // Step 1: fetch profile + rankings in parallel — need rankingMeta.userId before picks
     const [profileRes,rankingRes,allRankingsRes]=await Promise.all([
@@ -1562,12 +1562,12 @@ async function loadProfile(){
               </div>
               <div class="hsd-sep"></div>
               <div class="hsd-item">
-                <div class="hsd-val" id="heroPicks" style="color:var(--bg,#EEF7F2)">${_rpgPickCount}</div>
+                <div class="hsd-val" id="heroPicks" style="color:var(--tx-canvas,#EAF6F1)">${_rpgPickCount}</div>
                 <div class="hsd-lbl">Verified Picks</div>
               </div>
               <div class="hsd-sep"></div>
               <div class="hsd-item">
-                <div class="hsd-val" id="heroWR" style="color:${_tSettled<20?'rgba(255,255,255,.45)':'var(--bg,#EEF7F2)'}">${wr}%${_tSettled<20?`<span style="font-family:var(--font-mono);font-size:0.38em;color:rgba(255,255,255,.45);opacity:.65;margin-left:4px;vertical-align:middle">· ${_tSettled}/20</span>`:''}</div>
+                <div class="hsd-val" id="heroWR" style="color:${_tSettled<20?'rgba(255,255,255,.45)':'var(--tx-canvas,#EAF6F1)'}">${wr}%${_tSettled<20?`<span style="font-family:var(--font-mono);font-size:0.38em;color:rgba(255,255,255,.45);opacity:.65;margin-left:4px;vertical-align:middle">· ${_tSettled}/20</span>`:''}</div>
                 <div class="hsd-lbl">Win Rate</div>
               </div>
               <div class="hsd-sep"></div>
@@ -1687,7 +1687,7 @@ async function loadProfile(){
             const strip=document.getElementById('heroIdentityStrip');
             if(strip){
               strip.innerHTML=[
-                count>0?`<span class="his-item"><span class="his-val" style="color:var(--mu)">${count}</span>&nbsp;<span class="his-label">FOLLOWERS</span></span>`:'',
+                count>0?`<span class="his-item"><span class="his-val" style="color:rgba(255,255,255,.65)">${count}</span>&nbsp;<span class="his-label">FOLLOWERS</span></span>`:'',
                 streak>=1?`${count>0?'<span class="his-sep">·</span>':''}<span class="his-item his-val" style="color:#FF6B35">🔥 W${streak} STREAK</span>`:'',
               ].filter(Boolean).join('');
               if(strip.innerHTML)strip.style.display='flex';
@@ -1750,11 +1750,11 @@ async function loadProfile(){
 
   }catch(e){
     clearTimeout(_xt);
-    document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>ERROR</h2><p style="color:var(--mu2)">Could not load profile.</p><a href="/leaderboard" class="back-btn">← Back to Leaderboard</a></div>';
+    document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>ERROR</h2><p style="color:var(--mu-canvas,rgba(255,255,255,.45))">Could not load profile.</p><a href="/leaderboard" class="back-btn">← Back to Leaderboard</a></div>';
   }
 }
 
-function showNotFound(){document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>404</h2><p style="color:var(--mu2)">Tipster not found.</p><a href="/leaderboard" class="back-btn">← Back to Leaderboard</a></div>';}
+function showNotFound(){document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>404</h2><p style="color:var(--mu-canvas,rgba(255,255,255,.45))">Tipster not found.</p><a href="/leaderboard" class="back-btn">← Back to Leaderboard</a></div>';}
 function shareProfile(){
   const url=window.location.href;
   navigator.clipboard.writeText(url).then(()=>showToast('LINK COPIED! 📋')).catch(()=>{

@@ -222,7 +222,7 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 .dt-node.dt-current .dt-icon img{width:32px;height:32px;opacity:1}
 .dt-node.dt-locked .dt-icon{opacity:.4}
 .dt-node.dt-locked .dt-icon img{opacity:.25}
-.dt-label{font-family:var(--font-mono);font-size:7px;letter-spacing:1.5px;color:var(--mu);text-transform:uppercase;opacity:.55;white-space:nowrap}
+.dt-label{font-family:var(--font-mono);font-size:7px;letter-spacing:1.5px;color:var(--mu-canvas,rgba(255,255,255,.45));text-transform:uppercase;opacity:.55;white-space:nowrap}
 .dt-node.dt-current .dt-label{opacity:1;font-weight:700}
 .dt-node.dt-past .dt-label{opacity:.7}
 @keyframes nodeGlow{0%,100%{box-shadow:0 0 0 0 var(--div-color,#7B2CFF);opacity:1}50%{box-shadow:0 0 20px 4px var(--div-color,#7B2CFF);opacity:.9}}
@@ -258,10 +258,10 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 .hero-archetype{font-size:10px;color:var(--ac);font-family:'Syne',sans-serif;letter-spacing:0.12em;margin-top:1px}
 /* ── Season Identity Card ── */
 .season-identity-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 24px;text-align:center;margin-bottom:16px}
-.si-eyebrow{font-size:10px;letter-spacing:0.2em;color:var(--mu);font-family:'Syne',sans-serif;margin-bottom:12px;text-transform:uppercase}
+.si-eyebrow{font-size:10px;letter-spacing:0.2em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;margin-bottom:12px;text-transform:uppercase}
 .si-icon{font-size:40px;margin-bottom:8px}
 .si-name{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--ac);letter-spacing:0.05em;margin-bottom:8px}
-.si-traits{font-size:12px;color:var(--mu);font-family:'Syne',sans-serif;line-height:1.8}
+.si-traits{font-size:12px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;line-height:1.8}
 /* ── Season Exclusive Tag ── */
 .season-exclusive-tag{text-align:center;font-size:9px;letter-spacing:0.15em;color:var(--ac);font-family:'DM Mono',monospace;margin-top:16px;padding:8px;border:1px solid rgba(123,44,255,0.2);border-radius:6px;background:rgba(123,44,255,0.05)}
 /* ── Division Track Fill ── */
@@ -282,10 +282,10 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 /* ── DNA Bars ── */
 .dna-bars{margin-top:16px;border-top:1px solid rgba(255,255,255,0.06);padding-top:14px}
 .dna-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.dna-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--mu);text-transform:uppercase;width:84px;flex-shrink:0;text-align:right}
+.dna-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--mu-canvas,rgba(255,255,255,.45));text-transform:uppercase;width:84px;flex-shrink:0;text-align:right}
 .dna-track{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
 .dna-fill{height:100%;border-radius:2px;transition:width 0.9s cubic-bezier(0.4,0,0.2,1);width:0%}
-.dna-pct{font-family:'DM Mono',monospace;font-size:9px;color:var(--mu);width:26px;text-align:right;flex-shrink:0}
+.dna-pct{font-family:'DM Mono',monospace;font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));width:26px;text-align:right;flex-shrink:0}
 
 /* ── Today's Focus ── */
 .todays-focus-card{background:rgba(123,44,255,0.04);border:1px solid rgba(123,44,255,0.15);border-radius:14px;padding:18px 22px;margin-bottom:16px}
@@ -295,8 +295,8 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 .tf-goal-icon{font-size:13px;flex-shrink:0;width:20px;text-align:center}
 .tf-goal-text{font-family:'Syne',sans-serif;font-size:13px;flex:1}
 .tf-goal-done{color:var(--gr)}
-.tf-goal-pending{color:var(--mu2)}
-.tf-progress-text{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);margin-top:10px;letter-spacing:0.05em}
+.tf-goal-pending{color:rgba(255,255,255,.65)}
+.tf-progress-text{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));margin-top:10px;letter-spacing:0.05em}
 
 /* ── Season Roadmap Blocks ── */
 .season-roadmap{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:20px}
@@ -324,7 +324,7 @@ body::after { content:''; position:fixed; inset:0; background-image:radial-gradi
 <script>AppNav.init({active:'progress'});</script>
 
 <div class="main" id="mainContent">
-  <div style="text-align:center;padding:80px;color:var(--mu);font-family:var(--font-mono);font-size:12px">Loading progress...</div>
+  <div style="text-align:center;padding:80px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono);font-size:12px">Loading progress...</div>
 </div>
 
 <script src="/divisions.js"></script>
@@ -430,7 +430,7 @@ async function wakeBackend(){try{await fetch(API+'/health',{signal:AbortSignal.t
 
 async function loadProgress() {
   await wakeBackend();
-  const _ctrl=new AbortController();const _xt=setTimeout(()=>{_ctrl.abort();document.getElementById('mainContent').innerHTML='<div style="text-align:center;padding:80px;color:var(--mu);font-family:var(--font-mono)">Server is waking up — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></div>';},15000);
+  const _ctrl=new AbortController();const _xt=setTimeout(()=>{_ctrl.abort();document.getElementById('mainContent').innerHTML='<div style="text-align:center;padding:80px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono)">Server is waking up — <a href="" onclick="location.reload()" style="color:var(--ac)">Retry</a></div>';},15000);
   try {
     const [picksRes, rankingsRes, seasonsRes, historyRes, profileRes] = await Promise.all([
       fetch(API + '/picks?userId=' + USER_ID, { cache: 'no-store', signal: _ctrl.signal, headers: { Authorization: 'Bearer ' + _t } }),
@@ -670,13 +670,13 @@ function renderAll(picks, rankingMeta, myRank, totalTipsters, activeSeason, past
       const _siName = document.getElementById('siName');
       const _siTraits = document.getElementById('siTraits');
       if (_prAuto) {
-        if (_siName) { _siName.textContent = 'BUILDING'; _siName.style.color = 'var(--mu)'; }
-        if (_siTraits) _siTraits.innerHTML = `<div style="color:var(--mu);font-size:12px;font-family:'Syne',sans-serif">Post ${20-(wins+losses+pushes)} more settled picks to reveal your competitive identity</div>`;
+        if (_siName) { _siName.textContent = 'BUILDING'; _siName.style.color = 'rgba(255,255,255,.45)'; }
+        if (_siTraits) _siTraits.innerHTML = `<div style="color:var(--mu-canvas,rgba(255,255,255,.45));font-size:12px;font-family:'Syne',sans-serif">Post ${20-(wins+losses+pushes)} more settled picks to reveal your competitive identity</div>`;
       } else {
         if (_ad && _siIcon) _siIcon.textContent = _ad.icon;
         if (_ad && _siName) _siName.textContent = _detected.toUpperCase();
         if (_ad && _siTraits) _siTraits.innerHTML = `
-          <div style="color:var(--mu);font-size:12px;font-family:'Syne',sans-serif;margin-bottom:12px">${_ad.traits.join(' · ')}</div>
+          <div style="color:var(--mu-canvas,rgba(255,255,255,.45));font-size:12px;font-family:'Syne',sans-serif;margin-bottom:12px">${_ad.traits.join(' · ')}</div>
           <div style="display:flex;gap:16px;justify-content:center">
             <div>${_ad.plus.map(t=>`<div style="font-size:11px;color:var(--gr);font-family:'Syne',sans-serif">+ ${t}</div>`).join('')}</div>
             <div>${_ad.minus.map(t=>`<div style="font-size:11px;color:var(--rd);font-family:'Syne',sans-serif">- ${t}</div>`).join('')}</div>
@@ -791,11 +791,11 @@ function renderAll(picks, rankingMeta, myRank, totalTipsters, activeSeason, past
           if (!tt) {
             tt = document.createElement('div');
             tt.id = 'divTooltip';
-            tt.style.cssText = "position:fixed;z-index:9999;background:#1a1a1a;border:1px solid var(--ac);border-radius:10px;padding:12px 16px;font-family:'Syne',sans-serif;font-size:12px;color:var(--tx);min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,0.4);pointer-events:none;display:none";
+            tt.style.cssText = "position:fixed;z-index:9999;background:#1a1a1a;border:1px solid var(--ac);border-radius:10px;padding:12px 16px;font-family:'Syne',sans-serif;font-size:12px;color:#EAF6F1;min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,0.4);pointer-events:none;display:none";
             document.body.appendChild(tt);
           }
           const _status = _di === _ci ? `${actualElo.toLocaleString()} / ${_dt.max.toLocaleString()} RP` : _di < _ci ? 'Completed ✓' : 'Locked';
-          tt.innerHTML = `<div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:${_dt.color};margin-bottom:4px">${_dn}</div><div style="color:var(--mu);margin-bottom:8px;font-size:11px">${_status}</div><div style="color:var(--tx);font-size:12px">🎁 ${_TOOLTIP_REWARDS[_dn] || 'Division reward'}</div>`;
+          tt.innerHTML = `<div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:${_dt.color};margin-bottom:4px">${_dn}</div><div style="color:rgba(255,255,255,.65);margin-bottom:8px;font-size:11px">${_status}</div><div style="color:#EAF6F1;font-size:12px">🎁 ${_TOOLTIP_REWARDS[_dn] || 'Division reward'}</div>`;
           tt.style.display = 'block';
           tt.style.left = (e.clientX - 90) + 'px';
           tt.style.top = (e.clientY + 16) + 'px';
@@ -1050,10 +1050,10 @@ function buildHTML(d) {
         <div class="dna-bar-row"><span class="dna-label">Sharpness</span><div class="dna-track"><div class="dna-fill" id="dnaSharp" style="background:linear-gradient(90deg,#b89fff,var(--ac))"></div></div><span class="dna-pct" id="dnaSharpPct">0%</span></div>
       </div>
       <div id="evolutionPath" style="display:none;margin-top:16px;border-top:1px solid rgba(255,255,255,0.06);padding-top:14px">
-        <div style="font-size:10px;letter-spacing:0.15em;color:var(--mu);font-family:'Syne',sans-serif;margin-bottom:8px;text-transform:uppercase">Unlock Next Evolution</div>
+        <div style="font-size:10px;letter-spacing:0.15em;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:'Syne',sans-serif;margin-bottom:8px;text-transform:uppercase">Unlock Next Evolution</div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
           <span style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--ac)" id="nextArchName">THE PREDATOR</span>
-          <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--mu)" id="nextArchPct">73%</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--mu-canvas,rgba(255,255,255,.45))" id="nextArchPct">73%</span>
         </div>
         <div style="height:3px;background:#1a1a1a;border-radius:2px;overflow:hidden">
           <div id="nextArchBar" style="height:100%;background:linear-gradient(90deg,var(--ac),#00E5A0);border-radius:2px;width:0%;transition:width 1s ease"></div>
@@ -1577,7 +1577,7 @@ function buildSeasonSection(activeSeason, pastSeasons, myRank, divisionName, ran
   })();
 
   return `
-    <div class="sec-title">Season Progression</div>
+    <div class="sec-title" style="color:var(--tx-canvas,#EAF6F1)">Season Progression</div>
     <div class="season-hero">
       <div class="season-name">${activeSeason?(activeSeason.name||'CURRENT SEASON'):'SEASON'}</div>
       <div class="season-days">${daysLeft!=null?daysLeft+' days remaining':'Season active'}${myRank?` · #${myRank} this season`:''}</div>

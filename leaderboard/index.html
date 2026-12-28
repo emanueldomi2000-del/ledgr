@@ -26,7 +26,7 @@ body::before{content:'';position:fixed;inset:0;
 
 /* ── PAGE HEADER ── */
 .lb-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
-.lb-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:4px;line-height:.92;color:var(--bg,#EEF7F2)}
+.lb-title{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);letter-spacing:4px;line-height:.92;color:var(--tx-canvas,#EAF6F1)}
 .lb-title span{color:var(--ac)}
 .lb-sub{font-family:var(--font-mono);font-size:10px;color:var(--mu);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
 .lb-live-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:20px;padding:6px 14px;font-family:var(--font-mono);font-size:9px;color:var(--gr);letter-spacing:2px}
@@ -219,9 +219,9 @@ body::before{content:'';position:fixed;inset:0;
 .follow-btn:hover,.follow-btn.following{background:var(--ac);color:#07060d;border-color:var(--ac)}
 
 /* Empty states */
-.empty-lb{text-align:center;padding:64px 20px;color:var(--mu)}
+.empty-lb{text-align:center;padding:64px 20px;color:var(--mu-canvas,rgba(255,255,255,.45))}
 .empty-lb .icon{font-size:40px;margin-bottom:14px;display:block;opacity:.5}
-.empty-lb h3{font-family:var(--font-display);font-size:26px;letter-spacing:2px;color:var(--mu2);margin-bottom:8px}
+.empty-lb h3{font-family:var(--font-display);font-size:26px;letter-spacing:2px;color:var(--tx-canvas,#EAF6F1);margin-bottom:8px}
 .empty-lb p{font-size:11px;font-family:var(--font-mono);line-height:1.7;max-width:340px;margin:0 auto}
 
 /* Skeleton */
@@ -308,7 +308,7 @@ body::before{content:'';position:fixed;inset:0;
 .lb-eyebrow{font-size:11px;letter-spacing:0.25em;color:var(--ac);font-family:'DM Mono',monospace;margin-bottom:8px;display:block}
 
 /* ══ HEADER UPGRADE — Sprint 12 ══ */
-.lb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px)!important;color:var(--bg,#EEF7F2);letter-spacing:0.03em!important;line-height:1!important;margin-bottom:8px}
+.lb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px)!important;color:var(--tx-canvas,#EAF6F1);letter-spacing:0.03em!important;line-height:1!important;margin-bottom:8px}
 @keyframes slideFromLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes riseUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideFromRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
