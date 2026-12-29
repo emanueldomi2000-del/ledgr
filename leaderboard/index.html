@@ -43,7 +43,7 @@ body::before{content:'';position:fixed;inset:0;
 .lb-stat-box:hover{background:var(--s2)}
 .lsb-label{font-family:var(--font-mono);font-size:8px;color:var(--mu);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:6px}
 .lsb-live-dot{width:4px;height:4px;background:var(--gr);border-radius:50%;animation:live-pulse 1.5s ease-in-out infinite}
-.lsb-val{font-family:'DM Mono',monospace;font-size:32px;letter-spacing:-0.5px;line-height:1;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+.lsb-val{font-family:'Inter',sans-serif;font-size:32px;letter-spacing:-0.5px;line-height:1;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
 .lsb-sub{font-family:var(--font-mono);font-size:9px;color:var(--mu);margin-top:3px}
 
 /* ── GAMING CONTROL BAR ── */
@@ -72,7 +72,9 @@ body::before{content:'';position:fixed;inset:0;
 .sport-filters{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
 .filter-btn{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;
   color:var(--mu2);padding:7px 14px;font-size:11px;cursor:pointer;transition:all .2s;
-  font-family:var(--font-mono);letter-spacing:.5px;white-space:nowrap}
+  font-family:var(--font-mono);letter-spacing:.5px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px}
+.sport-ic{flex-shrink:0;vertical-align:middle}
 .filter-btn:hover{color:var(--tx);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.06)}
 .filter-btn.active{background:rgba(184,159,255,.14);border-color:var(--ac);color:var(--ac);box-shadow:0 0 12px rgba(184,159,255,.15)}
 
@@ -305,7 +307,7 @@ body::before{content:'';position:fixed;inset:0;
 @keyframes spotBreath{0%,100%{opacity:.3}50%{opacity:.6}}
 .bg-spot-l{position:fixed;top:-120px;left:-60px;width:800px;height:600px;background:radial-gradient(ellipse at top left,rgba(251,191,36,.055),transparent 60%);pointer-events:none;z-index:0;animation:spotBreath 10s ease-in-out infinite}
 .bg-spot-r{position:fixed;top:-120px;right:-60px;width:800px;height:600px;background:radial-gradient(ellipse at top right,rgba(251,191,36,.04),transparent 60%);pointer-events:none;z-index:0;animation:spotBreath 10s ease-in-out infinite 5s}
-.lb-eyebrow{font-size:11px;letter-spacing:0.25em;color:var(--ac);font-family:'DM Mono',monospace;margin-bottom:8px;display:block}
+.lb-eyebrow{font-size:11px;letter-spacing:0.25em;color:var(--ac);font-family:'Inter',sans-serif;margin-bottom:8px;display:block}
 
 /* ══ HEADER UPGRADE — Sprint 12 ══ */
 .lb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px)!important;color:var(--tx-canvas,#EAF6F1);letter-spacing:0.03em!important;line-height:1!important;margin-bottom:8px}
@@ -323,7 +325,7 @@ body::before{content:'';position:fixed;inset:0;
 @keyframes goldRise{0%{transform:translateY(0);opacity:0.4}50%{opacity:0.2}100%{transform:translateY(-120px);opacity:0}}
 /* Today's movers */
 .todays-movers{margin:0 0 24px}
-.tm-title{font-size:10px;letter-spacing:.2em;color:var(--mu);font-family:'DM Mono',monospace;margin-bottom:12px;text-transform:uppercase}
+.tm-title{font-size:10px;letter-spacing:.2em;color:var(--mu);font-family:'Inter',sans-serif;margin-bottom:12px;text-transform:uppercase}
 .tm-cards{display:flex;gap:12px;flex-wrap:wrap}
 .tm-card{flex:1;min-width:160px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px}
 .tm-icon{font-size:20px;flex-shrink:0}
@@ -334,16 +336,16 @@ body::before{content:'';position:fixed;inset:0;
 .lb-hero{margin-bottom:24px}
 .lb-subtitle{font-size:13px;color:rgba(255,255,255,.45);font-family:'Syne',sans-serif;letter-spacing:0.05em}
 /* Champion card */
-.champion-label{font-size:9px;letter-spacing:0.25em;color:#FFD700;font-family:'DM Mono',monospace;margin-bottom:8px;text-align:center}
+.champion-label{font-size:9px;letter-spacing:0.25em;color:#FFD700;font-family:'Inter',sans-serif;margin-bottom:8px;text-align:center}
 .pod-crown{font-size:28px;text-align:center;margin-bottom:8px;display:inline-block;animation:crownFloat 3s ease-in-out infinite;transform-origin:center bottom}
 @keyframes crownFloat{0%,100%{transform:translateY(0) rotate(-3deg);filter:drop-shadow(0 0 4px rgba(255,215,0,0.3))}50%{transform:translateY(-8px) rotate(3deg);filter:drop-shadow(0 0 12px rgba(255,215,0,0.6))}}
 @keyframes goldFloat{0%,100%{transform:translateY(0);opacity:0.5}50%{transform:translateY(-30px);opacity:0}}
 .champ-archetype{font-size:11px;color:var(--ac);font-family:'Syne',sans-serif;margin:4px 0;letter-spacing:0.1em}
-.champ-stats{display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--mu);font-family:'DM Mono',monospace;margin:6px 0}
-.champ-streak{font-size:12px;color:#FF6B35;font-family:'DM Mono',monospace}
+.champ-stats{display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--mu);font-family:'Inter',sans-serif;margin:6px 0}
+.champ-streak{font-size:12px;color:#FF6B35;font-family:'Inter',sans-serif}
 /* Scrolling ticker */
 .lb-ticker-wrap{height:36px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:8px;overflow:hidden;width:100%;display:flex;align-items:center;margin:16px 0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%)}
-.lb-ticker-inner{display:flex;gap:0;white-space:nowrap;width:max-content;animation:lbScroll linear infinite;font-family:'DM Mono',monospace;font-size:12px;color:var(--mu)}
+.lb-ticker-inner{display:flex;gap:0;white-space:nowrap;width:max-content;animation:lbScroll linear infinite;font-family:'Inter',sans-serif;font-size:12px;color:var(--mu)}
 @keyframes lbScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .lb-tick-item{flex-shrink:0}
 .lb-tick-item span{color:var(--tx)}
@@ -358,23 +360,23 @@ body::before{content:'';position:fixed;inset:0;
 /* Champion skill bars */
 .skill-bars{margin:10px 0 6px;padding:0 4px}
 .skill-bar-row{display:flex;align-items:center;gap:8px;margin:5px 0}
-.skill-bar-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--mu);width:70px;text-align:right;flex-shrink:0;letter-spacing:0.06em;text-transform:uppercase}
+.skill-bar-label{font-family:'Inter',sans-serif;font-size:8px;color:var(--mu);width:70px;text-align:right;flex-shrink:0;letter-spacing:0.06em;text-transform:uppercase}
 .skill-bar-track{flex:1;height:2px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
 .skill-bar-fill{height:100%;border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.4,0,.2,1)}
-.skill-bar-val{font-family:'DM Mono',monospace;font-size:8px;color:var(--mu);width:22px;text-align:left;flex-shrink:0}
+.skill-bar-val{font-family:'Inter',sans-serif;font-size:8px;color:var(--mu);width:22px;text-align:left;flex-shrink:0}
 /* Champion status chips */
 .champ-status{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:6px 0 4px}
-.champ-status-chip{font-family:'DM Mono',monospace;font-size:9px;color:var(--mu);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:3px 8px;white-space:nowrap}
+.champ-status-chip{font-family:'Inter',sans-serif;font-size:9px;color:var(--mu);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:3px 8px;white-space:nowrap}
 /* Light sweep across champion card */
 @keyframes p1Sweep{0%,100%{left:-50%;opacity:0}5%{opacity:1}65%{opacity:0.5}85%{left:150%;opacity:0}}
 .p1-sweep{position:absolute;top:0;width:25%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.05),transparent);pointer-events:none;z-index:1;left:-50%;animation:p1Sweep 14s ease-in-out 4s infinite}
 /* Hero live chip */
-.hero-live{display:inline-flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:9px;color:var(--gr);background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.18);border-radius:10px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.hero-live{display:inline-flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;font-size:9px;color:var(--gr);background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.18);border-radius:10px;padding:2px 7px;margin-left:6px;vertical-align:middle}
 .hero-live-dot{width:5px;height:5px;background:var(--gr);border-radius:50%;animation:live-pulse 1.5s ease-in-out infinite;flex-shrink:0}
 /* Ambient particles */
 @keyframes ambFloat{0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:1}85%{opacity:0.3}100%{transform:translateY(-280px) translateX(25px);opacity:0}}
 /* Side card labels */
-.side-card-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;padding:3px 10px;border-radius:10px;display:inline-block}
+.side-card-label{font-family:'Inter',sans-serif;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;padding:3px 10px;border-radius:10px;display:inline-block}
 .side-card-label.silver{color:#C0C0C0;background:rgba(192,192,192,0.05);border:1px solid rgba(192,192,192,0.1)}
 .side-card-label.bronze{color:#CD7F32;background:rgba(205,127,50,0.05);border:1px solid rgba(205,127,50,0.1)}
 /* Avatar animated ring */
@@ -386,10 +388,10 @@ body::before{content:'';position:fixed;inset:0;
 .tm-icon{font-size:18px}
 .tm-value{font-size:14px}
 /* Side card gap/info badge */
-.side-gap-chip{font-family:'DM Mono',monospace;font-size:9px;color:var(--mu);margin-top:6px;padding:2px 8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;display:inline-block}
+.side-gap-chip{font-family:'Inter',sans-serif;font-size:9px;color:var(--mu);margin-top:6px;padding:2px 8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;display:inline-block}
 /* Reliability hero stat */
 .rel-hero{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;letter-spacing:1px}
-.rel-hero-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--mu);letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
+.rel-hero-label{font-family:'Inter',sans-serif;font-size:8px;color:var(--mu);letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
 /* Hero eyebrow inline dot */
 .lb-eyebrow-live{display:inline-flex;align-items:center;gap:6px;color:var(--gr)}
 .lb-eyebrow-sep{color:rgba(255,255,255,.4);margin:0 6px;opacity:0.4}
@@ -401,7 +403,7 @@ body::before{content:'';position:fixed;inset:0;
 .hero-streak{position:absolute;top:0;left:0;width:60px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.06),transparent);pointer-events:none;z-index:1;animation:heroLightStreak 22s ease-in-out 3s infinite}
 .lb-hero>*{position:relative;z-index:2}
 .lb-row-you{border-left:3px solid var(--gold)!important;background:rgba(251,191,36,.04)!important}
-.lb-you-chip{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--gold);background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);border-radius:20px;padding:2px 8px;margin-left:5px;vertical-align:middle;display:inline-block}
+.lb-you-chip{font-family:'Inter',sans-serif;font-size:8px;letter-spacing:2px;color:var(--gold);background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);border-radius:20px;padding:2px 8px;margin-left:5px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -494,11 +496,11 @@ body::before{content:'';position:fixed;inset:0;
   <!-- Sport filters -->
   <div class="sport-filters">
     <button class="filter-btn active" onclick="filterBy('all',this)">ALL SPORTS</button>
-    <button class="filter-btn" onclick="filterBy('Soccer',this)">⚽ SOCCER</button>
-    <button class="filter-btn" onclick="filterBy('Basketball',this)">🏀 BASKETBALL</button>
-    <button class="filter-btn" onclick="filterBy('Tennis',this)">🎾 TENNIS</button>
-    <button class="filter-btn" onclick="filterBy('Football',this)">🏈 FOOTBALL</button>
-    <button class="filter-btn" onclick="filterBy('MMA/Boxing',this)">🥊 MMA</button>
+    <button class="filter-btn" onclick="filterBy('Soccer',this)"><svg class="sport-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5z"/><path d="M12 3v4M4 10l3.3 1.3M20 10l-3.3 1.3M7 20l1.2-4.5M17 20l-1.2-4.5"/></svg> SOCCER</button>
+    <button class="filter-btn" onclick="filterBy('Basketball',this)"><svg class="sport-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.5 2.8 15.5 0 18M12 3c-2.8 2.5-2.8 15.5 0 18"/></svg> BASKETBALL</button>
+    <button class="filter-btn" onclick="filterBy('Tennis',this)"><svg class="sport-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M4.8 6c2.8 2 2.8 10 0 12M19.2 6c-2.8 2-2.8 10 0 12"/></svg> TENNIS</button>
+    <button class="filter-btn" onclick="filterBy('Football',this)"><svg class="sport-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="5.2"/><path d="M5.2 12h13.6"/><path d="M9.5 9.8v1M9.5 13.2v1M14.5 9.8v1M14.5 13.2v1"/></svg> FOOTBALL</button>
+    <button class="filter-btn" onclick="filterBy('MMA/Boxing',this)"><svg class="sport-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5V7.5a2 2 0 0 1 4 0M12 11.5V6.5a2 2 0 0 1 4 0v1M16 11.5V9a2 2 0 0 1 4 0v5.5a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6v-1.5a2 2 0 0 1 4 0v1"/></svg> MMA</button>
   </div>
 
   <!-- Table -->
@@ -775,7 +777,7 @@ function buildLbTicker(tipsters, picks) {
     {text:`📈 ACTIVE: ${tipsters.length||0} verified tipsters`,highlight:false},
     {text:`🔒 Zero fake records. Ever.`,highlight:false}
   ].filter(Boolean);
-  const full = [...tickerMsgs,...tickerMsgs].map(m=>`<span style="padding:0 28px;font-family:'DM Mono',monospace;font-size:12px;color:${m.highlight?'#FFD700':'var(--mu)'};${m.highlight?'font-weight:600;':''}flex-shrink:0;">${m.text}</span>`).join('');
+  const full = [...tickerMsgs,...tickerMsgs].map(m=>`<span style="padding:0 28px;font-family:'Inter',sans-serif;font-size:12px;color:${m.highlight?'#FFD700':'var(--mu)'};${m.highlight?'font-weight:600;':''}flex-shrink:0;">${m.text}</span>`).join('');
   const el = document.getElementById('lbTicker');
   if (el) {
     el.innerHTML = full;
@@ -955,9 +957,9 @@ async function loadLeaderboard() {
       const _champRoiVal = _champObj?.roi != null ? _champObj.roi : 0;
       const _champSettled=(allTipsters[0].wins||0)+(allTipsters[0].losses||0)+(allTipsters[0].pushes||0);
       if(_champSettled<20){
-        _lbSubtitle.innerHTML=`Season 3 · <span style="color:var(--ac)">@${_champUser}</span> · records still forming <span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:rgba(255,255,255,.45);font-size:11px;font-family:'DM Mono',monospace;">${allTipsters.length} competing</span>`;
+        _lbSubtitle.innerHTML=`Season 3 · <span style="color:var(--ac)">@${_champUser}</span> · records still forming <span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:rgba(255,255,255,.45);font-size:11px;font-family:'Inter',sans-serif;">${allTipsters.length} competing</span>`;
       } else {
-        _lbSubtitle.innerHTML=`Current throne: <span style="color:var(--ac);font-weight:600;">@${_champUser}</span> &nbsp;·&nbsp; <span style="color:#FFD700;">+${_champRoiVal.toFixed(1)}% ROI leader</span><span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:rgba(255,255,255,.45);font-size:11px;font-family:'DM Mono',monospace;">${allTipsters.length} competing</span>`;
+        _lbSubtitle.innerHTML=`Current throne: <span style="color:var(--ac);font-weight:600;">@${_champUser}</span> &nbsp;·&nbsp; <span style="color:#FFD700;">+${_champRoiVal.toFixed(1)}% ROI leader</span><span class="hero-live"><span class="hero-live-dot"></span>LIVE</span> <span style="color:rgba(255,255,255,.45);font-size:11px;font-family:'Inter',sans-serif;">${allTipsters.length} competing</span>`;
       }
     }
     const _lbEyebrow = document.querySelector('.lb-eyebrow');
@@ -1218,19 +1220,19 @@ function renderLeaderboard() {
             <div style="display:flex;justify-content:center;gap:0;margin:8px 0 4px;align-items:flex-end">
               <div style="text-align:center;padding:0 14px;border-right:1px solid rgba(255,255,255,0.07)">
                 <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:${_lbSettled<20?'var(--mu)':'#7B2CFF'};line-height:1;" ${_lbSettled>=20?`data-countup-rel="${rel}"`:''}>${_lbSettled<20?'—':rel}</div>
-                <div style="font-size:8px;color:var(--mu);font-family:'DM Mono',monospace;letter-spacing:0.15em;margin-top:2px;">RELIABILITY</div>
+                <div style="font-size:8px;color:var(--mu);font-family:'Inter',sans-serif;letter-spacing:0.15em;margin-top:2px;">RELIABILITY</div>
               </div>
               <div style="text-align:center;padding:0 14px">
                 ${_lbSettled<20
-                  ? `<div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mu);line-height:1;">Building</div><div style="font-size:9px;color:var(--mu);font-family:'DM Mono',monospace;margin-top:2px;">· ${_lbSettled}/20 picks</div>`
+                  ? `<div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mu);line-height:1;">Building</div><div style="font-size:9px;color:var(--mu);font-family:'Inter',sans-serif;margin-top:2px;">· ${_lbSettled}/20 picks</div>`
                   : `<div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:#00E5A0;line-height:1;" data-countup="${roi.toFixed(1)}" data-countup-prefix="${roi>=0?'+':''}" data-countup-suffix="%">${roi>=0?'+':''}${roi.toFixed(1)}%</div>`}
-                <div style="font-size:8px;color:var(--mu);font-family:'DM Mono',monospace;letter-spacing:0.15em;margin-top:2px;">ROI</div>
+                <div style="font-size:8px;color:var(--mu);font-family:'Inter',sans-serif;letter-spacing:0.15em;margin-top:2px;">ROI</div>
               </div>
             </div>
             <div style="display:flex;justify-content:center;gap:16px;margin:6px 0 10px;">
-              <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tx);line-height:1;">${wr.toFixed(0)}%</div><div style="font-size:8px;color:var(--mu);letter-spacing:0.15em;font-family:'DM Mono',monospace;">WIN RATE</div></div>
-              <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:${_lbSettled<20?'var(--mu)':(t.sharpScore||0)>70?'#00E5A0':(t.sharpScore||0)>40?'#FFD700':'#FF3355'};line-height:1;">${_lbSettled<20?'—':Math.round(t.sharpScore||0)}</div><div style="font-size:8px;color:var(--mu);letter-spacing:0.15em;font-family:'DM Mono',monospace;">SHARP</div></div>
-              <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tx);line-height:1;">${t.picks||0}</div><div style="font-size:8px;color:var(--mu);letter-spacing:0.15em;font-family:'DM Mono',monospace;">PICKS</div></div>
+              <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tx);line-height:1;">${wr.toFixed(0)}%</div><div style="font-size:8px;color:var(--mu);letter-spacing:0.15em;font-family:'Inter',sans-serif;">WIN RATE</div></div>
+              <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:${_lbSettled<20?'var(--mu)':(t.sharpScore||0)>70?'#00E5A0':(t.sharpScore||0)>40?'#FFD700':'#FF3355'};line-height:1;">${_lbSettled<20?'—':Math.round(t.sharpScore||0)}</div><div style="font-size:8px;color:var(--mu);letter-spacing:0.15em;font-family:'Inter',sans-serif;">SHARP</div></div>
+              <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tx);line-height:1;">${t.picks||0}</div><div style="font-size:8px;color:var(--mu);letter-spacing:0.15em;font-family:'Inter',sans-serif;">PICKS</div></div>
             </div>
             <div class="skill-bars">
               ${(()=>{const ss=_lbSettled>=20?Math.min(100,t.sharpScore||0):0;const ssColor=_lbSettled>=20?'#00E5A0':'var(--mu)';const ssLbl=_lbSettled>=20?Math.round(ss):'—';const rel=Math.min(100,t.reliabilityScore!=null?t.reliabilityScore:getReliability(t).score);const clv=Math.min(100,Math.max(0,((t.clvAvg||0)+5)*10));const vol=Math.min(100,((t.picks||0)/150)*100);return [{label:'RELIABILITY',val:rel,color:'#7B2CFF',lbl:Math.round(rel)},{label:'SHARPNESS',val:ss,color:ssColor,lbl:ssLbl},{label:'CLV',val:clv,color:'#FFD700',lbl:Math.round(clv)},{label:'VOLUME',val:vol,color:'#FF6B35',lbl:Math.round(vol)}].map(b=>`<div class="skill-bar-row"><div class="skill-bar-label">${b.label}</div><div class="skill-bar-track"><div class="skill-bar-fill" data-bar="${b.val}" style="background:${b.color}"></div></div><div class="skill-bar-val">${b.lbl}</div></div>`).join('');})()}
@@ -1253,10 +1255,10 @@ function renderLeaderboard() {
           ${archHtml}
           ${i===1?`<div class="side-gap-chip">GAP: -${Math.abs((top3[0].roi||0)-(t.roi||0)).toFixed(0)}% ROI</div>`:`<div class="side-gap-chip">${t.picks} pick${(t.picks||0)===1?'':'s'} posted</div>`}
           ${t.streak>=3?`<div class="podium-streak">🔥 ${t.streak}-win streak</div>`:''}
-          <div style="font-size:10px;color:${i===1?'#C0C0C0':'#CD7F32'};font-family:'DM Mono',monospace;margin-top:8px;text-align:center;">
+          <div style="font-size:10px;color:${i===1?'#C0C0C0':'#CD7F32'};font-family:'Inter',sans-serif;margin-top:8px;text-align:center;">
             ${i===1?(t.streak>0?`🔥 ${t.streak}W streak`:t.pnl>0?`💰 +${t.pnl.toFixed(0)}u total`:(roi>0&&_lbSettled>=20)?`📈 +${roi.toFixed(1)}% ROI`:'⚔️ Chasing the throne'):(t.streak>0?`🔥 ${t.streak}W streak`:(roi>0&&_lbSettled>=20)?`📈 +${roi.toFixed(1)}% ROI`:t.picks>0?`📊 ${t.picks} picks posted`:'⚔️ Fighting for podium')}
           </div>
-          <div style="margin-top:8px;padding:4px 10px;background:rgba(255,255,255,0.04);border-radius:20px;font-size:10px;font-family:'DM Mono',monospace;color:${i===1?'#C0C0C0':'#CD7F32'};text-align:center;letter-spacing:0.05em;display:inline-block;">
+          <div style="margin-top:8px;padding:4px 10px;background:rgba(255,255,255,0.04);border-radius:20px;font-size:10px;font-family:'Inter',sans-serif;color:${i===1?'#C0C0C0':'#CD7F32'};text-align:center;letter-spacing:0.05em;display:inline-block;">
             ${i===1?(t.streak>0?`🔥 ${t.streak}W HOT`:'⚔️ CHASING'):(t.streak>0?`🔥 ${t.streak}W`:(roi>0&&_lbSettled>=20)?'📈 CLIMBING':'⚔️ FIGHTING')}
           </div>
         `}
@@ -1451,7 +1453,7 @@ function renderLeaderboard() {
 
     return `<div class="lb-row${t.username === _myUsername ? ' lb-row-you' : ''}" style="--ri:${idx};${repBorder}" data-sh-user="${escapeHtml(t.username)}" onclick="window.location.href='/tipster?u=${encodeURIComponent(t.username)}'">
       <div class="rank-cell">
-        <div class="rank-num ${rankCls}">${globalRank}${roi > 20 ? `<span style="font-size:9px;color:#00E5A0;font-family:'DM Mono',monospace;margin-left:2px">▲</span>` : roi < 0 ? `<span style="font-size:9px;color:#FF3355;font-family:'DM Mono',monospace;margin-left:2px">▼</span>` : ''}</div>
+        <div class="rank-num ${rankCls}">${globalRank}${roi > 20 ? `<span style="font-size:9px;color:#00E5A0;font-family:'Inter',sans-serif;margin-left:2px">▲</span>` : roi < 0 ? `<span style="font-size:9px;color:#FF3355;font-family:'Inter',sans-serif;margin-left:2px">▼</span>` : ''}</div>
         ${move}
       </div>
       <div class="tipster-col">

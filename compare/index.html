@@ -300,10 +300,10 @@ function renderGrid(side, query = '') {
     const isSel = sel === t.username;
     const isOther = other === t.username;
     const cls = isSel ? `selected-${side.toLowerCase()}` : '';
-    return `<div class="tc ${cls}${isOther?' style_grayed':''}" onclick="selectTipster('${side}','${t.username}')" title="@${t.username} · ${t.roi >= 0 ? '+' : ''}${t.roi.toFixed(1)}% ROI">
+    return `<div class="tc ${cls}${isOther?' style_grayed':''}" onclick="selectTipster('${side}','${t.username}')" title="@${t.username} · ${t.settled<20?`Building ROI (${t.settled}/20)`:`${t.roi >= 0 ? '+' : ''}${t.roi.toFixed(1)}% ROI`}">
       <div class="tc-av" style="background:${t.color}">${t.username.slice(0,2).toUpperCase()}</div>
       <div class="tc-name">@${t.username}</div>
-      <div class="tc-roi" style="color:${t.settled<20?'var(--mu)':t.roi>=0?'var(--gr)':'var(--rd)'}">${t.roi>=0?'+':''}${t.roi.toFixed(1)}%${t.settled<20?` <span style="font-size:8px;font-family:var(--font-mono)">· ${t.settled}/20</span>`:''}</div>
+      <div class="tc-roi" style="color:${t.settled<20?'var(--mu)':t.roi>=0?'var(--gr)':'var(--rd)'};${t.settled<20?'font-size:0.6em':''}">${t.settled<20?`Building <span style="font-size:0.7em;font-family:var(--font-mono)">· ${t.settled}/20</span>`:`${t.roi>=0?'+':''}${t.roi.toFixed(1)}%`}</div>
       <div class="tc-sub">${t.picks} picks · <span style="${t.settled<20?'color:var(--mu)':''}">${t.wr.toFixed(0)}%</span> WR</div>
     </div>`;
   }).join('');
@@ -325,7 +325,7 @@ function selectTipster(side, username) {
   slot.innerHTML = `
     <div class="slot-av" style="background:${t.color}">${t.username.slice(0,2).toUpperCase()}</div>
     <div class="slot-name ${nameCls}">@${t.username}</div>
-    <div class="slot-stats">${t.picks} picks · ${t.roi>=0?'+':''}${t.roi.toFixed(1)}% ROI · ${t.wr.toFixed(0)}% WR</div>
+    <div class="slot-stats">${t.picks} picks · ${t.settled<20?`Building ROI (${t.settled}/20)`:`${t.roi>=0?'+':''}${t.roi.toFixed(1)}% ROI`} · ${t.wr.toFixed(0)}% WR</div>
     <div class="slot-change" onclick="clearSlot('${side}')">Change tipster</div>`;
 
   renderGrid('A'); renderGrid('B');
@@ -407,14 +407,14 @@ function shareComparison(userA, userB, sA, sB, winner) {
   ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(60, 120, 1080, 1);
   // A side
   ctx.fillStyle = '#b89fff'; ctx.font = 'bold 48px sans-serif'; ctx.fillText('@' + userA, 60, 200);
-  ctx.fillStyle = sA.roi >= 0 ? '#34d399' : '#f87171'; ctx.font = 'bold 80px sans-serif'; ctx.fillText((sA.roi >= 0 ? '+' : '') + sA.roi.toFixed(1) + '%', 60, 310);
+  ctx.fillStyle = sA.settled < 20 ? '#6a6690' : (sA.roi >= 0 ? '#34d399' : '#f87171'); ctx.font = 'bold ' + (sA.settled < 20 ? 44 : 80) + 'px sans-serif'; ctx.fillText(sA.settled < 20 ? ('Building · ' + sA.settled + '/20') : ((sA.roi >= 0 ? '+' : '') + sA.roi.toFixed(1) + '%'), 60, 310);
   ctx.fillStyle = '#6a6690'; ctx.font = '20px sans-serif'; ctx.fillText(sA.picks + ' picks  ·  ' + sA.wr.toFixed(0) + '% WR  ·  W' + sA.streak + ' streak', 60, 360);
   // VS
   ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 56px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('VS', 600, 290);
   ctx.textAlign = 'left';
   // B side
   ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('@' + userB, 1140, 200);
-  ctx.fillStyle = sB.roi >= 0 ? '#34d399' : '#f87171'; ctx.font = 'bold 80px sans-serif'; ctx.fillText((sB.roi >= 0 ? '+' : '') + sB.roi.toFixed(1) + '%', 1140, 310);
+  ctx.fillStyle = sB.settled < 20 ? '#6a6690' : (sB.roi >= 0 ? '#34d399' : '#f87171'); ctx.font = 'bold ' + (sB.settled < 20 ? 44 : 80) + 'px sans-serif'; ctx.fillText(sB.settled < 20 ? ('Building · ' + sB.settled + '/20') : ((sB.roi >= 0 ? '+' : '') + sB.roi.toFixed(1) + '%'), 1140, 310);
   ctx.fillStyle = '#6a6690'; ctx.font = '20px sans-serif'; ctx.fillText(sB.picks + ' picks  ·  ' + sB.wr.toFixed(0) + '% WR  ·  W' + sB.streak + ' streak', 1140, 360);
   ctx.textAlign = 'left';
   // Winner
@@ -533,7 +533,7 @@ async function runComparison() {
            <div class="verdict-name ${verdictNameClass[winnerSide]}">@${winner}</div>
            <div class="verdict-margin">Beats @${winner === selectedA ? selectedB : selectedA} in ${Math.max(aWins, bWins)} of ${scoredCount} skill categories</div>
            <div class="verdict-stats">
-             <div class="vd-st"><div class="vd-val" style="color:${winnerStats.settled<20?'var(--mu)':winnerStats.roi>=0?'var(--gr)':'var(--rd)'}">${winnerStats.roi>=0?'+':''}${winnerStats.roi.toFixed(1)}%${winnerStats.settled<20?` <span style="font-size:8px">· ${winnerStats.settled}/20</span>`:''}</div><div class="vd-lbl">ROI</div></div>
+             <div class="vd-st"><div class="vd-val" style="color:${winnerStats.settled<20?'var(--mu)':winnerStats.roi>=0?'var(--gr)':'var(--rd)'};${winnerStats.settled<20?'font-size:0.5em':''}">${winnerStats.settled<20?`Building <span style="font-size:0.7em">· ${winnerStats.settled}/20</span>`:`${winnerStats.roi>=0?'+':''}${winnerStats.roi.toFixed(1)}%`}</div><div class="vd-lbl">ROI</div></div>
              <div class="vd-st"><div class="vd-val" style="${winnerStats.settled<20?'color:var(--mu)':''}">${winnerStats.wr.toFixed(0)}%</div><div class="vd-lbl">Win Rate</div></div>
              <div class="vd-st"><div class="vd-val" style="color:${winnerStats.pnl>=0?'var(--gr)':'var(--rd)'}">${winnerStats.pnl>=0?'+':'-'}${Math.abs(winnerStats.pnl).toFixed(1)}u</div><div class="vd-lbl">P&L</div></div>
              <div class="vd-st"><div class="vd-val">${winnerStats.picks}</div><div class="vd-lbl">Picks</div></div>
@@ -614,7 +614,7 @@ async function runComparison() {
         ${otherTipsters.map(t => `<div class="sim-card" onclick="window.location.href='/tipster?u=${t.username}'">
           <div class="sim-av" style="background:${t.color}">${t.username.slice(0,2).toUpperCase()}</div>
           <div class="sim-name">@${t.username}</div>
-          <div class="sim-roi" style="color:${t.roi>=0?'var(--gr)':'var(--rd)'}">${t.roi>=0?'+':''}${t.roi.toFixed(1)}%</div>
+          <div class="sim-roi" style="color:${t.settled<20?'var(--mu)':t.roi>=0?'var(--gr)':'var(--rd)'};${t.settled<20?'font-size:0.6em':''}">${t.settled<20?`Building <span style="font-size:0.7em">· ${t.settled}/20</span>`:`${t.roi>=0?'+':''}${t.roi.toFixed(1)}%`}</div>
           <div style="font-family:var(--font-mono);font-size:8px;color:var(--mu);margin-top:3px">${t.picks} picks</div>
         </div>`).join('')}
       </div>

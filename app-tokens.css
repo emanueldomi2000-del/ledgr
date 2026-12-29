@@ -105,10 +105,13 @@
   --sp-lg: 24px;
   --sp-xl: 48px;
 
-  /* ── TYPOGRAPHY ── */
+  /* ── TYPOGRAPHY ──
+     Titles stay Bebas Neue. Everything else — body copy, labels, metadata,
+     stat values — reads in Inter. --font-mono keeps its name (623 call sites
+     reference it) but no longer points at an actual monospace face. */
   --font-display: 'Bebas Neue', sans-serif;   /* page titles, large numbers, logo */
   --font-body:    'Inter',      sans-serif;   /* body copy, nav links, buttons */
-  --font-mono:    'DM Mono',    monospace;    /* labels, metadata, data values */
+  --font-mono:    'Inter',      sans-serif;   /* labels, metadata, data values — was DM Mono */
 
   /* ── NAV DIMENSIONS ── */
   --nav-h:           60px;

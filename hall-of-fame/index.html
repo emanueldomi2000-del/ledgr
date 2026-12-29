@@ -195,12 +195,10 @@ body::before{content:'';position:fixed;inset:0;
 /* ── LEGENDARY TIPSTERS (rainbow border) ── */
 .legend-section{margin-bottom:8px}
 .legend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.legend-ring{border-radius:22px;padding:2px;
-  background:conic-gradient(from 0deg,#f43f5e,var(--orange),var(--gold),var(--gr),var(--cyan),#818cf8,#c026d3,#f43f5e);
-  animation:ring-spin 5s linear infinite}
-@keyframes ring-spin{to{transform:rotate(360deg)}}
+.legend-ring{border-radius:22px;padding:2px;overflow:hidden;
+  background:conic-gradient(from 0deg,#f43f5e,var(--orange),var(--gold),var(--gr),var(--cyan),#818cf8,#c026d3,#f43f5e)}
 .legend-card{border-radius:20px;background:rgba(6,16,20,0.92);padding:28px 22px;text-align:center;
-  cursor:pointer;animation:ring-spin 5s linear infinite reverse;
+  cursor:pointer;
   transition:background .3s}
 .legend-card:hover{background:rgba(6,16,20,0.8)}
 .legend-rank{font-family:var(--font-display);font-size:52px;line-height:1;
