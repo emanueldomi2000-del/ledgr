@@ -199,10 +199,10 @@ body::before{content:'';position:fixed;inset:0;
   background:conic-gradient(from 0deg,#f43f5e,var(--orange),var(--gold),var(--gr),var(--cyan),#818cf8,#c026d3,#f43f5e);
   animation:ring-spin 5s linear infinite}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
-.legend-card{border-radius:20px;background:var(--s1);padding:28px 22px;text-align:center;
+.legend-card{border-radius:20px;background:rgba(6,16,20,0.92);padding:28px 22px;text-align:center;
   cursor:pointer;animation:ring-spin 5s linear infinite reverse;
   transition:background .3s}
-.legend-card:hover{background:var(--s2)}
+.legend-card:hover{background:rgba(6,16,20,0.8)}
 .legend-rank{font-family:var(--font-display);font-size:52px;line-height:1;
   color:rgba(251,191,36,.1);margin-bottom:-10px}
 .legend-av{width:64px;height:64px;border-radius:var(--r-lg,14px);margin:0 auto 14px;
@@ -466,7 +466,7 @@ function renderLegends(tipsters) {
           ${arch
             ? `<div style="font-family:var(--font-mono);font-size:9px;color:rgba(240,237,255,.4);margin-bottom:12px">${arch.icon} ${arch.name}</div>`
             : '<div style="margin-bottom:12px"></div>'}
-          <div class="legend-roi" ${_lgProv?'style="color:var(--mu)"':''}>${pos(t.roi)}${t.roi.toFixed(1)}%${_lgProv?` <span style="font-size:8px;font-family:var(--font-mono);opacity:.7">· ${_lgS}/20</span>`:''}</div>
+          <div class="legend-roi" ${_lgProv?'style="color:var(--mu);font-size:22px"':''}>${_lgProv?`Building <span style="font-size:14px;font-family:var(--font-mono);opacity:.7">· ${_lgS}/20</span>`:`${pos(t.roi)}${t.roi.toFixed(1)}%`}</div>
           <div class="legend-stats-row">
             <div class="ls-i"><div class="ls-val" style="color:${ssColor}">${_lgProv?'—':Math.round(t.sharpScore || 0)}</div><div class="ls-lbl">Sharp</div></div>
             <div class="ls-i"><div class="ls-val" ${_lgProv?'style="color:var(--mu)"':''}>${wr}%</div><div class="ls-lbl">Win Rate</div></div>

@@ -464,7 +464,7 @@ function renderHotTipsters(all){
         <div class="ht-meta"><b>${t.picks}</b> picks · 7d window</div>
       </div>
       <div class="ht-right">
-        <div class="ht-roi" style="color:${t.settled<20?'var(--mu)':t.roi<0?'var(--rd)':'var(--gr)'}">${t.roi>=0?'+':''}${t.roi.toFixed(1)}%${t.settled<20?` <span style="font-size:8px;font-family:var(--font-mono)">· ${t.settled}/20</span>`:''}</div>
+        <div class="ht-roi" style="color:${t.settled<20?'var(--mu)':t.roi<0?'var(--rd)':'var(--gr)'};${t.settled<20?'font-size:0.6em':''}">${t.settled<20?`Building <span style="font-size:0.7em;font-family:var(--font-mono)">· ${t.settled}/20</span>`:`${t.roi>=0?'+':''}${t.roi.toFixed(1)}%`}</div>
         <div class="ht-badges">
           ${t.streak>=2?`<span class="ht-chip ht-chip-str">W${t.streak}</span>`:''}
           ${t.pnl>0?`<span class="ht-chip ht-chip-pnl">+${t.pnl.toFixed(1)}u</span>`:''}

@@ -1105,8 +1105,8 @@ function repBadgeHTML(rep, large) {
 function roiBadgeHTML(roi,settled){
   var r=typeof roi==='number'?roi:parseFloat(roi)||0;
   var pos=r>=0;
+  if(settled<20)return '<span style="color:var(--mu-canvas,rgba(255,255,255,.45));font-weight:500;">Building</span><span class="roi-badge limited">'+settled+'/20</span>';
   var roiSpan='<span style="color:'+(pos?'var(--gr)':'var(--rd)')+';">'+(pos?'+':'')+r.toFixed(1)+'%</span>';
-  if(settled<20)return roiSpan+'<span class="roi-badge limited">· '+settled+'/20</span>';
   return roiSpan+'<span class="roi-badge verified">Verified Record</span>';
 }
 
@@ -1222,7 +1222,7 @@ function renderLeaderboard() {
               </div>
               <div style="text-align:center;padding:0 14px">
                 ${_lbSettled<20
-                  ? `<div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:#00E5A0;line-height:1;">${roi>=0?'+':''}${roi.toFixed(1)}%</div><div style="font-size:9px;color:var(--mu);font-family:'DM Mono',monospace;margin-top:2px;">· ${_lbSettled}/20 picks</div>`
+                  ? `<div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mu);line-height:1;">Building</div><div style="font-size:9px;color:var(--mu);font-family:'DM Mono',monospace;margin-top:2px;">· ${_lbSettled}/20 picks</div>`
                   : `<div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:#00E5A0;line-height:1;" data-countup="${roi.toFixed(1)}" data-countup-prefix="${roi>=0?'+':''}" data-countup-suffix="%">${roi>=0?'+':''}${roi.toFixed(1)}%</div>`}
                 <div style="font-size:8px;color:var(--mu);font-family:'DM Mono',monospace;letter-spacing:0.15em;margin-top:2px;">ROI</div>
               </div>
@@ -1254,10 +1254,10 @@ function renderLeaderboard() {
           ${i===1?`<div class="side-gap-chip">GAP: -${Math.abs((top3[0].roi||0)-(t.roi||0)).toFixed(0)}% ROI</div>`:`<div class="side-gap-chip">${t.picks} pick${(t.picks||0)===1?'':'s'} posted</div>`}
           ${t.streak>=3?`<div class="podium-streak">🔥 ${t.streak}-win streak</div>`:''}
           <div style="font-size:10px;color:${i===1?'#C0C0C0':'#CD7F32'};font-family:'DM Mono',monospace;margin-top:8px;text-align:center;">
-            ${i===1?(t.streak>0?`🔥 ${t.streak}W streak`:t.pnl>0?`💰 +${t.pnl.toFixed(0)}u total`:roi>0?`📈 +${roi.toFixed(1)}% ROI`:'⚔️ Chasing the throne'):(t.streak>0?`🔥 ${t.streak}W streak`:roi>0?`📈 +${roi.toFixed(1)}% ROI`:t.picks>0?`📊 ${t.picks} picks posted`:'⚔️ Fighting for podium')}
+            ${i===1?(t.streak>0?`🔥 ${t.streak}W streak`:t.pnl>0?`💰 +${t.pnl.toFixed(0)}u total`:(roi>0&&_lbSettled>=20)?`📈 +${roi.toFixed(1)}% ROI`:'⚔️ Chasing the throne'):(t.streak>0?`🔥 ${t.streak}W streak`:(roi>0&&_lbSettled>=20)?`📈 +${roi.toFixed(1)}% ROI`:t.picks>0?`📊 ${t.picks} picks posted`:'⚔️ Fighting for podium')}
           </div>
           <div style="margin-top:8px;padding:4px 10px;background:rgba(255,255,255,0.04);border-radius:20px;font-size:10px;font-family:'DM Mono',monospace;color:${i===1?'#C0C0C0':'#CD7F32'};text-align:center;letter-spacing:0.05em;display:inline-block;">
-            ${i===1?(t.streak>0?`🔥 ${t.streak}W HOT`:'⚔️ CHASING'):(t.streak>0?`🔥 ${t.streak}W`:roi>0?'📈 CLIMBING':'⚔️ FIGHTING')}
+            ${i===1?(t.streak>0?`🔥 ${t.streak}W HOT`:'⚔️ CHASING'):(t.streak>0?`🔥 ${t.streak}W`:(roi>0&&_lbSettled>=20)?'📈 CLIMBING':'⚔️ FIGHTING')}
           </div>
         `}
         <div class="podium-base"><div class="podium-base-num">#${i+1}</div></div>

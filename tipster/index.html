@@ -39,18 +39,18 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 @keyframes pendingPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 
 .profile-banner{height:220px;width:100%;position:relative;overflow:hidden}
-.banner-bronze{background:linear-gradient(135deg,#1a0e08,#2d1a0a,#1a100c)}
-.banner-silver{background:linear-gradient(135deg,#0e1018,#161b24,#0a0d14)}
-.banner-gold{background:linear-gradient(135deg,#0d0900,#1f1500,#0a0800)}
+.banner-bronze{background:linear-gradient(135deg,#1a3a2e,#0f241c,#061014)}
+.banner-silver{background:linear-gradient(135deg,#16332e,#0d211e,#061014)}
+.banner-gold{background:linear-gradient(135deg,#2a3410,#182410,#061014)}
 .banner-gold::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(75deg,rgba(251,191,36,0.04) 0px,transparent 80px,rgba(251,191,36,0.02) 160px);pointer-events:none}
-.banner-platinum{background:linear-gradient(135deg,#00111a,#001f2e,#000d1a)}
-.banner-platinum::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(56,189,248,0.08),transparent)}
-.banner-diamond{background:linear-gradient(135deg,#080520,#10073a,#040918)}
-.banner-diamond::before{content:'';position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 30%,rgba(56,189,248,0.6),transparent),radial-gradient(1px 1px at 70% 20%,rgba(184,159,255,0.5),transparent),radial-gradient(1px 1px at 40% 60%,rgba(56,189,248,0.4),transparent),radial-gradient(2px 2px at 80% 50%,rgba(184,159,255,0.6),transparent),radial-gradient(2px 2px at 10% 70%,rgba(56,189,248,0.3),transparent)}
-.banner-elite{background:linear-gradient(135deg,#0a0420,#1a0840,#080318)}
-.banner-elite::after{content:'';position:absolute;width:600px;height:600px;top:50%;left:50%;margin:-300px;background:conic-gradient(from 0deg,rgba(123,44,255,0.12),transparent 30%,rgba(184,159,255,0.08),transparent 70%,rgba(123,44,255,0.12));animation:conicSpin 12s linear infinite;pointer-events:none}
-.banner-legendary{background:linear-gradient(135deg,#100500,#1a0030,#00100a)}
-.banner-legendary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(251,191,36,0.06),rgba(184,159,255,0.06),rgba(52,211,153,0.04),rgba(56,189,248,0.05),rgba(251,191,36,0.06));background-size:300% 300%;animation:legendShimmer 8s ease infinite;pointer-events:none}
+.banner-platinum{background:linear-gradient(135deg,#0a3a44,#073038,#061014)}
+.banner-platinum::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(0,217,255,0.08),transparent)}
+.banner-diamond{background:linear-gradient(135deg,#0a3a52,#073040,#061014)}
+.banner-diamond::before{content:'';position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 30%,rgba(0,217,255,0.6),transparent),radial-gradient(1px 1px at 70% 20%,rgba(0,255,179,0.5),transparent),radial-gradient(1px 1px at 40% 60%,rgba(0,217,255,0.4),transparent),radial-gradient(2px 2px at 80% 50%,rgba(0,255,179,0.6),transparent),radial-gradient(2px 2px at 10% 70%,rgba(0,217,255,0.3),transparent)}
+.banner-elite{background:linear-gradient(135deg,#0b4a3a,#073a2e,#061014)}
+.banner-elite::after{content:'';position:absolute;width:600px;height:600px;top:50%;left:50%;margin:-300px;background:conic-gradient(from 0deg,rgba(0,179,136,0.12),transparent 30%,rgba(0,255,179,0.08),transparent 70%,rgba(0,179,136,0.12));animation:conicSpin 12s linear infinite;pointer-events:none}
+.banner-legendary{background:linear-gradient(135deg,#3a3408,#2a2a08,#061014)}
+.banner-legendary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(251,191,36,0.06),rgba(0,255,179,0.06),rgba(52,211,153,0.04),rgba(56,189,248,0.05),rgba(251,191,36,0.06));background-size:300% 300%;animation:legendShimmer 8s ease infinite;pointer-events:none}
 .banner-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
 .banner-overlay{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,var(--bg) 0%,transparent 100%);z-index:2}
 
@@ -127,7 +127,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .banner-overlay{background:linear-gradient(to top, var(--btn2-bg,#061014) 0%, transparent 100%)!important}
 .profile-top{display:flex;align-items:flex-start;gap:24px;padding-top:0;margin-bottom:20px;flex-wrap:wrap}
 .avatar-wrap{position:relative;margin-top:-52px;flex-shrink:0;z-index:10}
-.avatar-big{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:700;border:4px solid var(--bg);background:linear-gradient(135deg,var(--ac-vivid),var(--ac-light));color:var(--tx,#061014);position:relative;z-index:1}
+.avatar-big{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:700;border:4px solid var(--bg);background:linear-gradient(135deg,var(--ac-vivid),var(--ac-light));color:var(--tx-on-fill,#061014);position:relative;z-index:1}
 .avatar-ring{position:absolute;inset:-6px;border-radius:50%;z-index:0}
 .ring-bronze{border:2px solid rgba(180,120,80,0.5);box-shadow:0 0 12px rgba(180,120,80,0.15)}
 .ring-silver{border:2px solid rgba(148,163,184,0.4);box-shadow:0 0 12px rgba(148,163,184,0.1)}
@@ -667,8 +667,8 @@ function rui(r){return RESULT_UI[r]||RESULT_UI.pending;}
 function roiBadgeHTML(roi,settled){
   var r=typeof roi==='number'?roi:parseFloat(roi)||0;
   var pos=r>=0;
+  if(settled<20)return '<span style="color:var(--mu-canvas,rgba(255,255,255,.45));font-weight:500;">Building</span><span class="roi-badge limited">'+settled+'/20</span>';
   var roiSpan='<span style="color:'+(pos?'var(--gr)':'var(--rd)')+';">'+(pos?'+':'')+r.toFixed(1)+'%</span>';
-  if(settled<20)return roiSpan+'<span class="roi-badge limited">· '+settled+'/20</span>';
   return roiSpan+'<span class="roi-badge verified">Verified Record</span>';
 }
 

@@ -11,25 +11,27 @@
 :root {
 
   /* ── BACKGROUNDS ──
-     Dark teal gradient canvas (v2027-01), replacing the earlier light-mint page bg.
-     Cards stay light — rendered as translucent ivory "glass" floating on the canvas.
+     Dark teal gradient canvas (v2027-01). Cards are now dark glass too (v2027-02) —
+     translucent teal-tinted panels floating on the same canvas, not ivory cutouts.
      --bg stays a FLAT color (matches the gradient's dark end) because it's reused
      throughout the app as a text-color / border-color / gradient-stop value —
      none of those CSS properties accept a gradient function. The gradient itself
      lives only in --bg-gradient, applied to body{background:...}. */
   --bg:          #061014;                                           /* flat — text/border/gradient-stop contexts */
   --bg-gradient: linear-gradient(160deg, #0B3B36 0%, #061014 100%); /* canvas gradient — body background only */
-  --s1:         rgba(250,247,240,0.95);  /* surface — ivory glass cards/panels, pair with backdrop-filter:blur(20px) */
-  --s2:         rgba(250,247,240,0.70);  /* elevated surface — hover state, dropdowns (more translucent) */
+  --s1:         rgba(255,255,255,0.05);  /* surface — dark glass cards/panels, pair with backdrop-filter:blur(20px) */
+  --s2:         rgba(255,255,255,0.08);  /* elevated surface — hover state, dropdowns (brighter highlight) */
 
   /* ── TEXT ON DARK CANVAS ──
-     For content sitting directly on --bg (outside any --s1 card) — headlines, nav, footer. */
+     For content sitting directly on --bg (outside any --s1 card) — headlines, nav, footer.
+     Since --s1/--s2 are now dark glass too, this reads identically to --tx/--mu below —
+     kept as separate names for intent clarity at call sites. */
   --tx-canvas:  #EAF6F1;             /* primary text directly on the dark canvas */
   --mu-canvas:  rgba(255,255,255,.45); /* muted text directly on the dark canvas */
 
   /* ── BORDERS ── */
-  --bd:  #DFF3EC;                  /* default border */
-  --bd2: #BFE6D8;                  /* stronger border — hover / focus */
+  --bd:  rgba(0,179,136,0.18);     /* default border — translucent mint */
+  --bd2: rgba(0,179,136,0.32);     /* stronger border — hover / focus */
 
   /* ── ACCENT — two-tier system ──
      --ac is the TEXT-SAFE accent (links, logo, active nav, icons on light bg).
@@ -44,9 +46,13 @@
   --acg2:     rgba(0,179,136,0.14);      /* stronger accent tint */
 
   /* ── TEXT ── */
-  --tx:  #061014;   /* primary text */
-  --mu:  #5F7370;   /* muted / secondary labels */
-  --mu2: #3C4A48;   /* medium muted / metadata */
+  --tx:  #EAF6F1;                  /* primary text — now on dark glass cards, same tone as --tx-canvas */
+  --mu:  rgba(255,255,255,.55);    /* muted / secondary labels */
+  --mu2: rgba(255,255,255,.40);    /* medium muted / metadata */
+
+  /* Dark text reserved for the few BRIGHT solid/gradient fills (buttons, avatar
+     badges) where the fill itself provides contrast — never pair with --s1/--s2. */
+  --tx-on-fill: #061014;
 
   /* ── SECONDARY BUTTON (explicit, per brand spec) ── */
   --btn2-bg: #061014;   /* secondary button fill — near-black */

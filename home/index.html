@@ -133,7 +133,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .post-cta:hover::before{opacity:1}
 .post-cta h2{font-family:var(--font-display);font-size:26px;letter-spacing:3px;color:var(--ac);margin-bottom:4px}
 .post-cta p{font-size:10px;color:var(--mu-canvas,rgba(255,255,255,.45));font-family:var(--font-mono)}
-.post-cta-btn{background:var(--ac-vivid);color:var(--tx);padding:12px 24px;border-radius:10px;font-family:var(--font-display);font-size:16px;letter-spacing:2px;flex-shrink:0;white-space:nowrap;transition:all .2s;box-shadow:0 4px 20px rgba(0,255,179,0.3)}
+.post-cta-btn{background:var(--ac-vivid);color:var(--tx-on-fill,#061014);padding:12px 24px;border-radius:10px;font-family:var(--font-display);font-size:16px;letter-spacing:2px;flex-shrink:0;white-space:nowrap;transition:all .2s;box-shadow:0 4px 20px rgba(0,255,179,0.3)}
 .post-cta:hover .post-cta-btn{background:var(--ac-light);box-shadow:0 6px 28px rgba(0,255,179,0.45);transform:scale(1.03)}
 
 /* ══ MAIN GRID ══ */
@@ -378,7 +378,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .identity-card{background:transparent;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:22px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
 .identity-card:hover{border-color:rgba(255,255,255,0.16);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,255,179,0.08)}
 .id-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.id-av{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--ac-vivid),var(--ac-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;color:var(--tx,#061014);flex-shrink:0;position:relative;box-shadow:0 0 20px var(--glow-vivid)}
+.id-av{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--ac-vivid),var(--ac-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;color:var(--tx-on-fill,#061014);flex-shrink:0;position:relative;box-shadow:0 0 20px var(--glow-vivid)}
 .id-verified{position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;background:var(--gr);border-radius:50%;border:2px solid var(--btn2-bg,#061014);display:flex;align-items:center;justify-content:center;font-size:8px}
 .id-name{font-family:var(--font-display);font-size:20px;letter-spacing:2px;color:var(--tx-canvas,#EAF6F1);margin-bottom:3px}
 .id-division{font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px}
@@ -393,7 +393,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .id-rank-track{flex:1;height:3px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden}
 .id-rank-fill{height:100%;background:var(--ac-gradient,linear-gradient(to right,#00FFB3,#00D9FF));border-radius:2px;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
 .id-rank-num{font-family:var(--font-display);font-size:16px;color:var(--ac)}
-.id-view-btn{display:block;width:100%;text-align:center;background:var(--ac-gradient,linear-gradient(135deg,#00FFB3,#00D9FF));border:none;color:var(--tx,#061014);border-radius:10px;padding:9px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none}
+.id-view-btn{display:block;width:100%;text-align:center;background:var(--ac-gradient,linear-gradient(135deg,#00FFB3,#00D9FF));border:none;color:var(--tx-on-fill,#061014);border-radius:10px;padding:9px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none}
 .id-view-btn:hover{box-shadow:0 4px 16px var(--glow-vivid,rgba(0,255,179,.35))}
 .missions-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:16px}
 .missions-title{font-family:var(--font-mono);font-size:9px;color:var(--mu-canvas,rgba(255,255,255,.45));letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
@@ -1541,7 +1541,7 @@ function renderIdentityPanel(myPicks,rank,totalTipsters){
   const rm=window._myRankingMeta;
   const rel=rm?Math.round(rm.reliabilityScore):getReliability(myPicks).score;
   const finalStreak=getCurrentStreak(myPicks);
-  const idROI=document.getElementById('idROI');if(idROI){const _iSettled=rm&&rm.totalPicks!=null?rm.totalPicks:myPicks.filter(p=>p.result!=='pending'&&p.result!=='void').length;const _iPos=parseFloat(roi)>=0;idROI.className='id-stat-val '+(_iPos?'pos':'neg');idROI.innerHTML=(_iPos?'+':'')+roi+'%<span class="roi-badge '+(_iSettled>=20?'verified':'limited')+'">'+(_iSettled>=20?'Verified Record':'· '+_iSettled+'/20')+'</span>';}
+  const idROI=document.getElementById('idROI');if(idROI){const _iSettled=rm&&rm.totalPicks!=null?rm.totalPicks:myPicks.filter(p=>p.result!=='pending'&&p.result!=='void').length;const _iPos=parseFloat(roi)>=0;if(_iSettled<20){idROI.className='id-stat-val';idROI.innerHTML='<span style="color:var(--mu-canvas,rgba(255,255,255,.45));font-size:15px;font-weight:500;">Building</span><span class="roi-badge limited">'+_iSettled+'/20</span>';}else{idROI.className='id-stat-val '+(_iPos?'pos':'neg');idROI.innerHTML=(_iPos?'+':'')+roi+'%<span class="roi-badge verified">Verified Record</span>';}}
   const finalRank=rm&&rm.rank?rm.rank:rank;
   const idRank=document.getElementById('idRank');if(idRank){idRank.className='id-stat-val ac';if(finalRank>0)_animStatVal(idRank,'#'+finalRank,true);else idRank.textContent='#—';}
   const idStreak=document.getElementById('idStreak');if(idStreak){idStreak.className='id-stat-val orange';_animStatVal(idStreak,finalStreak>0?finalStreak+'W 🔥':'0W',true);}
@@ -1559,7 +1559,7 @@ function renderIdentityPanel(myPicks,rank,totalTipsters){
   const sharp=rm&&rm.sharpScore!=null?Math.round(rm.sharpScore):0;
   const _ssSettled=rm&&rm.totalPicks!=null?rm.totalPicks:myPicks.filter(p=>p.result!=='pending'&&p.result!=='void').length;
   const idSS=document.getElementById('idSharpScore');
-  if(idSS){if(_ssSettled<20){idSS.className='id-stat-val';idSS.innerHTML='<span style="color:var(--mu-canvas,rgba(255,255,255,.45))">'+sharp+'/100</span><span class="roi-badge limited"> · '+_ssSettled+'/20</span>';}else{idSS.className='id-stat-val '+(sharp>=70?'pos':sharp>=40?'ac':'');_animStatVal(idSS,sharp+'/100',true);}}
+  if(idSS){if(_ssSettled<20){idSS.className='id-stat-val';idSS.innerHTML='<span style="color:var(--mu-canvas,rgba(255,255,255,.45));font-size:15px;font-weight:500;">Building</span><span class="roi-badge limited">'+_ssSettled+'/20</span>';}else{idSS.className='id-stat-val '+(sharp>=70?'pos':sharp>=40?'ac':'');_animStatVal(idSS,sharp+'/100',true);}}
   const idBanner=document.getElementById('idDivBanner');
   if(idBanner){
     const _savedBannerPack=localStorage.getItem('ledgr_banner_pack')||((profileCfg&&profileCfg.banner)?profileCfg.banner:null);
@@ -2379,8 +2379,8 @@ function toggleReact(btn,key){
 function roiBadgeHTML(roi,settled){
   var r=typeof roi==='number'?roi:parseFloat(roi)||0;
   var pos=r>=0;
+  if(settled<20)return '<span style="color:var(--mu-canvas,rgba(255,255,255,.45));font-weight:500;">Building</span><span class="roi-badge limited">'+settled+'/20</span>';
   var roiSpan='<span style="color:'+(pos?'var(--gr)':'var(--rd)')+';">'+(pos?'+':'')+r.toFixed(1)+'%</span>';
-  if(settled<20)return roiSpan+'<span class="roi-badge limited">· '+settled+'/20</span>';
   return roiSpan+'<span class="roi-badge verified">Verified Record</span>';
 }
 
