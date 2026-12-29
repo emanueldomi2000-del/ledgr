@@ -232,9 +232,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
         <div class="card-title">CLV ANALYSIS <span id="sharpBadge" style="margin-left:8px;display:none"><span class="sharp-badge">🎯 SHARP BETTOR</span></span></div>
         <div class="clv-top">
           <div>
-            <div class="clv-avg-val" id="clvAvg" style="color:var(--mu)">—</div>
-            <div class="clv-avg-lbl">Avg CLV</div>
-            <div class="clv-note" id="clvNote">CLV data loads as picks settle.</div>
+            <div class="clv-note" id="clvNote" style="margin-top:2px">CLV data loads as picks settle.</div>
           </div>
           <div id="clvBySport"></div>
         </div>
@@ -292,10 +290,6 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="card" style="margin-bottom:0">
         <div class="card-title">SHARP SCORE BREAKDOWN</div>
         <div id="sharpWrap">
-          <div class="ss-total">
-            <div class="ss-total-num" id="ssTotalNum" style="color:var(--ac)">—</div>
-            <div class="ss-total-lbl">/ 100 Sharp Score</div>
-          </div>
           <div id="ssComponents"></div>
         </div>
       </div>
@@ -668,13 +662,10 @@ function renderWRTrend(){
 function renderCLV(){
   const settled=allPicks.filter(p=>p.result!=='pending');
   const withCLV=settled.filter(p=>p.clv!=null);
-  const avgEl=document.getElementById('clvAvg');
   const noteEl=document.getElementById('clvNote');
   const badgeEl=document.getElementById('sharpBadge');
   if(!withCLV.length){noteEl.textContent='CLV data accumulates as picks settle and closing odds are fetched.';return;}
   const avgCLV=withCLV.reduce((s,p)=>s+p.clv,0)/withCLV.length;
-  avgEl.textContent=(avgCLV>=0?'+':'')+avgCLV.toFixed(2)+'%';
-  avgEl.style.color=avgCLV>2?'var(--gr)':avgCLV>=0?'var(--gold)':'var(--rd)';
   if(avgCLV>2)badgeEl.style.display='inline';
   if(avgCLV>5)noteEl.textContent='Elite — significantly beating the market.';
   else if(avgCLV>2)noteEl.textContent='Sharp signal — consistently beating the closing line.';
@@ -834,8 +825,6 @@ function renderSharpScore(){
   const _settled=allPicks.filter(p=>p.result!=='pending'&&p.result!=='void').length;
   const ss=_backendSharpScore;
   const color=_settled>=20?(ss>=70?'var(--gr)':ss>=40?'var(--gold)':'var(--rd)'):'var(--mu)';
-  document.getElementById('ssTotalNum').textContent=ss;
-  document.getElementById('ssTotalNum').style.color=color;
   if(_settled<20){
     document.getElementById('ssComponents').innerHTML=`<div class="ss-component"><div class="ss-header"><span class="ss-name">Verified Score</span><span class="ss-val" style="color:var(--mu)">${ss}<span style="color:var(--mu)">/100</span> <span class="roi-badge limited">· ${_settled}/20</span></span></div><div class="ss-track"><div class="ss-fill" style="width:${ss}%;background:var(--mu);opacity:.4"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--mu);margin-top:2px">Limited data — score not yet statistically reliable</div></div>`;
   } else {
